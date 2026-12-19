@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/venv/
+venv/
+
+# SQLite databases & journals
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Web cache
+backend/data/web_cache.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

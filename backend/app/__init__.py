@@ -1,0 +1,1 @@
+"""ClinicSync backend application package."""
