@@ -1,9 +1,9 @@
-"""Booking & Conflict specialist agent (Phase 3 core + Phase 4 HITL hook)."""
+"""Booking & Conflict specialist agent with mandatory HITL interrupt() and memory updates."""
 
 from typing import Any, Literal
 
 from langchain_core.messages import AIMessage, SystemMessage
-from langgraph.types import Command
+from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
 
 from app.agents.audit_helper import log_audit_event, now_ms
@@ -17,9 +17,11 @@ from app.tools.booking_tools import (
     SlotConflictError,
     cancel_booking,
     create_booking,
+    find_alternative_slots,
     join_waitlist,
     reschedule_booking,
 )
+from app.tools.memory_tools import infer_and_save_booking_preferences
 from app.tools.sql_read_tools import (
     get_doctor_availability,
     get_patient_appointments,
@@ -66,8 +68,11 @@ BOOKING_EXTRACT_PROMPT = """Extract a structured BookingActionProposal from the 
 - If a slot is unavailable or ambiguous, set `status="need_clarification"` or `"unavailable"` and provide a helpful `clarification_message` with alternatives."""
 
 
-def _execute_booking_action(pending: dict[str, Any]) -> tuple[dict[str, Any] | None, str, list[dict[str, Any]]]:
-    """Execute the validated transactional write in booking_tools.py."""
+def _execute_booking_action(
+    pending: dict[str, Any],
+    update_memory: bool = True,
+) -> tuple[dict[str, Any] | None, str, list[dict[str, Any]]]:
+    """Execute the validated transactional write in booking_tools.py and update episodic memory."""
     action_type = pending["action_type"]
     with SessionLocal() as db:
         try:
@@ -83,6 +88,8 @@ def _execute_booking_action(pending: dict[str, Any]) -> tuple[dict[str, Any] | N
                     visit_reason=pending.get("visit_reason"),
                     created_by="agent",
                 )
+                if update_memory:
+                    infer_and_save_booking_preferences(db, pending["patient_id"], result)
                 return (
                     result,
                     f"Your appointment with {result['doctor_name']} on {result['start_at']} is confirmed (Ref: #{result['id']}).",
@@ -96,6 +103,8 @@ def _execute_booking_action(pending: dict[str, Any]) -> tuple[dict[str, Any] | N
                     new_start_at=pending["start_at"],
                     new_end_at=pending["end_at"],
                 )
+                if update_memory:
+                    infer_and_save_booking_preferences(db, pending["patient_id"], result)
                 return (
                     result,
                     f"Your appointment #{result['id']} has been rescheduled to {result['start_at']} with {result['doctor_name']}.",
@@ -130,8 +139,8 @@ def _execute_booking_action(pending: dict[str, Any]) -> tuple[dict[str, Any] | N
     return None, "Unsupported booking action.", []
 
 
-def booking_agent_node(state: AgentState) -> Command[Literal["supervisor"]]:
-    """Verify slot availability, prepare pending_action, and execute booking."""
+def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "supervisor"]]:
+    """Verify slot availability, prepare pending_action, and route to HITL gate (or bypass)."""
     flags = state.get("config_flags") or {}
     memories = state.get("episodic_context") or []
     memory_block = (
@@ -189,7 +198,27 @@ def booking_agent_node(state: AgentState) -> Command[Literal["supervisor"]]:
     }
 
     turn_start = state.get("turn_start_ms") or now_ms()
-    result, reply_text, alternatives = _execute_booking_action(pending_action)
+    use_hitl = flags.get("use_hitl", True)
+    use_memory = flags.get("use_memory", True)
+
+    if use_hitl:
+        log_audit_event(
+            thread_id=state["thread_id"],
+            patient_id=state["patient_id"],
+            turn_no=state.get("turn_no", 1),
+            agent_name="booking_agent",
+            tool_name=proposal.action_type,
+            sql_query_type="NONE",
+            hitl_decision="pending",
+            latency_ms=max(0, now_ms() - turn_start),
+        )
+        return Command(
+            goto="booking_hitl",
+            update={"pending_action": pending_action},
+        )
+
+    # Bypass HITL (e.g. Baseline ablation)
+    result, reply_text, alternatives = _execute_booking_action(pending_action, update_memory=use_memory)
     log_audit_event(
         thread_id=state["thread_id"],
         patient_id=state["patient_id"],
@@ -197,17 +226,88 @@ def booking_agent_node(state: AgentState) -> Command[Literal["supervisor"]]:
         agent_name="booking_agent",
         tool_name=proposal.action_type,
         sql_query_type="WRITE" if result is not None else "NONE",
-        hitl_decision="bypassed" if not flags.get("use_hitl", True) else "n/a",
+        hitl_decision="bypassed",
         latency_ms=max(0, now_ms() - turn_start),
     )
-
     return Command(
         goto="supervisor",
         update={
-            "pending_action": pending_action,
+            "pending_action": None,
             "booking_result": result,
             "alternatives": alternatives,
             "messages": [AIMessage(content=reply_text)],
+            "step_count": state.get("step_count", 0) + 1,
+        },
+    )
+
+
+def booking_hitl_node(state: AgentState) -> Command[Literal["supervisor"]]:
+    """Pause via LangGraph interrupt() for human approval before committing any DB write."""
+    pending = state.get("pending_action") or {}
+    decision = interrupt(pending)
+    resume_start = now_ms()
+
+    flags = state.get("config_flags") or {}
+    use_memory = flags.get("use_memory", True)
+    approved = bool(decision.get("approved")) if isinstance(decision, dict) else bool(decision)
+
+    if approved:
+        result, reply_text, alternatives = _execute_booking_action(pending, update_memory=use_memory)
+        log_audit_event(
+            thread_id=state["thread_id"],
+            patient_id=state["patient_id"],
+            turn_no=state.get("turn_no", 1),
+            agent_name="booking_agent",
+            tool_name=pending.get("action_type"),
+            sql_query_type="WRITE" if result is not None else "NONE",
+            hitl_decision="approved",
+            latency_ms=max(0, now_ms() - resume_start),
+        )
+        return Command(
+            goto="supervisor",
+            update={
+                "pending_action": None,
+                "booking_result": result,
+                "alternatives": alternatives,
+                "messages": [AIMessage(content=reply_text)],
+                "step_count": state.get("step_count", 0) + 1,
+            },
+        )
+
+    # Rejected: never write to appointments or episodic_memory; suggest alternatives
+    alternatives: list[dict[str, Any]] = []
+    if pending.get("doctor_id"):
+        target_date = pending["start_at"][:10] if isinstance(pending.get("start_at"), str) else None
+        with SessionLocal() as db:
+            alternatives = find_alternative_slots(
+                db,
+                doctor_id=pending["doctor_id"],
+                specialty=pending.get("specialty"),
+                target_date=target_date,
+                limit=3,
+            )
+
+    log_audit_event(
+        thread_id=state["thread_id"],
+        patient_id=state["patient_id"],
+        turn_no=state.get("turn_no", 1),
+        agent_name="booking_agent",
+        tool_name=pending.get("action_type"),
+        sql_query_type="NONE",
+        hitl_decision="rejected",
+        latency_ms=max(0, now_ms() - resume_start),
+    )
+    return Command(
+        goto="supervisor",
+        update={
+            "pending_action": None,
+            "booking_result": None,
+            "alternatives": alternatives,
+            "messages": [
+                AIMessage(
+                    content="No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time."
+                )
+            ],
             "step_count": state.get("step_count", 0) + 1,
         },
     )
