@@ -1,0 +1,213 @@
+"""Booking & Conflict specialist agent (Phase 3 core + Phase 4 HITL hook)."""
+
+from typing import Any, Literal
+
+from langchain_core.messages import AIMessage, SystemMessage
+from langgraph.types import Command
+from pydantic import BaseModel, Field
+
+from app.agents.audit_helper import log_audit_event, now_ms
+from app.agents.state import AgentState
+from app.agents.tool_runner import run_tool_agent
+from app.config import SEED_REFERENCE_DATE, get_llm, invoke_with_backoff
+from app.db.session import SessionLocal
+from app.tools.booking_tools import (
+    BookingNotFoundError,
+    BookingValidationError,
+    SlotConflictError,
+    cancel_booking,
+    create_booking,
+    join_waitlist,
+    reschedule_booking,
+)
+from app.tools.sql_read_tools import (
+    get_doctor_availability,
+    get_patient_appointments,
+    get_waitlist_status,
+)
+
+
+class BookingActionProposal(BaseModel):
+    """Structured booking/reschedule/cancel/waitlist payload extracted by the Booking Agent."""
+
+    status: Literal["ready", "need_clarification", "unavailable"]
+    clarification_message: str | None = Field(
+        default=None,
+        description="Message to user when status is need_clarification or unavailable.",
+    )
+    action_type: Literal[
+        "book_appointment",
+        "reschedule_appointment",
+        "cancel_appointment",
+        "join_waitlist",
+    ] | None = None
+    doctor_id: str | None = None
+    doctor_name: str | None = None
+    specialty: str | None = None
+    shift_id: int | None = None
+    start_at: str | None = None
+    end_at: str | None = None
+    urgency: Literal["routine", "urgent"] = "routine"
+    visit_reason: str | None = None
+    existing_appointment_id: int | None = None
+    desired_window: str | None = None
+
+
+BOOKING_LOOKUP_PROMPT = """You are the Booking & Conflict Agent for ClinicSync.
+Today's clinic reference date is {reference_date}.
+Active patient_id: {patient_id}.
+{memory_block}
+
+First, use your read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
+Summarize the exact verified details clearly."""
+
+BOOKING_EXTRACT_PROMPT = """Extract a structured BookingActionProposal from the conversation and verified tool outputs.
+- Set `status="ready"` ONLY when all required IDs and ISO-8601 slot times (`YYYY-MM-DDTHH:MM:SS`) are verified.
+- If a slot is unavailable or ambiguous, set `status="need_clarification"` or `"unavailable"` and provide a helpful `clarification_message` with alternatives."""
+
+
+def _execute_booking_action(pending: dict[str, Any]) -> tuple[dict[str, Any] | None, str, list[dict[str, Any]]]:
+    """Execute the validated transactional write in booking_tools.py."""
+    action_type = pending["action_type"]
+    with SessionLocal() as db:
+        try:
+            if action_type == "book_appointment":
+                result = create_booking(
+                    db,
+                    patient_id=pending["patient_id"],
+                    doctor_id=pending["doctor_id"],
+                    shift_id=int(pending["shift_id"]),
+                    start_at=pending["start_at"],
+                    end_at=pending["end_at"],
+                    urgency=pending.get("urgency", "routine"),
+                    visit_reason=pending.get("visit_reason"),
+                    created_by="agent",
+                )
+                return (
+                    result,
+                    f"Your appointment with {result['doctor_name']} on {result['start_at']} is confirmed (Ref: #{result['id']}).",
+                    [],
+                )
+            if action_type == "reschedule_appointment":
+                result = reschedule_booking(
+                    db,
+                    appointment_id=int(pending["existing_appointment_id"]),
+                    new_shift_id=int(pending["shift_id"]),
+                    new_start_at=pending["start_at"],
+                    new_end_at=pending["end_at"],
+                )
+                return (
+                    result,
+                    f"Your appointment #{result['id']} has been rescheduled to {result['start_at']} with {result['doctor_name']}.",
+                    [],
+                )
+            if action_type == "cancel_appointment":
+                result = cancel_booking(db, appointment_id=int(pending["existing_appointment_id"]))
+                return (
+                    result,
+                    f"Appointment #{result['cancelled_appointment_id']} has been cancelled.",
+                    [],
+                )
+            if action_type == "join_waitlist":
+                result = join_waitlist(
+                    db,
+                    patient_id=pending["patient_id"],
+                    specialty=pending["specialty"],
+                    doctor_id=pending.get("doctor_id"),
+                    desired_window=pending.get("desired_window") or "any",
+                    priority=2 if pending.get("urgency") == "urgent" else 1,
+                )
+                return (
+                    result,
+                    f"You have been added to the {result['specialty']} waitlist (Ref: #{result['id']}).",
+                    [],
+                )
+        except SlotConflictError as exc:
+            return None, f"{exc} Please choose one of the available alternatives.", exc.suggested_alternatives
+        except (BookingNotFoundError, BookingValidationError) as exc:
+            return None, str(exc), []
+
+    return None, "Unsupported booking action.", []
+
+
+def booking_agent_node(state: AgentState) -> Command[Literal["supervisor"]]:
+    """Verify slot availability, prepare pending_action, and execute booking."""
+    flags = state.get("config_flags") or {}
+    memories = state.get("episodic_context") or []
+    memory_block = (
+        "Confirmed patient preferences:\n" + "\n".join(f"- {m['pref_key']}: {m['pref_value']}" for m in memories)
+        if flags.get("use_memory", True) and memories
+        else ""
+    )
+
+    lookup_msg = run_tool_agent(
+        state=state,
+        agent_name="booking_agent",
+        system_prompt=BOOKING_LOOKUP_PROMPT.format(
+            reference_date=SEED_REFERENCE_DATE,
+            patient_id=state["patient_id"],
+            memory_block=memory_block,
+        ),
+        tools=[get_doctor_availability, get_patient_appointments, get_waitlist_status],
+        temperature=0.0,
+        sql_query_type="SELECT",
+    )
+
+    extractor = get_llm(temperature=0.0).with_structured_output(BookingActionProposal)
+    proposal: BookingActionProposal = invoke_with_backoff(
+        lambda: extractor.invoke(
+            [
+                SystemMessage(content=BOOKING_EXTRACT_PROMPT),
+                *state["messages"],
+                lookup_msg,
+            ]
+        )
+    )
+
+    if proposal.status != "ready" or not proposal.action_type:
+        return Command(
+            goto="supervisor",
+            update={
+                "messages": [AIMessage(content=proposal.clarification_message or lookup_msg.content)],
+                "step_count": state.get("step_count", 0) + 1,
+            },
+        )
+
+    pending_action: dict[str, Any] = {
+        "action_type": proposal.action_type,
+        "patient_id": state["patient_id"],
+        "doctor_id": proposal.doctor_id,
+        "doctor_name": proposal.doctor_name,
+        "specialty": proposal.specialty,
+        "shift_id": proposal.shift_id,
+        "start_at": proposal.start_at,
+        "end_at": proposal.end_at,
+        "urgency": proposal.urgency,
+        "visit_reason": proposal.visit_reason,
+        "existing_appointment_id": proposal.existing_appointment_id,
+        "desired_window": proposal.desired_window,
+    }
+
+    turn_start = state.get("turn_start_ms") or now_ms()
+    result, reply_text, alternatives = _execute_booking_action(pending_action)
+    log_audit_event(
+        thread_id=state["thread_id"],
+        patient_id=state["patient_id"],
+        turn_no=state.get("turn_no", 1),
+        agent_name="booking_agent",
+        tool_name=proposal.action_type,
+        sql_query_type="WRITE" if result is not None else "NONE",
+        hitl_decision="bypassed" if not flags.get("use_hitl", True) else "n/a",
+        latency_ms=max(0, now_ms() - turn_start),
+    )
+
+    return Command(
+        goto="supervisor",
+        update={
+            "pending_action": pending_action,
+            "booking_result": result,
+            "alternatives": alternatives,
+            "messages": [AIMessage(content=reply_text)],
+            "step_count": state.get("step_count", 0) + 1,
+        },
+    )
