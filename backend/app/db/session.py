@@ -77,9 +77,9 @@ def get_db() -> Generator[Session, None, None]:
         db.close()
 
 
-def get_readonly_connection(db_path: Path | None = None) -> sqlite3.Connection:
+def get_readonly_connection(db_path: Path | str | None = None) -> sqlite3.Connection:
     """Open a strict read-only SQLite URI connection (mode=ro) for agent read tools."""
-    target = (db_path or get_clinic_db_path()).resolve()
+    target = (Path(db_path) if db_path else get_clinic_db_path()).resolve()
     uri = f"file:{target.as_posix()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, timeout=5.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
