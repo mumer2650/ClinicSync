@@ -1,15 +1,18 @@
 """Booking & Conflict specialist agent with mandatory HITL interrupt() and memory updates."""
 
+from datetime import datetime, timedelta
 from typing import Any, Literal
 
 from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 
 from app.agents.audit_helper import log_audit_event, now_ms
 from app.agents.state import AgentState
 from app.agents.tool_runner import run_tool_agent
 from app.config import SEED_REFERENCE_DATE, get_llm, invoke_with_backoff
+from app.db.models import Doctor, DoctorShift
 from app.db.session import SessionLocal
 from app.tools.booking_tools import (
     BookingNotFoundError,
@@ -61,11 +64,62 @@ Active patient_id: {patient_id}.
 {memory_block}
 
 First, use your read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
-Summarize the exact verified details clearly."""
+Always include the exact numeric `shift_id`, `doctor_id`, `start_at`, and `end_at` from the tool output in your summary."""
 
 BOOKING_EXTRACT_PROMPT = """Extract a structured BookingActionProposal from the conversation and verified tool outputs.
-- Set `status="ready"` ONLY when all required IDs and ISO-8601 slot times (`YYYY-MM-DDTHH:MM:SS`) are verified.
+- Set `status="ready"` ONLY when all required IDs (`doctor_id`, `shift_id`, `start_at`, `end_at` for booking; `existing_appointment_id` for cancel/reschedule) and ISO-8601 slot times (`YYYY-MM-DDTHH:MM:SS`) are verified.
 - If a slot is unavailable or ambiguous, set `status="need_clarification"` or `"unavailable"` and provide a helpful `clarification_message` with alternatives."""
+
+
+def _enrich_and_validate_pending(pending: dict[str, Any]) -> tuple[bool, str | None]:
+    """Auto-resolve missing shift_id/end_at from DB if possible and validate required fields."""
+    action = pending.get("action_type")
+    if action in ("book_appointment", "reschedule_appointment"):
+        start_at = pending.get("start_at")
+        if start_at and not pending.get("end_at"):
+            try:
+                dt = datetime.strptime(start_at, "%Y-%m-%dT%H:%M:%S")
+                pending["end_at"] = (dt + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S")
+            except ValueError:
+                pass
+
+        with SessionLocal() as db:
+            if not pending.get("doctor_id") and pending.get("doctor_name"):
+                doc = db.execute(
+                    select(Doctor).where(Doctor.name.ilike(f"%{pending['doctor_name']}%"), Doctor.active.is_(True))
+                ).scalar_one_or_none()
+                if doc:
+                    pending["doctor_id"] = doc.id
+                    pending["doctor_name"] = doc.name
+                    pending["specialty"] = pending.get("specialty") or doc.specialty
+
+            if not pending.get("shift_id") and pending.get("doctor_id") and start_at:
+                target_date = start_at[:10]
+                shifts = db.execute(
+                    select(DoctorShift).where(
+                        DoctorShift.doctor_id == pending["doctor_id"],
+                        DoctorShift.date == target_date,
+                        DoctorShift.status == "active",
+                    )
+                ).scalars().all()
+                slot_hhmm = start_at[11:16]
+                for sh in shifts:
+                    if sh.start_time <= slot_hhmm < sh.end_time:
+                        pending["shift_id"] = sh.id
+                        break
+
+        missing = [k for k in ("doctor_id", "shift_id", "start_at", "end_at") if not pending.get(k)]
+        if action == "reschedule_appointment" and not pending.get("existing_appointment_id"):
+            missing.append("existing_appointment_id")
+        if missing:
+            return False, f"I couldn't verify all slot details ({', '.join(missing)}). Could you clarify the doctor, date, and 30-minute time slot?"
+        return True, None
+
+    if action == "cancel_appointment" and not pending.get("existing_appointment_id"):
+        return False, "Please specify which appointment ID you would like to cancel."
+    if action == "join_waitlist" and not pending.get("specialty"):
+        return False, "Please specify which medical specialty you want to join the waitlist for."
+    return True, None
 
 
 def _execute_booking_action(
@@ -77,6 +131,8 @@ def _execute_booking_action(
     with SessionLocal() as db:
         try:
             if action_type == "book_appointment":
+                if not pending.get("shift_id") or not pending.get("doctor_id"):
+                    raise BookingValidationError("Missing doctor_id or shift_id for booking.")
                 result = create_booking(
                     db,
                     patient_id=pending["patient_id"],
@@ -196,6 +252,16 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
         "existing_appointment_id": proposal.existing_appointment_id,
         "desired_window": proposal.desired_window,
     }
+
+    is_valid, err_msg = _enrich_and_validate_pending(pending_action)
+    if not is_valid:
+        return Command(
+            goto="supervisor",
+            update={
+                "messages": [AIMessage(content=err_msg or lookup_msg.content)],
+                "step_count": state.get("step_count", 0) + 1,
+            },
+        )
 
     turn_start = state.get("turn_start_ms") or now_ms()
     use_hitl = flags.get("use_hitl", True)
