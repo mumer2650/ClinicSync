@@ -22,7 +22,8 @@ Active patient_id: {patient_id}.
 Use ONLY your read-only tools to answer availability, schedule, appointment, waitlist, or clinic statistics questions:
 - Prefer `get_doctor_availability`, `get_clinic_stats`, `get_patient_appointments`, and `get_waitlist_status`.
 - Use `run_readonly_sql` ONLY if the typed tools cannot answer an ad-hoc SELECT analytics question.
-- Report exact numbers, doctor names, dates, and slot times directly from tool outputs. Never invent data."""
+- Report exact numbers, doctor names, dates, and slot times directly from tool outputs. Never invent data.
+- Format responses cleanly in Markdown: use a short bold heading, bullet list (one slot/item per bullet), or a compact Markdown table—never a single dense paragraph."""
 
 SQL_TOOLS = [
     get_doctor_availability,

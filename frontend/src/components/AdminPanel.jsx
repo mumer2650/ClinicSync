@@ -657,6 +657,7 @@ export default function AdminPanel({
                 <th className="py-3 pr-4">Route</th>
                 <th className="py-3 pr-4">Tool</th>
                 <th className="py-3 pr-4">SQL</th>
+                <th className="py-3 pr-4">Verifier</th>
                 <th className="py-3 pr-4">HITL</th>
                 <th className="py-3 text-right">Latency</th>
               </tr>
@@ -670,6 +671,7 @@ export default function AdminPanel({
                     </p>
                     <p className="text-[11px] text-slate-400">
                       Turn {row.turn_no} · {row.patient_id}
+                      {row.architecture_mode ? ` · ${row.architecture_mode}` : ""}
                     </p>
                   </td>
                   <td className="py-3.5 pr-4">
@@ -699,6 +701,24 @@ export default function AdminPanel({
                     </StatusPill>
                   </td>
                   <td className="py-3.5 pr-4">
+                    {row.verification_status ? (
+                      <StatusPill
+                        tone={
+                          row.verification_status === "passed"
+                            ? "solidGreen"
+                            : row.verification_status === "failed"
+                              ? "solidRed"
+                              : "neutral"
+                        }
+                      >
+                        {row.verification_status}
+                        {row.verify_retries > 0 ? ` (${row.verify_retries})` : ""}
+                      </StatusPill>
+                    ) : (
+                      <span className="text-slate-400">—</span>
+                    )}
+                  </td>
+                  <td className="py-3.5 pr-4">
                     <StatusPill
                       tone={
                         row.hitl_decision === "approved"
@@ -722,7 +742,7 @@ export default function AdminPanel({
               ))}
               {filteredLogs.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-slate-400">
+                  <td colSpan={7} className="py-10 text-center text-slate-400">
                     No matching audit records found.
                   </td>
                 </tr>

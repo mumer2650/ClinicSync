@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scn_001_hitl_booking",
+  "category": "booking_hitl",
+  "patient_id": "pat_003",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM for a routine cardiology follow-up.",
+      "expected_route": "booking_agent",
+      "expect_verification_catch": false,
+      "expect_interrupt": true,
+      "hitl_action": { "approved": true, "user_note": null },
+      "expected_sql_type": "WRITE",
+      "expected_memory_polluted": false,
+      "expected_db_assertion": {
+        "table": "appointments",
+        "where": {
+          "patient_id": "pat_003",
+          "doctor_id": "doc_001",
+          "start_at": "2026-05-13T10:00:00",
+          "status": "confirmed"
+        },
+        "expected_count": 1
+      },
+      "expected_reply_contains": ["confirmed", "Ayesha"]
+    }
+  ]
+}

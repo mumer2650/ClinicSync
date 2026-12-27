@@ -37,11 +37,15 @@ def _latest_human_text(messages: list) -> str:
     return ""
 
 
-def guardrail_node(state: AgentState) -> Command[Literal["supervisor", "__end__"]]:
-    """Screen the latest user message for emergency red flags before supervisor routing."""
+def guardrail_node(state: AgentState) -> Command[Literal["supervisor", "single_agent", "__end__"]]:
+    """Screen the latest user message for emergency red flags before normal routing."""
     flags = state.get("config_flags") or {}
+    arch_mode = flags.get("architecture_mode", "full")
+    next_node: Literal["supervisor", "single_agent"] = (
+        "single_agent" if arch_mode == "single_agent" else "supervisor"
+    )
     if not flags.get("use_guardrail", True):
-        return Command(goto="supervisor")
+        return Command(goto=next_node)
 
     text = _latest_human_text(state.get("messages", []))
     match = _RED_FLAG_PATTERN.search(text)
@@ -52,6 +56,7 @@ def guardrail_node(state: AgentState) -> Command[Literal["supervisor", "__end__"
             thread_id=state["thread_id"],
             patient_id=state["patient_id"],
             turn_no=state.get("turn_no", 1),
+            architecture_mode=arch_mode,
             supervisor_route="ESCALATED",
             route_reason=f"Emergency red flag detected: '{matched_term}'",
             agent_name="guardrail",
@@ -68,4 +73,4 @@ def guardrail_node(state: AgentState) -> Command[Literal["supervisor", "__end__"
             },
         )
 
-    return Command(goto="supervisor")
+    return Command(goto=next_node)

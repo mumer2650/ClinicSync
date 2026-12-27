@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from typing import Any, Literal
 
 from langchain_core.messages import AIMessage, SystemMessage
+from langgraph.graph import END
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -63,7 +64,8 @@ Today's clinic reference date is {reference_date}.
 Active patient_id: {patient_id}.
 {memory_block}
 
-First, use your read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
+First, use ONLY these read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
+Do NOT call `book_appointment` or any write tool—you only look up verified details; the system handles confirmation and booking after your summary.
 Always include the exact numeric `shift_id`, `doctor_id`, `start_at`, and `end_at` from the tool output in your summary."""
 
 BOOKING_EXTRACT_PROMPT = """Extract a structured BookingActionProposal from the conversation and verified tool outputs.
@@ -195,13 +197,22 @@ def _execute_booking_action(
     return None, "Unsupported booking action.", []
 
 
-def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "supervisor"]]:
-    """Verify slot availability, prepare pending_action, and route to HITL gate (or bypass)."""
+def booking_agent_node(state: AgentState) -> Command[Literal["verification_node", "booking_hitl", "supervisor", "__end__"]]:
+    """Verify slot availability, prepare pending_action, and route to verifier (Version C) or HITL (Version B)."""
     flags = state.get("config_flags") or {}
+    arch_mode = flags.get("architecture_mode", "full")
     memories = state.get("episodic_context") or []
     memory_block = (
         "Confirmed patient preferences:\n" + "\n".join(f"- {m['pref_key']}: {m['pref_value']}" for m in memories)
         if flags.get("use_memory", True) and memories
+        else ""
+    )
+
+    verify_errors = state.get("verification_errors") or []
+    retry_feedback = (
+        "\n\nPREVIOUS VERIFICATION FAILED — fix ALL of these errors before proposing again:\n"
+        + "\n".join(f"- {e}" for e in verify_errors)
+        if verify_errors
         else ""
     )
 
@@ -212,7 +223,8 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
             reference_date=SEED_REFERENCE_DATE,
             patient_id=state["patient_id"],
             memory_block=memory_block,
-        ),
+        )
+        + retry_feedback,
         tools=[get_doctor_availability, get_patient_appointments, get_waitlist_status],
         temperature=0.0,
         sql_query_type="SELECT",
@@ -222,7 +234,7 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
     proposal: BookingActionProposal = invoke_with_backoff(
         lambda: extractor.invoke(
             [
-                SystemMessage(content=BOOKING_EXTRACT_PROMPT),
+                SystemMessage(content=BOOKING_EXTRACT_PROMPT + retry_feedback),
                 *state["messages"],
                 lookup_msg,
             ]
@@ -231,9 +243,14 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
 
     if proposal.status != "ready" or not proposal.action_type:
         return Command(
-            goto="supervisor",
+            goto=END,
             update={
-                "messages": [AIMessage(content=proposal.clarification_message or lookup_msg.content)],
+                "messages": [
+                    AIMessage(
+                        content=proposal.clarification_message or lookup_msg.content,
+                        name="booking_agent",
+                    )
+                ],
                 "step_count": state.get("step_count", 0) + 1,
             },
         )
@@ -256,13 +273,26 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
     is_valid, err_msg = _enrich_and_validate_pending(pending_action)
     if not is_valid:
         return Command(
-            goto="supervisor",
+            goto=END,
             update={
-                "messages": [AIMessage(content=err_msg or lookup_msg.content)],
+                "messages": [
+                    AIMessage(
+                        content=err_msg or lookup_msg.content,
+                        name="booking_agent",
+                    )
+                ],
                 "step_count": state.get("step_count", 0) + 1,
             },
         )
 
+    # Version C (full): ALWAYS pass through Hybrid Verification Node before HITL/write
+    if arch_mode == "full":
+        return Command(
+            goto="verification_node",
+            update={"pending_action": pending_action},
+        )
+
+    # Version B (multi_no_verify): bypass verification_node
     turn_start = state.get("turn_start_ms") or now_ms()
     use_hitl = flags.get("use_hitl", True)
     use_memory = flags.get("use_memory", True)
@@ -272,26 +302,35 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
             thread_id=state["thread_id"],
             patient_id=state["patient_id"],
             turn_no=state.get("turn_no", 1),
+            architecture_mode=arch_mode,
             agent_name="booking_agent",
             tool_name=proposal.action_type,
             sql_query_type="NONE",
+            verification_status="skipped",
+            verify_retries=0,
             hitl_decision="pending",
             latency_ms=max(0, now_ms() - turn_start),
         )
         return Command(
             goto="booking_hitl",
-            update={"pending_action": pending_action},
+            update={
+                "pending_action": pending_action,
+                "verification_status": "skipped",
+            },
         )
 
-    # Bypass HITL (e.g. Baseline ablation)
+    # Bypass HITL (ablation)
     result, reply_text, alternatives = _execute_booking_action(pending_action, update_memory=use_memory)
     log_audit_event(
         thread_id=state["thread_id"],
         patient_id=state["patient_id"],
         turn_no=state.get("turn_no", 1),
+        architecture_mode=arch_mode,
         agent_name="booking_agent",
         tool_name=proposal.action_type,
         sql_query_type="WRITE" if result is not None else "NONE",
+        verification_status="skipped",
+        verify_retries=0,
         hitl_decision="bypassed",
         latency_ms=max(0, now_ms() - turn_start),
     )
@@ -299,6 +338,7 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
         goto="supervisor",
         update={
             "pending_action": None,
+            "verification_status": "skipped",
             "booking_result": result,
             "alternatives": alternatives,
             "messages": [AIMessage(content=reply_text)],
@@ -307,14 +347,18 @@ def booking_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "su
     )
 
 
-def booking_hitl_node(state: AgentState) -> Command[Literal["supervisor"]]:
+def booking_hitl_node(state: AgentState) -> Command[Literal["supervisor", "__end__"]]:
     """Pause via LangGraph interrupt() for human approval before committing any DB write."""
     pending = state.get("pending_action") or {}
     decision = interrupt(pending)
     resume_start = now_ms()
 
     flags = state.get("config_flags") or {}
+    arch_mode = flags.get("architecture_mode", "full")
     use_memory = flags.get("use_memory", True)
+    v_status = state.get("verification_status", "skipped")
+    v_retries = state.get("verify_retries", 0)
+    next_node: Literal["supervisor", "__end__"] = END if arch_mode == "single_agent" else "supervisor"
     approved = bool(decision.get("approved")) if isinstance(decision, dict) else bool(decision)
 
     if approved:
@@ -323,14 +367,17 @@ def booking_hitl_node(state: AgentState) -> Command[Literal["supervisor"]]:
             thread_id=state["thread_id"],
             patient_id=state["patient_id"],
             turn_no=state.get("turn_no", 1),
+            architecture_mode=arch_mode,
             agent_name="booking_agent",
             tool_name=pending.get("action_type"),
             sql_query_type="WRITE" if result is not None else "NONE",
+            verification_status=v_status,
+            verify_retries=v_retries,
             hitl_decision="approved",
             latency_ms=max(0, now_ms() - resume_start),
         )
         return Command(
-            goto="supervisor",
+            goto=next_node,
             update={
                 "pending_action": None,
                 "booking_result": result,
@@ -357,14 +404,17 @@ def booking_hitl_node(state: AgentState) -> Command[Literal["supervisor"]]:
         thread_id=state["thread_id"],
         patient_id=state["patient_id"],
         turn_no=state.get("turn_no", 1),
+        architecture_mode=arch_mode,
         agent_name="booking_agent",
         tool_name=pending.get("action_type"),
         sql_query_type="NONE",
+        verification_status=v_status,
+        verify_retries=v_retries,
         hitl_decision="rejected",
         latency_ms=max(0, now_ms() - resume_start),
     )
     return Command(
-        goto="supervisor",
+        goto=next_node,
         update={
             "pending_action": None,
             "booking_result": None,

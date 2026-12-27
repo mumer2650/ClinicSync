@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import apiClient, { ApiClientError } from "../api/client";
 import { formatDateTimeLabel } from "../api/constants";
 import HitlCard from "./HitlCard";
+import FormattedMessage from "./ui/FormattedMessage";
 import { BentoCard, IconBadge, OriginPill, StatusPill } from "./ui/Primitives";
 
 const SUGGESTED_PROMPTS = [
@@ -56,6 +57,7 @@ export default function ChatWindow({
   const [chatError, setChatError] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [configFlags, setConfigFlags] = useState({
+    architecture_mode: "full",
     use_memory: true,
     use_guardrail: true,
     use_hitl: true,
@@ -63,6 +65,8 @@ export default function ChatWindow({
 
   const scrollEndRef = useRef(null);
   const settingsRef = useRef(null);
+  const inFlightRef = useRef(false);
+  const lastQueuedPromptRef = useRef("");
 
   const hasPendingHitl = messages.some(
     (m) => m.pendingAction && m.hitlState === "pending"
@@ -95,10 +99,11 @@ export default function ChatWindow({
   const sendMessage = useCallback(
     async (rawText) => {
       const text = (rawText || "").trim();
-      if (!text || !patient?.id || sending || resuming || hasPendingHitl) {
+      if (!text || !patient?.id || sending || resuming || hasPendingHitl || inFlightRef.current) {
         return;
       }
 
+      inFlightRef.current = true;
       setChatError(null);
       setInput("");
       const userMsgId = `u_${Date.now()}`;
@@ -126,7 +131,9 @@ export default function ChatWindow({
 
         const primaryRoute =
           res.trace && res.trace.length > 0
-            ? res.trace[res.trace.length - 1].supervisor_route
+            ? [...res.trace]
+                .reverse()
+                .find((row) => row.supervisor_route)?.supervisor_route || null
             : null;
 
         if (res.status === "escalated") {
@@ -161,12 +168,34 @@ export default function ChatWindow({
           onClinicDataMutated?.();
         }
       } catch (err) {
-        setChatError(
-          err instanceof ApiClientError
-            ? `[${err.code}] ${err.message}`
-            : err?.message || "Failed to send message to ClinicSync AI."
-        );
+        const isApiErr = err instanceof ApiClientError;
+        if (isApiErr && (err.code === "LLM_TIMEOUT" || err.code === "RATE_LIMIT")) {
+          const content =
+            err.code === "LLM_TIMEOUT"
+              ? "⚠️ **The Gemini AI model is temporarily slow or unresponsive.**\n\nPlease retry your message in a few seconds, or use the **Clinic Portal** tab to browse doctors and book manually."
+              : "⚠️ **The Gemini API rate limit was reached.**\n\nPlease wait a few seconds and send your message again.";
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `err_${Date.now()}`,
+              role: "assistant",
+              content,
+              status: "completed",
+              timestamp: new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            },
+          ]);
+        } else {
+          setChatError(
+            isApiErr
+              ? `[${err.code}] ${err.message}`
+              : err?.message || "Failed to send message to ClinicSync AI."
+          );
+        }
       } finally {
+        inFlightRef.current = false;
         setSending(false);
       }
     },
@@ -182,9 +211,20 @@ export default function ChatWindow({
     ]
   );
 
-  // Automatically dispatch a prompt handed off from the Clinic Portal quick bar
+  // Automatically dispatch a prompt handed off from the Clinic Portal quick bar (StrictMode-safe)
   useEffect(() => {
-    if (queuedPrompt && patient?.id && !sending && !hasPendingHitl) {
+    if (!queuedPrompt) {
+      lastQueuedPromptRef.current = "";
+      return;
+    }
+    if (
+      patient?.id &&
+      !sending &&
+      !hasPendingHitl &&
+      !inFlightRef.current &&
+      lastQueuedPromptRef.current !== queuedPrompt
+    ) {
+      lastQueuedPromptRef.current = queuedPrompt;
       const promptToSend = queuedPrompt;
       onConsumeQueuedPrompt?.();
       sendMessage(promptToSend);
@@ -337,11 +377,29 @@ export default function ChatWindow({
             </button>
 
             {settingsOpen && (
-              <div className="absolute right-0 z-20 mt-2 w-60 rounded-[20px] border border-slate-200/80 bg-white p-3.5 shadow-[0_16px_36px_-12px_rgba(15,23,42,0.18)]">
+              <div className="absolute right-0 z-20 mt-2 w-64 rounded-[20px] border border-slate-200/80 bg-white p-3.5 shadow-[0_16px_36px_-12px_rgba(15,23,42,0.18)]">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                  Assistant Configuration
+                  Architecture Mode
                 </p>
-                <div className="mt-2.5 space-y-2 text-xs">
+                <select
+                  aria-label="Architecture Mode"
+                  value={configFlags.architecture_mode}
+                  onChange={(e) =>
+                    setConfigFlags((prev) => ({
+                      ...prev,
+                      architecture_mode: e.target.value,
+                    }))
+                  }
+                  className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-[#F4F5F9] px-3 py-1.5 text-xs font-medium text-[#16181D] focus:border-[#1D63FF] focus:outline-none"
+                >
+                  <option value="full">Version C — Full + Verifier</option>
+                  <option value="multi_no_verify">Version B — Multi (No Verifier)</option>
+                  <option value="single_agent">Version A — Single Agent</option>
+                </select>
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                  Safety &amp; Memory Flags
+                </p>
+                <div className="mt-2 space-y-2 text-xs">
                   {[
                     { key: "use_memory", label: "Episodic Memory" },
                     { key: "use_guardrail", label: "Emergency Guardrail" },
@@ -526,7 +584,11 @@ export default function ChatWindow({
                     </div>
                   )}
 
-                  <p className="whitespace-pre-wrap">{msg.content}</p>
+                  {isUser ? (
+                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                  ) : (
+                    <FormattedMessage content={msg.content} />
+                  )}
 
                   {/* Interactive HITL Approval Card */}
                   {msg.pendingAction && (

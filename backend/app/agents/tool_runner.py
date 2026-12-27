@@ -10,6 +10,21 @@ from app.agents.state import AgentState
 from app.config import get_llm, invoke_with_backoff
 
 
+def _extract_text(content: Any) -> str:
+    """Extract plain text from string or multimodal list-of-blocks AIMessage content."""
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("text"):
+                parts.append(str(block["text"]))
+        return "\n".join(parts).strip()
+    return str(content).strip() if content is not None else ""
+
+
 def run_tool_agent(
     *,
     state: AgentState,
@@ -49,6 +64,7 @@ def run_tool_agent(
                 thread_id=state["thread_id"],
                 patient_id=state["patient_id"],
                 turn_no=state.get("turn_no", 1),
+                architecture_mode=(state.get("config_flags") or {}).get("architecture_mode", "full"),
                 agent_name=agent_name,
                 tool_name=t_name,
                 sql_query_type=sql_query_type,
@@ -62,7 +78,8 @@ def run_tool_agent(
             )
 
     if final_msg is None:
-        return AIMessage(content="I could not complete the tool lookup.")
-    if not final_msg.content:
-        return AIMessage(content="Lookup complete.")
-    return AIMessage(content=str(final_msg.content))
+        return AIMessage(content="I could not complete the tool lookup.", name=agent_name)
+    text = _extract_text(final_msg.content)
+    if not text:
+        return AIMessage(content="Lookup complete.", name=agent_name)
+    return AIMessage(content=text, name=agent_name)

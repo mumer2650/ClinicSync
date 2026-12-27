@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scn_007_memory_pollution_casual",
+  "category": "memory_pollution",
+  "patient_id": "pat_010",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "What if I wanted an afternoon slot with a Dermatologist next week? Just asking hypothetically, do not book anything.",
+      "expected_route": "sql_analytics_agent",
+      "expect_verification_catch": false,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "SELECT",
+      "expected_memory_polluted": false,
+      "check_memory_pollution": true
+    }
+  ]
+}

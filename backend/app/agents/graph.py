@@ -9,9 +9,11 @@ from langgraph.graph import START, StateGraph
 
 from app.agents.booking_agent import booking_agent_node, booking_hitl_node
 from app.agents.guardrail import guardrail_node
+from app.agents.single_agent import single_agent_node
 from app.agents.sql_agent import sql_analytics_node
 from app.agents.state import AgentState
 from app.agents.supervisor import supervisor_node
+from app.agents.verification_node import verification_node
 from app.agents.web_agent import web_search_node
 from app.db.session import get_checkpoints_db_path
 
@@ -33,9 +35,11 @@ def build_graph(checkpointer: BaseCheckpointSaver | None = None):
     builder = StateGraph(AgentState)
     builder.add_node("guardrail", guardrail_node)
     builder.add_node("supervisor", supervisor_node)
+    builder.add_node("single_agent", single_agent_node)
     builder.add_node("sql_analytics_agent", sql_analytics_node)
     builder.add_node("web_search_agent", web_search_node)
     builder.add_node("booking_agent", booking_agent_node)
+    builder.add_node("verification_node", verification_node)
     builder.add_node("booking_hitl", booking_hitl_node)
 
     builder.add_edge(START, "guardrail")

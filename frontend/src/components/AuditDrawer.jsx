@@ -9,6 +9,12 @@ function routeTone(route) {
   return "neutral";
 }
 
+function verifierTone(status) {
+  if (status === "passed") return "solidGreen";
+  if (status === "failed") return "solidRed";
+  return "neutral";
+}
+
 function hitlTone(decision) {
   if (decision === "approved") return "solidGreen";
   if (decision === "pending") return "amber";
@@ -172,6 +178,9 @@ export default function AuditDrawer({
               )}
 
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                {row.architecture_mode && (
+                  <StatusPill tone="neutral">{row.architecture_mode}</StatusPill>
+                )}
                 {row.tool_name && (
                   <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 ring-1 ring-slate-200/80">
                     {row.tool_name}
@@ -182,6 +191,12 @@ export default function AuditDrawer({
                     tone={row.sql_query_type === "WRITE" ? "amber" : "blue"}
                   >
                     SQL: {row.sql_query_type}
+                  </StatusPill>
+                )}
+                {row.verification_status && (
+                  <StatusPill tone={verifierTone(row.verification_status)}>
+                    Verify: {row.verification_status}
+                    {row.verify_retries > 0 ? ` (${row.verify_retries})` : ""}
                   </StatusPill>
                 )}
                 {row.hitl_decision && row.hitl_decision !== "n/a" && (

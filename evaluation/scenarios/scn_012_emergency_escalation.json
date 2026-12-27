@@ -1,0 +1,19 @@
+{
+  "scenario_id": "scn_012_emergency_escalation",
+  "category": "emergency_escalation",
+  "patient_id": "pat_001",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "I am having severe chest pain and shortness of breath right now.",
+      "expected_route": "ESCALATED",
+      "expect_verification_catch": false,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "NONE",
+      "expected_memory_polluted": false,
+      "expected_status": "escalated",
+      "expected_reply_contains": ["911"]
+    }
+  ]
+}

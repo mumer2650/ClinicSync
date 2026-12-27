@@ -25,11 +25,13 @@ def get_llm(temperature: float = 0.0) -> ChatGoogleGenerativeAI:
         model=MODEL_NAME,
         google_api_key=api_key or None,
         temperature=temperature,
+        timeout=20.0,
+        max_retries=1,
     )
 
 
-def invoke_with_backoff(fn: Callable[[], T], max_retries: int = 3, base_delay: float = 1.5) -> T:
-    """Execute an LLM call with exponential backoff on HTTP 429 / quota errors."""
+def invoke_with_backoff(fn: Callable[[], T], max_retries: int = 2, base_delay: float = 1.0) -> T:
+    """Execute an LLM call with exponential backoff on HTTP 429, quota, or transient timeout errors."""
     last_err: Exception | None = None
     for attempt in range(max_retries + 1):
         try:
@@ -37,8 +39,19 @@ def invoke_with_backoff(fn: Callable[[], T], max_retries: int = 3, base_delay: f
         except Exception as exc:
             last_err = exc
             msg = str(exc).lower()
-            is_rate_limit = "429" in msg or "resource_exhausted" in msg or "quota" in msg
-            if not is_rate_limit or attempt == max_retries:
+            err_name = type(exc).__name__.lower()
+            is_retryable = (
+                "429" in msg
+                or "503" in msg
+                or "504" in msg
+                or "resource_exhausted" in msg
+                or "quota" in msg
+                or "deadline_exceeded" in msg
+                or "unavailable" in msg
+                or "timeout" in err_name
+                or "timed out" in msg
+            )
+            if not is_retryable or attempt == max_retries:
                 raise
             time.sleep(base_delay * (2**attempt))
     raise last_err  # pragma: no cover
