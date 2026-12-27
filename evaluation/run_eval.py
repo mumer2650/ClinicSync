@@ -53,6 +53,24 @@ def _percentile(values: list[float], pct: float) -> float:
     return round(ordered[f] + (ordered[c] - ordered[f]) * (k - f), 1)
 
 
+def _post_with_retry(
+    client: httpx.Client,
+    path: str,
+    payload: dict[str, Any],
+    max_retries: int = 4,
+    base_delay: float = 10.0,
+) -> httpx.Response:
+    """POST with exponential backoff on transient 429/503/504 responses."""
+    for attempt in range(max_retries + 1):
+        res = client.post(path, json=payload)
+        if res.status_code not in (429, 503, 504) or attempt == max_retries:
+            return res
+        wait_s = base_delay * (2**attempt)
+        print(f"    [retry {attempt + 1}/{max_retries}] HTTP {res.status_code} on {path} — sleeping {wait_s:.0f}s...")
+        time.sleep(wait_s)
+    return res  # pragma: no cover
+
+
 def _get_patient_memory(client: httpx.Client, patient_id: str) -> list[dict[str, str]]:
     res = client.get("/api/patients")
     res.raise_for_status()
@@ -116,9 +134,10 @@ def _evaluate_mode(
             mem_before = _get_patient_memory(client, patient_id) if turn.get("check_memory_pollution") else []
 
             t0 = time.perf_counter()
-            chat_res = client.post(
+            chat_res = _post_with_retry(
+                client,
                 "/chat",
-                json={
+                {
                     "thread_id": thread_id,
                     "patient_id": patient_id,
                     "message": turn["user_message"],
@@ -162,9 +181,10 @@ def _evaluate_mode(
                 hitl_total += 1
                 if status == "awaiting_approval":
                     if hitl_action is not None:
-                        res_r = client.post(
+                        res_r = _post_with_retry(
+                            client,
                             "/chat/resume",
-                            json={
+                            {
                                 "thread_id": thread_id,
                                 "approved": bool(hitl_action.get("approved", False)),
                                 "user_note": hitl_action.get("user_note"),
@@ -286,6 +306,20 @@ def main() -> None:
     summaries: list[dict[str, Any]] = []
     all_traces: list[dict[str, Any]] = []
 
+    def _flush_results() -> None:
+        (args.results_dir / "eval_traces.json").write_text(
+            json.dumps(all_traces, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        (args.results_dir / "ablation_summary.json").write_text(
+            json.dumps(summaries, indent=2), encoding="utf-8"
+        )
+        csv_path = args.results_dir / "ablation_summary.csv"
+        if summaries:
+            with csv_path.open("w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=list(summaries[0].keys()))
+                writer.writeheader()
+                writer.writerows(summaries)
+
     with httpx.Client(base_url=args.base_url, timeout=90.0) as client:
         for mode in modes:
             if mode not in MODE_CONFIGS:
@@ -294,20 +328,8 @@ def main() -> None:
             summary, traces = _evaluate_mode(client, mode, scenarios, delay_seconds=args.delay)
             summaries.append(summary)
             all_traces.extend(traces)
+            _flush_results()
             print(f"  -> {json.dumps(summary)}")
-
-    (args.results_dir / "eval_traces.json").write_text(
-        json.dumps(all_traces, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    (args.results_dir / "ablation_summary.json").write_text(
-        json.dumps(summaries, indent=2), encoding="utf-8"
-    )
-    csv_path = args.results_dir / "ablation_summary.csv"
-    if summaries:
-        with csv_path.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(summaries[0].keys()))
-            writer.writeheader()
-            writer.writerows(summaries)
 
     print(f"Saved evaluation results to {args.results_dir}")
 

@@ -1,5 +1,7 @@
 """Admin, shift simulation, audit log, and deterministic seed-reset endpoints."""
 
+import json
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Query
@@ -13,6 +15,8 @@ from app.db.seed_db import seed_database
 from app.db.session import get_db
 from app.errors import ApiError
 from app.routers.chat import reset_graph_cache
+
+_EVAL_RESULTS_DIR = Path(__file__).resolve().parents[3] / "evaluation" / "results"
 
 router = APIRouter(prefix="/api", tags=["admin"])
 
@@ -103,4 +107,43 @@ def reset_seed(req: SeedResetRequest | None = None) -> dict[str, Any]:
         "status": "reset_complete",
         "reference_date": ref_date,
         "counts": counts,
+    }
+
+
+def _read_json_if_exists(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+@router.get("/admin/eval-results")
+def get_eval_results() -> dict[str, Any]:
+    """Return deterministic A/B/C summaries, judge scores, and scenario pass/fail matrix."""
+    summary = _read_json_if_exists(_EVAL_RESULTS_DIR / "ablation_summary.json")
+    judge_scores = _read_json_if_exists(_EVAL_RESULTS_DIR / "judge_scores.json")
+    raw_traces = _read_json_if_exists(_EVAL_RESULTS_DIR / "eval_traces.json")
+
+    scenario_matrix = [
+        {
+            "scenario_id": t.get("scenario_id"),
+            "category": t.get("category"),
+            "architecture_mode": t.get("architecture_mode"),
+            "passed": bool(t.get("passed")),
+            "turn_count": len(t.get("turns") or []),
+            "total_latency_ms": round(
+                sum(float(turn.get("latency_ms") or 0) for turn in (t.get("turns") or [])),
+                1,
+            ),
+        }
+        for t in raw_traces
+    ]
+
+    return {
+        "summary": summary,
+        "judge_scores": judge_scores,
+        "scenario_matrix": scenario_matrix,
     }

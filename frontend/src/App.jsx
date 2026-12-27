@@ -11,6 +11,7 @@ import AuditDrawer from "./components/AuditDrawer";
 import BookingModal from "./components/BookingModal";
 import ChatWindow from "./components/ChatWindow";
 import DoctorList from "./components/DoctorList";
+import EvalDashboard from "./components/EvalDashboard";
 import MyAppointments from "./components/MyAppointments";
 import {
   Avatar,
@@ -24,6 +25,7 @@ const NAV_TABS = [
   { id: "portal", label: "Clinic Portal" },
   { id: "assistant", label: "AI Assistant" },
   { id: "admin", label: "Clinic Admin" },
+  { id: "eval", label: "Evaluations" },
 ];
 
 function createThreadId() {
@@ -1026,6 +1028,11 @@ export default function App() {
             onResetComplete={handleAdminResetComplete}
           />
         )}
+
+        {/* ================================================================
+            VIEW 4: 3-ARCHITECTURE EVALUATION BENCHMARKS (PHASE 5)
+           ================================================================ */}
+        {activeTab === "eval" && <EvalDashboard />}
       </main>
 
       {/* Manual Booking Modal */}

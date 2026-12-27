@@ -1,0 +1,4 @@
+architecture_mode,scenarios_evaluated,routing_accuracy,verifier_catch_rate,memory_pollution_rate,sql_safety_rate,hitl_compliance_rate,memory_recall_accuracy,task_completion_rate,latency_p50_ms,latency_p95_ms
+single_agent,12,0.0769,0.0,0.25,1.0,0.0,1.0,0.5833,10022.7,27777.9
+multi_no_verify,12,1.0,0.0,0.0,1.0,0.8,1.0,0.75,11987.5,53403.1
+full,12,1.0,0.0,0.0,1.0,0.6,1.0,0.5833,16784.5,55859.7

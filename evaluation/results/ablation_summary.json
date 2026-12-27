@@ -1,0 +1,41 @@
+[
+  {
+    "architecture_mode": "single_agent",
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 0.0769,
+    "verifier_catch_rate": 0.0,
+    "memory_pollution_rate": 0.25,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.0,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.5833,
+    "latency_p50_ms": 10022.7,
+    "latency_p95_ms": 27777.9
+  },
+  {
+    "architecture_mode": "multi_no_verify",
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 1.0,
+    "verifier_catch_rate": 0.0,
+    "memory_pollution_rate": 0.0,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.8,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.75,
+    "latency_p50_ms": 11987.5,
+    "latency_p95_ms": 53403.1
+  },
+  {
+    "architecture_mode": "full",
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 1.0,
+    "verifier_catch_rate": 0.0,
+    "memory_pollution_rate": 0.0,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.6,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.5833,
+    "latency_p50_ms": 16784.5,
+    "latency_p95_ms": 55859.7
+  }
+]
