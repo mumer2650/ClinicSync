@@ -214,6 +214,11 @@ export function resetSeed(payload = {}, options = {}) {
   });
 }
 
+/** GET /api/admin/eval-results */
+export function getEvalResults(options = {}) {
+  return requestJson("/api/admin/eval-results", options);
+}
+
 export const apiClient = {
   getApiBaseUrl,
   healthCheck,
@@ -227,6 +232,7 @@ export const apiClient = {
   getAuditLogs,
   updateShift,
   resetSeed,
+  getEvalResults,
 };
 
 export default apiClient;

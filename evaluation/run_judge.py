@@ -64,6 +64,28 @@ Trace JSON:
 {trace_json}"""
 
 
+def _stratified_sample(traces: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    """Select an even mix of traces across architecture modes (A, B, and C)."""
+    if limit <= 0 or limit >= len(traces):
+        return traces
+    by_mode: dict[str, list[dict[str, Any]]] = {}
+    for t in traces:
+        by_mode.setdefault(t.get("architecture_mode", "unknown"), []).append(t)
+
+    picked: list[dict[str, Any]] = []
+    idx = 0
+    while len(picked) < limit:
+        added = False
+        for mode_items in by_mode.values():
+            if idx < len(mode_items) and len(picked) < limit:
+                picked.append(mode_items[idx])
+                added = True
+        if not added:
+            break
+        idx += 1
+    return picked
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="ClinicSync Offline LLM-as-a-Judge")
     parser.add_argument("--traces", type=Path, default=DEFAULT_TRACES)
@@ -74,8 +96,9 @@ def main() -> None:
         default=os.getenv("JUDGE_MODEL", "gemini-4-hydrogen"),
         help="Judge model ID (Gemini 4 Hydrogen by default).",
     )
-    parser.add_argument("--limit", type=int, default=20, help="Number of traces to score.")
+    parser.add_argument("--limit", type=int, default=18, help="Number of stratified traces to score.")
     parser.add_argument("--delay", type=float, default=13.0, help="Seconds between API calls (5 RPM pacing).")
+    parser.add_argument("--timeout", type=float, default=45.0, help="Per-call HTTP timeout in seconds.")
     args = parser.parse_args()
 
     if not args.traces.exists():
@@ -84,7 +107,7 @@ def main() -> None:
         )
 
     traces: list[dict[str, Any]] = json.loads(args.traces.read_text(encoding="utf-8"))
-    subset = traces[: args.limit] if args.limit > 0 else traces
+    subset = _stratified_sample(traces, args.limit)
 
     from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -92,15 +115,38 @@ def main() -> None:
     judge = ChatGoogleGenerativeAI(
         model=args.model,
         google_api_key=api_key or None,
-        temperature=0.0,
+        timeout=args.timeout,
+        max_retries=1,
     ).with_structured_output(JudgeScore)
 
     results: list[dict[str, Any]] = []
     cal_rows: list[dict[str, Any]] = []
 
+    def _flush() -> None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+        with args.calibration_csv.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=CALIBRATION_COLUMNS)
+            writer.writeheader()
+            writer.writerows(cal_rows)
+
     for idx, item in enumerate(subset, start=1):
         prompt = JUDGE_PROMPT.format(trace_json=json.dumps(item, ensure_ascii=False))
-        score: JudgeScore = judge.invoke(prompt)
+        score: JudgeScore | None = None
+        for attempt in range(3):
+            try:
+                score = judge.invoke(prompt)
+                break
+            except Exception as exc:
+                if attempt == 2:
+                    print(f"[{idx}/{len(subset)}] FAILED {item['scenario_id']}: {exc}", flush=True)
+                else:
+                    wait_s = 10.0 * (2**attempt)
+                    print(f"  [retry {attempt + 1}/2] {type(exc).__name__} — sleeping {wait_s:.0f}s...", flush=True)
+                    time.sleep(wait_s)
+        if score is None:
+            continue
+
         record = {
             "scenario_id": item["scenario_id"],
             "thread_id": item["thread_id"],
@@ -128,19 +174,15 @@ def main() -> None:
                 "notes": "",
             }
         )
-        print(f"[{idx}/{len(subset)}] {item['scenario_id']} ({item['architecture_mode']}): {score.model_dump()}")
+        _flush()
+        print(
+            f"[{idx}/{len(subset)}] {item['scenario_id']} ({item['architecture_mode']}): {score.model_dump()}",
+            flush=True,
+        )
         if idx < len(subset) and args.delay > 0:
             time.sleep(args.delay)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    with args.calibration_csv.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=CALIBRATION_COLUMNS)
-        writer.writeheader()
-        writer.writerows(cal_rows)
-
-    print(f"Saved judge scores to {args.output} and calibration sheet to {args.calibration_csv}")
+    print(f"Saved {len(results)} judge scores to {args.output} and calibration sheet to {args.calibration_csv}", flush=True)
 
 
 if __name__ == "__main__":
