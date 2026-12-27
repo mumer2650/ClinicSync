@@ -144,7 +144,7 @@ class EpisodicMemory(Base):
 
 
 class AuditLog(Base):
-    """Full execution, routing, SQL, and HITL audit trail."""
+    """Full execution, routing, SQL, verification, and HITL audit trail."""
 
     __tablename__ = "audit_logs"
     __table_args__ = (Index("ix_audit_thread", "thread_id", "turn_no"),)
@@ -153,12 +153,15 @@ class AuditLog(Base):
     thread_id: Mapped[str] = mapped_column(String(64), nullable=False)
     patient_id: Mapped[str] = mapped_column(String(20), nullable=False)
     turn_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    architecture_mode: Mapped[str] = mapped_column(String(20), default="full", nullable=False)
     supervisor_route: Mapped[str | None] = mapped_column(String(40), nullable=True)
     route_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     agent_name: Mapped[str | None] = mapped_column(String(40), nullable=True)
     tool_name: Mapped[str | None] = mapped_column(String(60), nullable=True)
     sql_query_type: Mapped[str | None] = mapped_column(String(10), nullable=True)
     model_used: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    verification_status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    verify_retries: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     hitl_decision: Mapped[str | None] = mapped_column(String(20), nullable=True)
     latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
     timestamp: Mapped[str] = mapped_column(String(19), nullable=False)  # ISO-8601

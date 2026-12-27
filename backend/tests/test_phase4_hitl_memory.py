@@ -6,9 +6,9 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.agents import audit_helper, booking_agent, supervisor
+from app.agents import audit_helper, booking_agent, supervisor, verification_node
 from app.agents.graph import build_graph, create_sqlite_checkpointer
-from app.agents.state import RouteDecision
+from app.agents.state import RouteDecision, SemanticCheckResult
 from app.db import session as db_session
 from app.db.seed_db import seed_database
 from app.db.session import create_clinic_engine
@@ -77,6 +77,11 @@ def _setup_booking_mocks(monkeypatch, shift_id: int):
     )
     monkeypatch.setattr(supervisor, "get_llm", lambda temperature=0.0: sup_llm)
     monkeypatch.setattr(booking_agent, "get_llm", lambda temperature=0.0: book_llm)
+    monkeypatch.setattr(
+        verification_node,
+        "get_llm",
+        lambda temperature=0.0: _FakeLLM([SemanticCheckResult(passed=True, errors=[])]),
+    )
     monkeypatch.setattr(
         booking_agent,
         "run_tool_agent",

@@ -1,4 +1,4 @@
-"""LangGraph AgentState and Pydantic RouteDecision schemas."""
+"""LangGraph AgentState, RouteDecision, and SemanticCheckResult schemas."""
 
 from typing import Annotated, Any, Literal, TypedDict
 
@@ -22,6 +22,18 @@ class RouteDecision(BaseModel):
     )
 
 
+class SemanticCheckResult(BaseModel):
+    """Lightweight semantic verification result for multi-turn booking constraints."""
+
+    passed: bool = Field(
+        description="True if proposal satisfies all multi-turn user constraints."
+    )
+    errors: list[str] = Field(
+        default_factory=list,
+        description="Specific constraint violations (e.g., wrong time window, avoided day, wrong specialty).",
+    )
+
+
 class AgentState(TypedDict):
     """Shared graph state persisted across turns via SqliteSaver."""
 
@@ -30,9 +42,12 @@ class AgentState(TypedDict):
     patient_id: str
     turn_no: int
     step_count: int
-    config_flags: dict[str, bool]
+    config_flags: dict[str, Any]
     episodic_context: list[dict[str, str]]
     pending_action: dict[str, Any] | None
+    verify_retries: int
+    verification_status: Literal["passed", "failed", "skipped"]
+    verification_errors: list[str]
     booking_result: dict[str, Any] | None
     alternatives: list[dict[str, Any]]
     escalated: bool

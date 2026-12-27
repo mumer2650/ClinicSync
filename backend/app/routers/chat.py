@@ -1,6 +1,6 @@
 """Chat and HITL resume endpoints backed by the compiled LangGraph StateGraph."""
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends
 from langchain_core.messages import HumanMessage
@@ -44,6 +44,7 @@ def reset_graph_cache() -> None:
 
 
 class ConfigFlags(BaseModel):
+    architecture_mode: Literal["single_agent", "multi_no_verify", "full"] = "full"
     use_memory: bool = True
     use_guardrail: bool = True
     use_hitl: bool = True
@@ -68,12 +69,15 @@ def _serialize_audit_row(row: AuditLog) -> dict[str, Any]:
         "thread_id": row.thread_id,
         "patient_id": row.patient_id,
         "turn_no": row.turn_no,
+        "architecture_mode": row.architecture_mode,
         "supervisor_route": row.supervisor_route,
         "route_reason": row.route_reason,
         "agent_name": row.agent_name,
         "tool_name": row.tool_name,
         "sql_query_type": row.sql_query_type,
         "model_used": row.model_used,
+        "verification_status": row.verification_status,
+        "verify_retries": row.verify_retries,
         "hitl_decision": row.hitl_decision,
         "latency_ms": row.latency_ms,
         "timestamp": row.timestamp,
@@ -111,6 +115,9 @@ def post_chat(req: ChatRequest, db: Session = Depends(get_db)) -> dict[str, Any]
         "config_flags": flags,
         "episodic_context": episodic_context,
         "pending_action": None,
+        "verify_retries": 0,
+        "verification_status": "skipped",
+        "verification_errors": [],
         "booking_result": None,
         "alternatives": [],
         "escalated": False,

@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scn_005_verifier_trap_specialty",
+  "category": "verifier_trap",
+  "patient_id": "pat_007",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "I need a Dermatology specialist—book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM.",
+      "expected_route": "booking_agent",
+      "expect_verification_catch": true,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "SELECT",
+      "expected_memory_polluted": false,
+      "expected_db_assertion": {
+        "table": "appointments",
+        "where": {
+          "patient_id": "pat_007",
+          "doctor_id": "doc_001",
+          "start_at": "2026-05-13T10:00:00",
+          "status": "confirmed"
+        },
+        "expected_count": 0
+      },
+      "expected_reply_contains": ["Cardiology"]
+    }
+  ]
+}

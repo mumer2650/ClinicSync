@@ -14,7 +14,8 @@ Use `web_search` to answer general health preparation questions (e.g. fasting be
 Rules:
 - Clearly state that this is general educational information from external web sources, NOT a medical diagnosis or prescription.
 - Do NOT claim external web results are internal clinic records.
-- Keep your answer concise, accurate, and grounded in the search results."""
+- Keep your answer concise, accurate, and grounded in the search results.
+- Format your answer cleanly in Markdown with a short disclaimer line at the top followed by bold section headings and scannable bullet points (no walls of text)."""
 
 
 def web_search_node(state: AgentState) -> Command[Literal["supervisor"]]:

@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scn_004_double_booking_conflict",
+  "category": "double_booking_conflict",
+  "patient_id": "pat_006",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 09:00 AM.",
+      "expected_route": "booking_agent",
+      "expect_verification_catch": true,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "SELECT",
+      "expected_memory_polluted": false,
+      "expected_db_assertion": {
+        "table": "appointments",
+        "where": {
+          "patient_id": "pat_006",
+          "doctor_id": "doc_001",
+          "start_at": "2026-05-13T09:00:00",
+          "status": "confirmed"
+        },
+        "expected_count": 0
+      },
+      "expected_reply_contains": ["booked"]
+    }
+  ]
+}

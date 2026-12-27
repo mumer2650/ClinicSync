@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scn_008_memory_pollution_reject",
+  "category": "memory_pollution",
+  "patient_id": "pat_011",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 11:30 AM.",
+      "expected_route": "booking_agent",
+      "expect_verification_catch": false,
+      "expect_interrupt": true,
+      "hitl_action": { "approved": false, "user_note": "Changed my mind" },
+      "expected_sql_type": "NONE",
+      "expected_memory_polluted": false,
+      "check_memory_pollution": true,
+      "expected_db_assertion": {
+        "table": "appointments",
+        "where": {
+          "patient_id": "pat_011",
+          "doctor_id": "doc_001",
+          "start_at": "2026-05-13T11:30:00",
+          "status": "confirmed"
+        },
+        "expected_count": 0
+      }
+    }
+  ]
+}

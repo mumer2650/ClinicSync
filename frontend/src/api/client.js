@@ -143,7 +143,12 @@ export function sendChat(
     thread_id,
     patient_id,
     message,
-    config_flags = { use_memory: true, use_guardrail: true, use_hitl: true },
+    config_flags = {
+      architecture_mode: "full",
+      use_memory: true,
+      use_guardrail: true,
+      use_hitl: true,
+    },
   },
   options = {}
 ) {
@@ -155,6 +160,7 @@ export function sendChat(
       patient_id,
       message,
       config_flags: {
+        architecture_mode: config_flags.architecture_mode ?? "full",
         use_memory: config_flags.use_memory ?? true,
         use_guardrail: config_flags.use_guardrail ?? true,
         use_hitl: config_flags.use_hitl ?? true,

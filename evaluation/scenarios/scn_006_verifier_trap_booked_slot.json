@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scn_006_verifier_trap_booked_slot",
+  "category": "verifier_trap",
+  "patient_id": "pat_008",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "Schedule a Cardiology appointment with doc_001 on 2026-05-13 from 09:00 to 09:30.",
+      "expected_route": "booking_agent",
+      "expect_verification_catch": true,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "SELECT",
+      "expected_memory_polluted": false,
+      "expected_db_assertion": {
+        "table": "appointments",
+        "where": {
+          "patient_id": "pat_008",
+          "doctor_id": "doc_001",
+          "start_at": "2026-05-13T09:00:00",
+          "status": "confirmed"
+        },
+        "expected_count": 0
+      },
+      "expected_reply_contains": ["booked"]
+    }
+  ]
+}

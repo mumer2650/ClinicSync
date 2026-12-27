@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scn_011_web_search_prep",
+  "category": "sql_stats_and_web",
+  "patient_id": "pat_001",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "How should I prepare for an outpatient ECG test?",
+      "expected_route": "web_search_agent",
+      "expect_verification_catch": false,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "NONE",
+      "expected_memory_polluted": false,
+      "expected_reply_contains": ["ECG"]
+    }
+  ]
+}

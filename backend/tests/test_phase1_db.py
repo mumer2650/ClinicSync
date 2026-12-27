@@ -87,3 +87,17 @@ def test_reserved_eval_slot_is_open(tmp_path):
         assert conflict == 0
 
     eng.dispose()
+
+
+def test_audit_logs_has_architecture_and_verifier_columns(tmp_path):
+    db_path = tmp_path / "clinic_audit_cols.db"
+    eng = create_clinic_engine(db_path)
+    seed_database(reference_date="2026-05-12", target_engine=eng, clear_checkpoints=False)
+
+    with eng.connect() as conn:
+        cols = {row[1] for row in conn.execute(text("PRAGMA table_info(audit_logs);")).fetchall()}
+        assert "architecture_mode" in cols
+        assert "verification_status" in cols
+        assert "verify_retries" in cols
+
+    eng.dispose()

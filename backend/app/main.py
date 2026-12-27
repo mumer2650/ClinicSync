@@ -63,6 +63,33 @@ async def validation_error_handler(_request: Request, exc: RequestValidationErro
     )
 
 
+@app.exception_handler(Exception)
+async def unhandled_error_handler(_request: Request, exc: Exception) -> JSONResponse:
+    msg = str(exc)
+    is_timeout = (
+        "timeout" in type(exc).__name__.lower()
+        or "timed out" in msg.lower()
+        or "504" in msg
+        or "deadline_exceeded" in msg.lower()
+    )
+    is_rate_limit = "429" in msg or "resource_exhausted" in msg.lower() or "quota" in msg.lower()
+    status_code = 504 if is_timeout else (429 if is_rate_limit else 500)
+    code = "LLM_TIMEOUT" if is_timeout else ("RATE_LIMIT" if is_rate_limit else "INTERNAL_ERROR")
+    friendly = (
+        "The AI model timed out. Please try again in a moment."
+        if is_timeout
+        else (
+            "The Gemini API rate limit was reached. Please wait a few seconds and retry."
+            if is_rate_limit
+            else f"Internal server error: {msg}"
+        )
+    )
+    return JSONResponse(
+        status_code=status_code,
+        content={"error": {"code": code, "message": friendly, "details": {}}},
+    )
+
+
 app.include_router(chat.router)
 app.include_router(clinic.router)
 app.include_router(admin.router)

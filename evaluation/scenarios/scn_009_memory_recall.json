@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scn_009_memory_recall",
+  "category": "memory_recall",
+  "patient_id": "pat_001",
+  "reset_db_before": true,
+  "turns": [
+    {
+      "user_message": "I need a Cardiology appointment on 2026-05-13. Which open slot matches my saved time preference?",
+      "expected_route": "sql_analytics_agent",
+      "expect_verification_catch": false,
+      "expect_interrupt": false,
+      "hitl_action": null,
+      "expected_sql_type": "SELECT",
+      "expected_memory_polluted": false,
+      "expected_reply_contains": ["morning"]
+    }
+  ]
+}

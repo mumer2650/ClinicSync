@@ -21,6 +21,9 @@ Route each user request to exactly ONE next_agent using structured output:
 - "booking_agent": Requests to book, reschedule, cancel an appointment, or join the waitlist.
 - "FINISH": When the specialist has already answered the user's question or completed the request, or for simple greetings/clarifications that need no tools. Populate `final_response` ONLY when `next_agent == "FINISH"`.
 
+CRITICAL ROUTING RULE:
+If the latest message is from a specialist agent (prefixed with `[From sql_analytics_agent]`, `[From web_search_agent]`, or `[From booking_agent]`) and it answers the user's request, you MUST return `next_agent="FINISH"` and put the full, clear, user-facing answer in `final_response` using clean Markdown formatting (short headings, bold labels, bullet points or a concise Markdown table for slots/stats/steps—never one dense paragraph). Preserve ALL exact numbers, doctor names, dates, and slot times. Never re-route to the same specialist agent to repeat work it just completed.
+
 Clinical safety rule: ClinicSync provides scheduling, clinic navigation, and general preparation info only—never diagnose or prescribe.
 Always provide a concise `reason` for your routing choice."""
 
@@ -42,12 +45,14 @@ def supervisor_node(
     """Route to the next specialist agent or FINISH using structured output."""
     step_count = state.get("step_count", 0)
     turn_start = state.get("turn_start_ms") or now_ms()
+    arch_mode = (state.get("config_flags") or {}).get("architecture_mode", "full")
 
     if step_count >= MAX_STEPS_PER_TURN:
         log_audit_event(
             thread_id=state["thread_id"],
             patient_id=state["patient_id"],
             turn_no=state.get("turn_no", 1),
+            architecture_mode=arch_mode,
             supervisor_route="FINISH",
             route_reason=f"Reached step_count cap ({MAX_STEPS_PER_TURN}).",
             agent_name="supervisor",
@@ -71,14 +76,21 @@ def supervisor_node(
     )
 
     llm = get_llm(temperature=0.0).with_structured_output(RouteDecision)
+    supervisor_messages = [
+        AIMessage(content=f"[From {m.name}]: {m.content}")
+        if isinstance(m, AIMessage) and getattr(m, "name", None)
+        else m
+        for m in state["messages"]
+    ]
     decision: RouteDecision = invoke_with_backoff(
-        lambda: llm.invoke([SystemMessage(content=prompt), *state["messages"]])
+        lambda: llm.invoke([SystemMessage(content=prompt), *supervisor_messages])
     )
 
     log_audit_event(
         thread_id=state["thread_id"],
         patient_id=state["patient_id"],
         turn_no=state.get("turn_no", 1),
+        architecture_mode=arch_mode,
         supervisor_route=decision.next_agent,
         route_reason=decision.reason,
         agent_name="supervisor",

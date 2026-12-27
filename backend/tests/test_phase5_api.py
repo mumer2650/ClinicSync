@@ -6,9 +6,9 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.orm import sessionmaker
 
-from app.agents import audit_helper, booking_agent, supervisor
+from app.agents import audit_helper, booking_agent, supervisor, verification_node
 from app.agents.graph import build_graph, create_sqlite_checkpointer
-from app.agents.state import RouteDecision
+from app.agents.state import RouteDecision, SemanticCheckResult
 from app.db import session as db_session
 from app.db.seed_db import seed_database
 from app.db.session import create_clinic_engine
@@ -185,6 +185,11 @@ def test_chat_hitl_escalation_audit_and_admin(api_client, monkeypatch):
     monkeypatch.setattr(supervisor, "get_llm", lambda temperature=0.0: sup_llm)
     monkeypatch.setattr(booking_agent, "get_llm", lambda temperature=0.0: book_llm)
     monkeypatch.setattr(
+        verification_node,
+        "get_llm",
+        lambda temperature=0.0: _FakeLLM([SemanticCheckResult(passed=True, errors=[])]),
+    )
+    monkeypatch.setattr(
         booking_agent,
         "run_tool_agent",
         lambda **_kwargs: AIMessage(content=f"Slot open in shift {shift_id}."),
@@ -223,7 +228,10 @@ def test_chat_hitl_escalation_audit_and_admin(api_client, monkeypatch):
     # Audit endpoint
     audit_res = client.get("/api/audit?thread_id=thr_api_book")
     assert audit_res.status_code == 200
-    assert any(row["hitl_decision"] == "approved" for row in audit_res.json()["logs"])
+    logs = audit_res.json()["logs"]
+    assert any(row["hitl_decision"] == "approved" for row in logs)
+    assert all("architecture_mode" in row and "verification_status" in row and "verify_retries" in row for row in logs)
+    assert any(row["verification_status"] == "passed" for row in logs)
 
     # Admin shift toggle
     shift_res = client.patch(

@@ -172,7 +172,7 @@ def test_supervisor_routes_all_four_targets(reset_default_db, monkeypatch):
         _base_state("thr_book", "Book me with Dr. Ayesha Khan"),
         config={"configurable": {"thread_id": "thr_book"}},
     )
-    assert out_book["messages"][-1].content == "Booking confirmed."
+    assert out_book["messages"][-1].content == "Which time slot do you prefer?"
 
 
 def test_step_count_cap_exits_gracefully(reset_default_db):
