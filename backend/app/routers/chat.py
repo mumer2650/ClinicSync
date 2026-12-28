@@ -14,7 +14,7 @@ from app.agents.graph import build_graph
 from app.db.models import AuditLog
 from app.db.session import get_db
 from app.errors import ApiError
-from app.tools.memory_tools import get_patient_memory
+from app.tools.memory_tools import get_patient_memory, get_patient_profile
 
 router = APIRouter(tags=["chat"])
 
@@ -105,11 +105,13 @@ def post_chat(req: ChatRequest, db: Session = Depends(get_db)) -> dict[str, Any]
     turn_no = (max_turn or 0) + 1
 
     episodic_context = get_patient_memory(req.patient_id) if flags.get("use_memory", True) else []
+    patient_profile = get_patient_profile(req.patient_id)
 
     initial_state = {
         "messages": [HumanMessage(content=req.message)],
         "thread_id": req.thread_id,
         "patient_id": req.patient_id,
+        "patient_profile": patient_profile,
         "turn_no": turn_no,
         "step_count": 0,
         "config_flags": flags,

@@ -11,6 +11,40 @@ from app.db.models import EpisodicMemory
 from app.db.session import get_readonly_connection
 
 
+def get_patient_profile(patient_id: str, db_path: Path | str | None = None) -> dict[str, str]:
+    """Load basic patient identity (name, preferred_branch, language_pref) via mode=ro."""
+    conn = get_readonly_connection(db_path)
+    try:
+        row = conn.execute(
+            """
+            SELECT id, name, preferred_branch, language_pref
+            FROM patients
+            WHERE id = ?
+            LIMIT 1
+            """,
+            (patient_id,),
+        ).fetchone()
+        return dict(row) if row else {"id": patient_id, "name": "", "preferred_branch": "", "language_pref": "en"}
+    finally:
+        conn.close()
+
+
+def format_patient_identity(patient_id: str, profile: dict[str, Any] | None = None) -> str:
+    """Format a concise patient identity string for agent system prompts."""
+    data = profile if profile is not None else get_patient_profile(patient_id)
+    name = (data.get("name") or "").strip()
+    branch = (data.get("preferred_branch") or "").strip()
+    lang = (data.get("language_pref") or "en").strip()
+    parts = [f"id={patient_id}"]
+    if name:
+        parts.insert(0, name)
+    if branch:
+        parts.append(f"preferred_branch={branch}")
+    if lang:
+        parts.append(f"language={lang}")
+    return ", ".join(parts)
+
+
 def get_patient_memory(patient_id: str, db_path: Path | str | None = None) -> list[dict[str, str]]:
     """Load confirmed long-term preferences for a patient via mode=ro."""
     conn = get_readonly_connection(db_path)

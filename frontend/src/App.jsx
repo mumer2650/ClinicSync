@@ -364,9 +364,9 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F9] text-[#16181D]">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Top Application Navigation */}
-      <header className="sticky top-0 z-30 bg-[#F4F5F9]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
           <button
@@ -374,7 +374,7 @@ export default function App() {
             onClick={() => setActiveTab("portal")}
             className="flex items-center gap-2.5 text-left focus:outline-none"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#16181D] shadow-xs">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 shadow-sm">
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
                 <rect
                   x="4"
@@ -382,7 +382,7 @@ export default function App() {
                   width="16"
                   height="4"
                   rx="2"
-                  fill="#1D63FF"
+                  fill="#FFFFFF"
                 />
                 <rect
                   x="10"
@@ -390,11 +390,11 @@ export default function App() {
                   width="4"
                   height="16"
                   rx="2"
-                  fill="#84CC16"
+                  fill="#99F6E4"
                 />
               </svg>
             </span>
-            <span className="text-lg font-bold tracking-tight text-[#16181D]">
+            <span className="text-lg font-bold tracking-tight text-slate-900">
               ClinicSync
             </span>
           </button>
@@ -404,7 +404,7 @@ export default function App() {
             aria-label="Primary Navigation"
             className="order-3 mx-auto flex w-full justify-center md:order-2 md:w-auto"
           >
-            <div className="inline-flex items-center gap-1 rounded-full border border-slate-200/70 bg-white p-1.5 shadow-[0_2px_14px_-4px_rgba(15,23,42,0.06)]">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50 p-1">
               {NAV_TABS.map((tab) => {
                 const active = activeTab === tab.id;
                 return (
@@ -415,10 +415,10 @@ export default function App() {
                       setActiveTab(tab.id);
                       if (tab.id === "admin") fetchGlobalAudit();
                     }}
-                    className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+                    className={`rounded-lg px-4 py-1.5 text-xs transition ${
                       active
-                        ? "bg-[#16181D] text-white shadow-xs"
-                        : "text-slate-500 hover:text-[#16181D]"
+                        ? "bg-teal-50 text-teal-800 border border-teal-200 font-medium"
+                        : "border border-transparent font-medium text-slate-500 hover:text-slate-900"
                     }`}
                   >
                     {tab.label}
@@ -438,21 +438,34 @@ export default function App() {
                   ? `Connected to ${apiClient.getApiBaseUrl()} — click to refresh`
                   : `Backend offline (${apiClient.getApiBaseUrl()}) — click to retry`
               }
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/70 bg-white text-slate-500 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] transition hover:text-[#16181D]"
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
+                backendStatus === "online"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70"
+                  : backendStatus === "connecting"
+                    ? "border-amber-200 bg-amber-50 text-amber-700"
+                    : "border-rose-200 bg-rose-50 text-rose-700"
+              }`}
             >
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="relative flex h-2 w-2">
                 {backendStatus === "online" && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 )}
                 <span
-                  className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+                  className={`relative inline-flex h-2 w-2 rounded-full ${
                     backendStatus === "online"
-                      ? "bg-[#16A34A]"
+                      ? "bg-emerald-500"
                       : backendStatus === "connecting"
-                        ? "bg-amber-400"
-                        : "bg-[#EF4444]"
+                        ? "bg-amber-500"
+                        : "bg-rose-500"
                   }`}
                 />
+              </span>
+              <span className="hidden sm:inline">
+                {backendStatus === "online"
+                  ? "System Online"
+                  : backendStatus === "connecting"
+                    ? "Connecting"
+                    : "Offline"}
               </span>
             </button>
 
@@ -460,7 +473,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPatientMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2.5 rounded-full border border-slate-200/70 bg-white py-1.5 pl-1.5 pr-3.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] transition hover:border-slate-300"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition hover:border-slate-300"
               >
                 <Avatar
                   name={selectedPatient?.name || "Patient"}
@@ -468,7 +481,7 @@ export default function App() {
                   size="sm"
                 />
                 <div className="hidden text-left sm:block">
-                  <p className="text-xs font-semibold leading-tight text-[#16181D]">
+                  <p className="text-xs font-semibold leading-tight text-slate-900">
                     {selectedPatient?.name || "Select Patient"}
                   </p>
                   <p className="text-[10px] text-slate-400">
@@ -493,7 +506,7 @@ export default function App() {
               </button>
 
               {patientMenuOpen && (
-                <div className="clean-scroll absolute right-0 mt-2 max-h-80 w-72 overflow-y-auto rounded-[22px] border border-slate-200/80 bg-white p-2 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)]">
+                <div className="clean-scroll absolute right-0 mt-2 max-h-80 w-72 overflow-y-auto rounded-xl border border-slate-200/80 bg-white p-2 shadow-lg">
                   <div className="px-3 py-2">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                       Switch Patient Profile
@@ -511,10 +524,10 @@ export default function App() {
                           key={p.id}
                           type="button"
                           onClick={() => handlePatientSelect(p.id)}
-                          className={`flex w-full items-center justify-between gap-2 rounded-2xl px-3 py-2 text-left transition ${
+                          className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition ${
                             active
-                              ? "bg-[#16181D] text-white"
-                              : "hover:bg-[#F4F5F9] text-[#16181D]"
+                              ? "bg-teal-50 text-teal-900 border border-teal-200"
+                              : "hover:bg-slate-50 text-slate-900 border border-transparent"
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -525,7 +538,7 @@ export default function App() {
                               </p>
                               <p
                                 className={`truncate text-[10px] ${
-                                  active ? "text-white/60" : "text-slate-400"
+                                  active ? "text-teal-700" : "text-slate-400"
                                 }`}
                               >
                                 {p.id} · {p.preferred_branch || "Main Campus"}
@@ -534,10 +547,10 @@ export default function App() {
                           </div>
                           {p.episodic_memory?.length > 0 && (
                             <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium border ${
                                 active
-                                  ? "bg-white/15 text-white"
-                                  : "bg-[#F4EEFF] text-[#6D28D9]"
+                                  ? "bg-white text-indigo-700 border-indigo-200"
+                                  : "bg-indigo-50 text-indigo-700 border-indigo-200"
                               }`}
                             >
                               {p.episodic_memory.length} mem
@@ -558,7 +571,7 @@ export default function App() {
       <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-2 sm:px-6 lg:px-8">
         {/* Offline / Error Banner */}
         {errorMessage && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-rose-200/80 bg-white px-5 py-3.5 shadow-2xs">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-white px-5 py-3.5 shadow-sm">
             <div className="flex items-center gap-3">
               <IconBadge tone="red">
                 <svg
@@ -576,7 +589,7 @@ export default function App() {
                 </svg>
               </IconBadge>
               <div>
-                <p className="text-xs font-semibold text-[#16181D]">
+                <p className="text-xs font-semibold text-slate-900">
                   Backend API Unavailable
                 </p>
                 <p className="text-xs text-slate-500">{errorMessage}</p>
@@ -585,7 +598,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => loadWorkspace(selectedPatientId)}
-              className="rounded-full bg-[#16181D] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+              className="rounded-lg bg-teal-700 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-teal-800"
             >
               Retry Connection
             </button>
@@ -594,15 +607,15 @@ export default function App() {
 
         {/* Success Toast */}
         {toastMessage && (
-          <div className="mb-5 flex items-center justify-between gap-3 rounded-[20px] border border-emerald-200/70 bg-white px-5 py-3 shadow-2xs">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-[#16181D]">
-              <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+          <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-white px-5 py-3 shadow-sm">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-slate-900">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>{toastMessage}</span>
             </div>
             <button
               type="button"
               onClick={() => setToastMessage(null)}
-              className="text-xs font-semibold text-slate-400 hover:text-[#16181D]"
+              className="text-xs font-semibold text-slate-400 hover:text-slate-900"
             >
               Dismiss
             </button>
@@ -634,7 +647,7 @@ export default function App() {
                         />
                       </svg>
                     </IconBadge>
-                    <span className="text-sm font-semibold text-[#16181D]">
+                    <span className="text-sm font-semibold text-slate-900">
                       Open Clinic Slots
                     </span>
                   </div>
@@ -645,7 +658,7 @@ export default function App() {
 
                 <div className="mt-5 flex items-end justify-between gap-4">
                   <div>
-                    <p className="tabular-nums text-[40px] font-bold leading-none tracking-tight text-[#16181D]">
+                    <p className="tabular-nums text-[40px] font-bold leading-none tracking-tight text-slate-900">
                       {doctorsLoading ? "—" : slotStats.open}
                     </p>
                     <div className="mt-2.5 flex items-center gap-2">
@@ -674,10 +687,10 @@ export default function App() {
                             style={{ height: `${heightPct}%` }}
                             className={`w-3.5 rounded-t-md transition-all ${
                               idx === 0
-                                ? "bg-[#1D63FF]"
+                                ? "bg-teal-700"
                                 : idx === 1
-                                  ? "bg-[#84CC16]"
-                                  : "bg-[#DBEAFE]"
+                                  ? "bg-indigo-500"
+                                  : "bg-teal-100"
                             }`}
                           />
                         </div>
@@ -693,14 +706,14 @@ export default function App() {
                     onClick={() =>
                       setBookingSelection(slotStats.earliestSelection)
                     }
-                    className="rounded-full bg-[#1D63FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(29,99,255,0.6)] transition hover:bg-[#1552DB] disabled:opacity-45"
+                    className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-teal-800 disabled:opacity-45"
                   >
                     + Quick Book Next Slot
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveTab("assistant")}
-                    className="rounded-full bg-[#16181D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+                    className="rounded-lg bg-indigo-50 border border-indigo-200 px-4 py-2 text-xs font-medium text-indigo-700 transition hover:bg-indigo-100"
                   >
                     Ask AI Assistant
                   </button>
@@ -709,7 +722,7 @@ export default function App() {
                     onClick={() =>
                       handleDateChange(addDaysIso(SEED_REFERENCE_DATE, 1))
                     }
-                    className="rounded-full bg-[#F4F5F9] px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70"
+                    className="rounded-lg bg-slate-100 border border-slate-200/80 px-4 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-200/70"
                   >
                     Tomorrow
                   </button>
@@ -733,13 +746,13 @@ export default function App() {
                       />
                     </svg>
                   </IconBadge>
-                  <span className="text-sm font-semibold text-[#16181D]">
+                  <span className="text-sm font-semibold text-slate-900">
                     Doctors On Duty
                   </span>
                 </div>
 
                 <div className="mt-4">
-                  <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-[#16181D]">
+                  <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-slate-900">
                     {doctorsLoading ? "—" : doctors.length}
                   </p>
                   <p className="mt-1.5 text-xs text-slate-400">
@@ -748,40 +761,51 @@ export default function App() {
                 </div>
 
                 <div className="mt-5 space-y-2.5">
-                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#F4F5F9]">
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
                       style={{ width: `${slotStats.activePct}%` }}
-                      className="bg-[#1D63FF] transition-all"
+                      className="bg-teal-600 transition-all"
                     />
                     <div
                       style={{ width: `${slotStats.delayedPct}%` }}
-                      className="bg-[#84CC16] transition-all"
+                      className="bg-amber-400 transition-all"
                     />
                     <div
                       style={{ width: `${slotStats.cancelledPct}%` }}
-                      className="bg-[#EF4444] transition-all"
+                      className="bg-rose-400 transition-all"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+                  <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 tabular-nums">
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1D63FF]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
                       Active ({slotStats.activeShifts})
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#84CC16]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                       Delayed ({slotStats.delayedShifts})
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
                       Off ({slotStats.cancelledShifts})
                     </span>
                   </div>
                 </div>
               </BentoCard>
 
-              <BentoCard dark className="lg:col-span-4 flex flex-col justify-between">
+              <BentoCard
+                dark={Boolean(nextUpcomingAppointment)}
+                className={`lg:col-span-4 flex flex-col justify-between ${
+                  nextUpcomingAppointment
+                    ? ""
+                    : "!bg-teal-50/50 !border-teal-200/80"
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                  <span
+                    className={`text-xs font-semibold uppercase tracking-wider ${
+                      nextUpcomingAppointment ? "text-white/55" : "text-teal-800/70"
+                    }`}
+                  >
                     Next Visit
                   </span>
                   {nextUpcomingAppointment ? (
@@ -790,7 +814,7 @@ export default function App() {
                       dark
                     />
                   ) : (
-                    <StatusPill tone="darkGlass">No Visit</StatusPill>
+                    <StatusPill tone="teal">No Visit</StatusPill>
                   )}
                 </div>
 
@@ -799,11 +823,11 @@ export default function App() {
                     <p className="text-lg font-bold tracking-tight text-white">
                       {nextUpcomingAppointment.doctor_name}
                     </p>
-                    <p className="mt-0.5 text-xs text-white/60">
+                    <p className="mt-0.5 text-xs text-teal-100/75">
                       {nextUpcomingAppointment.specialty} · Ref #
                       {nextUpcomingAppointment.id}
                     </p>
-                    <p className="tabular-nums mt-4 text-sm font-semibold text-emerald-400">
+                    <p className="tabular-nums mt-4 text-sm font-semibold text-emerald-300">
                       {formatDateTimeLabel(
                         nextUpcomingAppointment.start_at,
                         nextUpcomingAppointment.end_at
@@ -812,31 +836,49 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="mt-4">
-                    <p className="text-base font-semibold text-white">
+                    <p className="text-base font-semibold text-slate-900">
                       No upcoming visit booked
                     </p>
-                    <p className="mt-1 text-xs text-white/55">
+                    <p className="mt-1 text-xs text-slate-600">
                       Pick any open 30-minute time pill below or ask ClinicSync
                       AI to find a slot for {selectedPatient?.name || "you"}.
                     </p>
                   </div>
                 )}
 
-                <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3.5">
-                  <span className="text-[11px] text-white/45">
+                <div
+                  className={`mt-5 flex flex-wrap items-center gap-1.5 border-t pt-3.5 ${
+                    nextUpcomingAppointment ? "border-white/10" : "border-teal-200/70"
+                  }`}
+                >
+                  <span
+                    className={`text-[11px] ${
+                      nextUpcomingAppointment ? "text-white/50" : "text-slate-500"
+                    }`}
+                  >
                     Saved preferences:
                   </span>
                   {selectedPatient?.episodic_memory?.length ? (
                     selectedPatient.episodic_memory.slice(0, 2).map((m) => (
                       <span
                         key={m.pref_key}
-                        className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90"
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          nextUpcomingAppointment
+                            ? "bg-white/10 text-white/90"
+                            : "bg-white border border-teal-200/80 text-teal-800"
+                        }`}
                       >
                         {m.pref_value}
                       </span>
                     ))
                   ) : (
-                    <span className="text-[11px] text-white/40">None yet</span>
+                    <span
+                      className={`text-[11px] ${
+                        nextUpcomingAppointment ? "text-white/40" : "text-slate-400"
+                      }`}
+                    >
+                      None yet
+                    </span>
                   )}
                 </div>
               </BentoCard>
@@ -868,7 +910,7 @@ export default function App() {
                 {/* ClinicSync AI Quick-Launch Bento Card */}
                 <BentoCard padding="p-5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-[#16181D]">
+                    <h3 className="text-sm font-semibold text-slate-900">
                       ClinicSync AI
                     </h3>
                     <StatusPill tone="violet">Multi-Agent</StatusPill>
@@ -882,9 +924,9 @@ export default function App() {
                           "Find the earliest Cardiology slot on 2026-05-13 morning."
                         )
                       }
-                      className="rounded-[18px] bg-[#ECFDF3] p-3.5 text-left transition hover:brightness-97"
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-left transition hover:bg-white hover:border-teal-200"
                     >
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#16A34A] text-white">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-teal-200/70 bg-teal-50 text-teal-700">
                         <svg
                           className="h-3.5 w-3.5"
                           viewBox="0 0 24 24"
@@ -899,10 +941,10 @@ export default function App() {
                           />
                         </svg>
                       </span>
-                      <p className="mt-2.5 text-xs font-semibold text-[#16181D]">
+                      <p className="mt-2.5 text-xs font-semibold text-slate-900">
                         Smart Booking
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
+                      <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
                         Find open slots with approval cards
                       </p>
                     </button>
@@ -914,9 +956,9 @@ export default function App() {
                           "How should I prepare for an outpatient fasting blood test?"
                         )
                       }
-                      className="rounded-[18px] bg-[#F4EEFF] p-3.5 text-left transition hover:brightness-97"
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-left transition hover:bg-white hover:border-indigo-200"
                     >
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#7C3AED] text-white">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-indigo-200/70 bg-indigo-50 text-indigo-600">
                         <svg
                           className="h-3.5 w-3.5"
                           viewBox="0 0 24 24"
@@ -931,7 +973,7 @@ export default function App() {
                           />
                         </svg>
                       </span>
-                      <p className="mt-2.5 text-xs font-semibold text-[#16181D]">
+                      <p className="mt-2.5 text-xs font-semibold text-slate-900">
                         Prep &amp; Policies
                       </p>
                       <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
@@ -945,19 +987,19 @@ export default function App() {
                       e.preventDefault();
                       launchAssistantWithPrompt(quickPromptDraft);
                     }}
-                    className="mt-3.5 flex items-center gap-2 rounded-full bg-[#F4F5F9] p-1.5 pl-4"
+                    className="mt-3.5 flex items-center gap-2 rounded-lg border border-slate-200/80 bg-slate-50 p-1.5 pl-3.5"
                   >
                     <input
                       type="text"
                       value={quickPromptDraft}
                       onChange={(e) => setQuickPromptDraft(e.target.value)}
                       placeholder="Ask ClinicSync AI anything..."
-                      className="w-full bg-transparent text-xs text-[#16181D] placeholder:text-slate-400 focus:outline-none"
+                      className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
                     />
                     <button
                       type="submit"
                       aria-label="Open AI Assistant"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1D63FF] text-white transition hover:bg-[#1552DB]"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white transition hover:bg-teal-800"
                     >
                       <svg
                         className="h-3.5 w-3.5"

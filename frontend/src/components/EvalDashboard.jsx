@@ -6,23 +6,26 @@ const MODE_META = {
   single_agent: {
     label: "Version A",
     subtitle: "Single Agent",
-    barClass: "bg-slate-400",
-    dotClass: "bg-slate-400",
+    barClass: "bg-[#94A3B8]",
+    dotClass: "bg-[#94A3B8]",
     badgeTone: "neutral",
+    borderTop: "border-t-2 border-t-[#94A3B8]",
   },
   multi_no_verify: {
     label: "Version B",
     subtitle: "Multi (No Verifier)",
-    barClass: "bg-[#1D63FF]",
-    dotClass: "bg-[#1D63FF]",
+    barClass: "bg-[#0284C7]",
+    dotClass: "bg-[#0284C7]",
     badgeTone: "blue",
+    borderTop: "border-t-2 border-t-[#0284C7]",
   },
   full: {
     label: "Version C",
     subtitle: "Full + Verifier",
-    barClass: "bg-[#16A34A]",
-    dotClass: "bg-[#16A34A]",
-    badgeTone: "solidGreen",
+    barClass: "bg-[#0F766E]",
+    dotClass: "bg-[#0F766E]",
+    badgeTone: "teal",
+    borderTop: "border-t-2 border-t-[#0F766E]",
   },
 };
 
@@ -162,7 +165,7 @@ export default function EvalDashboard() {
               </svg>
             </IconBadge>
             <div>
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#16181D]">
+              <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
                 3-Architecture Evaluation Benchmarks
               </h2>
               <p className="text-xs text-slate-400">
@@ -175,7 +178,7 @@ export default function EvalDashboard() {
             type="button"
             onClick={loadResults}
             disabled={loading}
-            className="rounded-full bg-[#16181D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+            className="rounded-full bg-[#0F292E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
           >
             {loading ? "Loading..." : "Refresh Results"}
           </button>
@@ -186,7 +189,7 @@ export default function EvalDashboard() {
           {Object.entries(MODE_META).map(([key, meta]) => (
             <span key={key} className="inline-flex items-center gap-2">
               <span className={`h-2.5 w-2.5 rounded-full ${meta.dotClass}`} />
-              <span className="font-semibold text-[#16181D]">{meta.label}</span>
+              <span className="font-semibold text-slate-900">{meta.label}</span>
               <span className="text-slate-400">({meta.subtitle})</span>
             </span>
           ))}
@@ -194,19 +197,19 @@ export default function EvalDashboard() {
       </BentoCard>
 
       {error && (
-        <div className="rounded-[20px] border border-rose-200 bg-[#FEF2F2] px-5 py-3 text-xs font-medium text-[#DC2626]">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-5 py-3 text-xs font-medium text-rose-700">
           {error}
         </div>
       )}
 
       {!loading && orderedSummary.length === 0 && (
         <BentoCard padding="p-10" className="text-center">
-          <p className="text-sm font-semibold text-[#16181D]">
+          <p className="text-sm font-semibold text-slate-900">
             No evaluation results found yet
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Run{" "}
-            <code className="rounded bg-[#F4F5F9] px-1.5 py-0.5 font-mono text-[11px] text-[#16181D]">
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-900">
               python evaluation/run_eval.py
             </code>{" "}
             to generate benchmark metrics and refresh this dashboard.
@@ -228,81 +231,54 @@ export default function EvalDashboard() {
               return (
                 <BentoCard
                   key={row.architecture_mode}
-                  dark={isFull}
-                  className="flex flex-col justify-between"
+                  className={`flex flex-col justify-between ${meta.borderTop || ""}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p
-                        className={`text-xs font-semibold uppercase tracking-wide ${
-                          isFull ? "text-white/60" : "text-slate-400"
-                        }`}
-                      >
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                         {meta.label}
                       </p>
-                      <p
-                        className={`text-sm font-bold ${
-                          isFull ? "text-white" : "text-[#16181D]"
-                        }`}
-                      >
+                      <p className="text-sm font-bold text-slate-900">
                         {meta.subtitle}
                       </p>
                     </div>
-                    <StatusPill tone={isFull ? "darkGlass" : meta.badgeTone}>
+                    <StatusPill tone={meta.badgeTone}>
                       {row.scenarios_evaluated} scenarios
                     </StatusPill>
                   </div>
 
                   <div className="mt-5 grid grid-cols-3 gap-2">
                     <div>
-                      <p
-                        className={`text-[10px] font-semibold uppercase ${
-                          isFull ? "text-white/50" : "text-slate-400"
-                        }`}
-                      >
+                      <p className="text-[10px] font-semibold uppercase text-slate-400">
                         Task Done
                       </p>
                       <p
                         className={`tabular-nums mt-0.5 text-xl font-bold ${
-                          isFull ? "text-emerald-400" : "text-[#16181D]"
+                          isFull ? "text-[#0F766E]" : "text-slate-900"
                         }`}
                       >
                         {pct(row.task_completion_rate)}
                       </p>
                     </div>
                     <div>
-                      <p
-                        className={`text-[10px] font-semibold uppercase ${
-                          isFull ? "text-white/50" : "text-slate-400"
-                        }`}
-                      >
+                      <p className="text-[10px] font-semibold uppercase text-slate-400">
                         Pollution
                       </p>
                       <p
                         className={`tabular-nums mt-0.5 text-xl font-bold ${
                           row.memory_pollution_rate > 0
-                            ? "text-[#EF4444]"
-                            : isFull
-                              ? "text-emerald-400"
-                              : "text-[#16A34A]"
+                            ? "text-rose-700"
+                            : "text-emerald-700"
                         }`}
                       >
                         {pct(row.memory_pollution_rate)}
                       </p>
                     </div>
                     <div>
-                      <p
-                        className={`text-[10px] font-semibold uppercase ${
-                          isFull ? "text-white/50" : "text-slate-400"
-                        }`}
-                      >
+                      <p className="text-[10px] font-semibold uppercase text-slate-400">
                         P50 Time
                       </p>
-                      <p
-                        className={`tabular-nums mt-0.5 text-xl font-bold ${
-                          isFull ? "text-white" : "text-[#16181D]"
-                        }`}
-                      >
+                      <p className="tabular-nums mt-0.5 text-xl font-bold text-slate-900">
                         {fmtSec(row.latency_p50_ms)}
                       </p>
                     </div>
@@ -314,7 +290,7 @@ export default function EvalDashboard() {
 
           {/* Grouped Bar Chart: Quality & Safety Metrics */}
           <BentoCard padding="p-6">
-            <h3 className="text-sm font-semibold text-[#16181D]">
+            <h3 className="text-sm font-semibold text-slate-900">
               Deterministic Metrics Comparison (Higher is Better)
             </h3>
             <p className="mt-0.5 text-xs text-slate-400">
@@ -324,7 +300,7 @@ export default function EvalDashboard() {
             <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
               {PERCENT_METRICS.map((metric) => (
                 <div key={metric.key} className="flex flex-col items-center">
-                  <div className="flex h-40 w-full items-end justify-center gap-2 rounded-2xl bg-[#FAFBFD] px-3 pt-4 pb-2 border border-slate-100">
+                  <div className="flex h-40 w-full items-end justify-center gap-2 rounded-2xl bg-slate-50/70 px-3 pt-4 pb-2 border border-slate-100">
                     {orderedSummary.map((row) => {
                       const val = Math.max(
                         0,
@@ -348,7 +324,7 @@ export default function EvalDashboard() {
                       );
                     })}
                   </div>
-                  <p className="mt-2.5 text-center text-[11px] font-semibold text-[#16181D]">
+                  <p className="mt-2.5 text-center text-[11px] font-semibold text-slate-900">
                     {metric.label}
                   </p>
                 </div>
@@ -362,7 +338,7 @@ export default function EvalDashboard() {
             <BentoCard padding="p-6" className="lg:col-span-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#16181D]">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Memory Pollution Rate
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -379,7 +355,7 @@ export default function EvalDashboard() {
                   return (
                     <div key={row.architecture_mode} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#16181D]">
+                        <span className="font-semibold text-slate-900">
                           {meta.label} ·{" "}
                           <span className="font-normal text-slate-400">
                             {meta.subtitle}
@@ -387,17 +363,17 @@ export default function EvalDashboard() {
                         </span>
                         <span
                           className={`tabular-nums font-bold ${
-                            valPct > 0 ? "text-[#DC2626]" : "text-[#16A34A]"
+                            valPct > 0 ? "text-rose-700" : "text-emerald-700"
                           }`}
                         >
                           {valPct}%
                         </span>
                       </div>
-                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F4F5F9]">
+                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
                           style={{ width: `${Math.max(valPct, valPct === 0 ? 0 : 3)}%` }}
                           className={`h-full rounded-full transition-all ${
-                            valPct > 0 ? "bg-[#EF4444]" : "bg-[#16A34A]"
+                            valPct > 0 ? "bg-rose-500" : meta.barClass
                           }`}
                         />
                       </div>
@@ -411,7 +387,7 @@ export default function EvalDashboard() {
             <BentoCard padding="p-6" className="lg:col-span-7">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#16181D]">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Latency Trade-off (P50 &amp; P95)
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -420,11 +396,11 @@ export default function EvalDashboard() {
                 </div>
                 <div className="flex items-center gap-3 text-[11px] font-medium text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#1D63FF]" />
+                    <span className="h-2 w-2 rounded-full bg-[#0284C7]" />
                     P50 Median
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#16181D]" />
+                    <span className="h-2 w-2 rounded-full bg-slate-400/70" />
                     P95 Tail
                   </span>
                 </div>
@@ -438,7 +414,7 @@ export default function EvalDashboard() {
                   return (
                     <div key={row.architecture_mode} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#16181D]">
+                        <span className="font-semibold text-slate-900">
                           {meta.label}{" "}
                           <span className="font-normal text-slate-400">
                             ({meta.subtitle})
@@ -449,16 +425,16 @@ export default function EvalDashboard() {
                         </span>
                       </div>
                       <div className="space-y-1">
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#F4F5F9]">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
                             style={{ width: `${(p50 / maxLatencyMs) * 100}%` }}
-                            className="h-full rounded-full bg-[#1D63FF]"
+                            className={`h-full rounded-full ${meta.barClass}`}
                           />
                         </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#F4F5F9]">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
                             style={{ width: `${(p95 / maxLatencyMs) * 100}%` }}
-                            className="h-full rounded-full bg-[#16181D]"
+                            className={`h-full rounded-full opacity-45 ${meta.barClass}`}
                           />
                         </div>
                       </div>
@@ -474,7 +450,7 @@ export default function EvalDashboard() {
             <BentoCard padding="p-6">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#16181D]">
+                  <h3 className="text-sm font-semibold text-slate-900">
                     Offline LLM-as-a-Judge Rubric (1–5 Scale)
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -492,10 +468,10 @@ export default function EvalDashboard() {
                   return (
                     <div
                       key={item.mode}
-                      className="rounded-[20px] border border-slate-100 bg-[#FAFBFD] p-4 space-y-2.5"
+                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#16181D]">
+                        <span className="text-xs font-bold text-slate-900">
                           {meta.label} · {meta.subtitle}
                         </span>
                         <span className="text-[11px] text-slate-400">
@@ -506,7 +482,7 @@ export default function EvalDashboard() {
                         <div key={dim.key} className="space-y-1">
                           <div className="flex justify-between text-[11px]">
                             <span className="text-slate-600">{dim.label}</span>
-                            <span className="tabular-nums font-semibold text-[#16181D]">
+                            <span className="tabular-nums font-semibold text-slate-900">
                               {item[dim.key].toFixed(2)} / 5
                             </span>
                           </div>
@@ -528,7 +504,7 @@ export default function EvalDashboard() {
           {/* Per-Scenario Pass/Fail Matrix */}
           {scenarioRows.length > 0 && (
             <BentoCard padding="p-6">
-              <h3 className="text-sm font-semibold text-[#16181D]">
+              <h3 className="text-sm font-semibold text-slate-900">
                 Scenario Pass/Fail Matrix
               </h3>
               <p className="mt-0.5 text-xs text-slate-400">
@@ -548,8 +524,8 @@ export default function EvalDashboard() {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {scenarioRows.map((scn) => (
-                      <tr key={scn.scenario_id} className="hover:bg-[#FAFBFD]">
-                        <td className="py-3 pr-4 font-mono font-medium text-[#16181D]">
+                      <tr key={scn.scenario_id} className="hover:bg-slate-50/70">
+                        <td className="py-3 pr-4 font-mono font-medium text-slate-900">
                           {scn.scenario_id}
                         </td>
                         <td className="py-3 pr-4 text-slate-500">

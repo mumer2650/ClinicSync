@@ -233,7 +233,7 @@ export default function AdminPanel({
                   />
                 </svg>
               </IconBadge>
-              <span className="text-sm font-semibold text-[#16181D]">
+              <span className="text-sm font-semibold text-slate-900">
                 Shift Operations
               </span>
             </div>
@@ -241,7 +241,7 @@ export default function AdminPanel({
           </div>
 
           <div className="mt-4">
-            <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-[#16181D]">
+            <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-slate-900">
               {shiftsLoading ? "—" : shiftStats.total}
             </p>
             <p className="mt-1 text-xs text-slate-400">
@@ -250,18 +250,18 @@ export default function AdminPanel({
           </div>
 
           <div className="mt-5 space-y-2.5">
-            <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#F4F5F9]">
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
               <div
                 style={{ width: `${shiftStats.activePct}%` }}
-                className="bg-[#1D63FF] transition-all"
+                className="bg-teal-700 transition-all"
               />
               <div
                 style={{ width: `${shiftStats.delayedPct}%` }}
-                className="bg-[#84CC16] transition-all"
+                className="bg-amber-400 transition-all"
               />
               <div
                 style={{ width: `${shiftStats.cancelledPct}%` }}
-                className="bg-[#EF4444] transition-all"
+                className="bg-rose-600 transition-all"
               />
             </div>
             <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
@@ -291,7 +291,7 @@ export default function AdminPanel({
                   />
                 </svg>
               </IconBadge>
-              <span className="text-sm font-semibold text-[#16181D]">
+              <span className="text-sm font-semibold text-slate-900">
                 Audit Telemetry
               </span>
             </div>
@@ -299,7 +299,7 @@ export default function AdminPanel({
           </div>
 
           <div className="mt-4">
-            <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-[#16181D]">
+            <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-slate-900">
               {auditStats.total}
             </p>
             <p className="mt-1 text-xs text-slate-400">
@@ -308,57 +308,57 @@ export default function AdminPanel({
           </div>
 
           <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-[#ECFDF3] py-2">
-              <p className="tabular-nums text-sm font-bold text-[#15803D]">
+            <div className="rounded-2xl bg-emerald-50 py-2">
+              <p className="tabular-nums text-sm font-bold text-emerald-700">
                 {auditStats.approved}
               </p>
-              <p className="text-[10px] font-semibold text-[#15803D]/80">
+              <p className="text-[10px] font-semibold text-emerald-700/80">
                 Approved
               </p>
             </div>
-            <div className="rounded-2xl bg-[#FFF7ED] py-2">
-              <p className="tabular-nums text-sm font-bold text-[#C2410C]">
+            <div className="rounded-2xl bg-amber-50 py-2">
+              <p className="tabular-nums text-sm font-bold text-amber-700">
                 {auditStats.rejected}
               </p>
-              <p className="text-[10px] font-semibold text-[#C2410C]/80">
+              <p className="text-[10px] font-semibold text-amber-700/80">
                 Rejected
               </p>
             </div>
-            <div className="rounded-2xl bg-[#FEF2F2] py-2">
-              <p className="tabular-nums text-sm font-bold text-[#DC2626]">
+            <div className="rounded-2xl bg-rose-50 py-2">
+              <p className="tabular-nums text-sm font-bold text-rose-700">
                 {auditStats.escalated}
               </p>
-              <p className="text-[10px] font-semibold text-[#DC2626]/80">
+              <p className="text-[10px] font-semibold text-rose-700/80">
                 Escalated
               </p>
             </div>
           </div>
         </BentoCard>
 
-        {/* Dark Baseline Reset Card */}
-        <BentoCard dark className="lg:col-span-4 flex flex-col justify-between">
+        {/* Clean Light Baseline Reset Card */}
+        <BentoCard className="lg:col-span-4 flex flex-col justify-between border-t-2 border-t-rose-500">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white/50">
+            <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
               Database Baseline
             </span>
-            <StatusPill tone="darkGlass">SQLite + Checkpoints</StatusPill>
+            <StatusPill tone="neutral">SQLite + Checkpoints</StatusPill>
           </div>
 
           <div className="mt-3">
-            <p className="text-base font-bold text-white">
+            <p className="text-base font-bold text-slate-900">
               Deterministic Clinic Reset
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-white/55">
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
               Restores doctors, shifts, appointments, waitlist, episodic memory,
               and LangGraph checkpoints to a clean baseline.
             </p>
           </div>
 
-          <div className="mt-4 space-y-2.5 border-t border-white/10 pt-3.5">
+          <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5">
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="admin-reset-date"
-                className="text-[11px] font-medium text-white/60"
+                className="text-[11px] font-medium text-slate-600"
               >
                 Reference Date
               </label>
@@ -367,7 +367,7 @@ export default function AdminPanel({
                 type="date"
                 value={resetRefDate}
                 onChange={(e) => setResetRefDate(e.target.value)}
-                className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white focus:border-[#1D63FF] focus:outline-none"
+                className="tabular-nums rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 shadow-2xs focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
               />
             </div>
 
@@ -375,7 +375,7 @@ export default function AdminPanel({
               <button
                 type="button"
                 onClick={() => setConfirmingReset(true)}
-                className="w-full rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#16181D] transition hover:bg-slate-100"
+                className="w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
               >
                 Reset Seed Database
               </button>
@@ -385,7 +385,7 @@ export default function AdminPanel({
                   type="button"
                   disabled={resetting}
                   onClick={() => setConfirmingReset(false)}
-                  className="flex-1 rounded-full bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/20 disabled:opacity-50"
+                  className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -393,7 +393,7 @@ export default function AdminPanel({
                   type="button"
                   disabled={resetting}
                   onClick={handleConfirmReset}
-                  className="flex-1 rounded-full bg-[#EF4444] px-3 py-2 text-xs font-semibold text-white hover:bg-[#DC2626] disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
                 >
                   {resetting ? "Resetting..." : "Confirm Reset"}
                 </button>
@@ -405,12 +405,12 @@ export default function AdminPanel({
 
       {/* Inline Feedback / Error */}
       {panelError && (
-        <div className="rounded-[20px] border border-rose-200 bg-[#FEF2F2] px-5 py-3 text-xs font-medium text-[#DC2626]">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-5 py-3 text-xs font-medium text-rose-700">
           {panelError}
         </div>
       )}
       {shiftFeedback && (
-        <div className="flex items-center justify-between rounded-[20px] border border-blue-200/80 bg-[#EEF4FF] px-5 py-3 text-xs font-medium text-[#1D63FF]">
+        <div className="flex items-center justify-between rounded-xl border border-blue-200/80 bg-teal-50 px-5 py-3 text-xs font-medium text-teal-700">
           <span>{shiftFeedback}</span>
           <button
             type="button"
@@ -442,7 +442,7 @@ export default function AdminPanel({
               </svg>
             </IconBadge>
             <div>
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#16181D]">
+              <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
                 Doctor Shift Management
               </h2>
               <p className="text-xs text-slate-400">
@@ -452,7 +452,7 @@ export default function AdminPanel({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 rounded-full bg-[#F4F5F9] p-1">
+            <div className="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1">
               {quickDates.map((d) => (
                 <button
                   key={d.value}
@@ -460,8 +460,8 @@ export default function AdminPanel({
                   onClick={() => setShiftDate(d.value)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                     shiftDate === d.value
-                      ? "bg-[#16181D] text-white"
-                      : "text-slate-500 hover:text-[#16181D]"
+                      ? "bg-teal-700 text-white"
+                      : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
                   {d.label}
@@ -473,7 +473,7 @@ export default function AdminPanel({
               aria-label="Filter shifts by specialty"
               value={specialtyFilter}
               onChange={(e) => setSpecialtyFilter(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-[#16181D] focus:border-[#1D63FF] focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
             >
               <option value="">All Specialties</option>
               {SPECIALTIES.map((spec) => (
@@ -488,14 +488,14 @@ export default function AdminPanel({
               aria-label="Select shift date"
               value={shiftDate}
               onChange={(e) => setShiftDate(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-[#16181D] focus:border-[#1D63FF] focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
             />
 
             <select
               aria-label="Default delay minutes"
               value={delayMinutes}
               onChange={(e) => setDelayMinutes(Number(e.target.value))}
-              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 focus:border-[#1D63FF] focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 focus:border-teal-600 focus:outline-none"
             >
               {DELAY_MINUTES_OPTIONS.map((m) => (
                 <option key={m} value={m}>
@@ -513,14 +513,14 @@ export default function AdminPanel({
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-16 animate-pulse rounded-[18px] bg-[#FAFBFD]"
+                  className="h-16 animate-pulse rounded-xl bg-slate-50/70"
                 />
               ))}
             </div>
           )}
 
           {!shiftsLoading && flatShifts.length === 0 && (
-            <div className="rounded-[20px] bg-[#FAFBFD] py-10 text-center text-xs text-slate-400">
+            <div className="rounded-xl bg-slate-50/70 py-10 text-center text-xs text-slate-400">
               No shifts scheduled for {shiftDate}
               {specialtyFilter ? ` in ${specialtyFilter}` : ""}.
             </div>
@@ -532,7 +532,7 @@ export default function AdminPanel({
               return (
                 <div
                   key={row.shift_id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-slate-100 bg-[#FAFBFD] px-4 py-3.5 transition hover:border-slate-200/80 hover:bg-white"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3.5 transition hover:border-slate-200/80 hover:bg-white"
                 >
                   <div className="flex items-center gap-3 min-w-[220px]">
                     <Avatar
@@ -542,7 +542,7 @@ export default function AdminPanel({
                     />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-xs font-semibold text-[#16181D]">
+                        <p className="text-xs font-semibold text-slate-900">
                           {row.doctor_name}
                         </p>
                         <StatusPill tone="blue">{row.specialty}</StatusPill>
@@ -555,16 +555,16 @@ export default function AdminPanel({
                   </div>
 
                   {/* 3-State Segmented Shift Toggle */}
-                  <div className="inline-flex items-center gap-1 rounded-full bg-[#F4F5F9] p-1">
+                  <div className="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1">
                     {SHIFT_STATUS_OPTIONS.map((opt) => {
                       const active = row.status === opt.value;
-                      let activeClass = "bg-[#16181D] text-white";
+                      let activeClass = "bg-teal-700 text-white";
                       if (active && opt.value === "active") {
-                        activeClass = "bg-[#16A34A] text-white shadow-2xs";
+                        activeClass = "bg-emerald-600 text-white shadow-2xs";
                       } else if (active && opt.value === "delayed") {
-                        activeClass = "bg-[#EA580C] text-white shadow-2xs";
+                        activeClass = "bg-amber-600 text-white shadow-2xs";
                       } else if (active && opt.value === "cancelled") {
-                        activeClass = "bg-[#EF4444] text-white shadow-2xs";
+                        activeClass = "bg-rose-600 text-white shadow-2xs";
                       }
                       return (
                         <button
@@ -575,7 +575,7 @@ export default function AdminPanel({
                           className={`rounded-full px-3 py-1 text-[11px] font-semibold transition disabled:opacity-50 ${
                             active
                               ? activeClass
-                              : "text-slate-500 hover:text-[#16181D]"
+                              : "text-slate-500 hover:text-slate-900"
                           }`}
                         >
                           {opt.label}
@@ -609,7 +609,7 @@ export default function AdminPanel({
               </svg>
             </IconBadge>
             <div>
-              <h3 className="text-[15px] font-semibold text-[#16181D]">
+              <h3 className="text-[15px] font-semibold text-slate-900">
                 Audit Trail
               </h3>
               <p className="text-xs text-slate-400">
@@ -624,13 +624,13 @@ export default function AdminPanel({
               value={threadQuery}
               onChange={(e) => setThreadQuery(e.target.value)}
               placeholder="Search thread, patient, tool..."
-              className="w-48 rounded-full border border-slate-200/80 bg-[#F4F5F9] px-3.5 py-1.5 text-xs text-[#16181D] placeholder:text-slate-400 focus:border-[#1D63FF] focus:bg-white focus:outline-none"
+              className="w-48 rounded-full border border-slate-200/80 bg-slate-100 px-3.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
             />
             <select
               aria-label="Filter audit logs by route"
               value={routeFilter}
               onChange={(e) => setRouteFilter(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-[#16181D] focus:border-[#1D63FF] focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
             >
               <option value="">All Routes</option>
               <option value="booking_agent">booking_agent</option>
@@ -642,7 +642,7 @@ export default function AdminPanel({
             <button
               type="button"
               onClick={onRefreshAudit}
-              className="rounded-full bg-[#F4F5F9] px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70"
+              className="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70"
             >
               Refresh
             </button>
@@ -664,9 +664,9 @@ export default function AdminPanel({
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredLogs.slice(0, 50).map((row) => (
-                <tr key={row.id} className="hover:bg-[#FAFBFD]">
+                <tr key={row.id} className="hover:bg-slate-50/70">
                   <td className="py-3.5 pr-4">
-                    <p className="font-mono font-medium text-[#16181D]">
+                    <p className="font-mono font-medium text-slate-900">
                       {row.thread_id}
                     </p>
                     <p className="text-[11px] text-slate-400">
@@ -675,7 +675,7 @@ export default function AdminPanel({
                     </p>
                   </td>
                   <td className="py-3.5 pr-4">
-                    <p className="font-semibold text-[#16181D]">
+                    <p className="font-semibold text-slate-900">
                       {row.supervisor_route || "—"}
                     </p>
                     {row.route_reason && (

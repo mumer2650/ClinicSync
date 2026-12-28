@@ -25,7 +25,7 @@ from app.tools.booking_tools import (
     join_waitlist,
     reschedule_booking,
 )
-from app.tools.memory_tools import infer_and_save_booking_preferences
+from app.tools.memory_tools import format_patient_identity, infer_and_save_booking_preferences
 from app.tools.sql_read_tools import (
     get_doctor_availability,
     get_patient_appointments,
@@ -61,7 +61,7 @@ class BookingActionProposal(BaseModel):
 
 BOOKING_LOOKUP_PROMPT = """You are the Booking & Conflict Agent for ClinicSync.
 Today's clinic reference date is {reference_date}.
-Active patient_id: {patient_id}.
+Active patient: {patient_identity}.
 {memory_block}
 
 First, use ONLY these read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
@@ -221,7 +221,7 @@ def booking_agent_node(state: AgentState) -> Command[Literal["verification_node"
         agent_name="booking_agent",
         system_prompt=BOOKING_LOOKUP_PROMPT.format(
             reference_date=SEED_REFERENCE_DATE,
-            patient_id=state["patient_id"],
+            patient_identity=format_patient_identity(state["patient_id"], state.get("patient_profile")),
             memory_block=memory_block,
         )
         + retry_feedback,

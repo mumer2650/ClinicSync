@@ -5,31 +5,16 @@ import HitlCard from "./HitlCard";
 import FormattedMessage from "./ui/FormattedMessage";
 import { BentoCard, IconBadge, OriginPill, StatusPill } from "./ui/Primitives";
 
-const SUGGESTED_PROMPTS = [
-  {
-    title: "Check Availability",
-    text: "Which Cardiology doctors have open slots on 2026-05-13 morning?",
-    tint: "bg-[#ECFDF3]",
-    accent: "text-[#15803D]",
-  },
-  {
-    title: "Book Appointment",
-    text: "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM for a follow-up.",
-    tint: "bg-[#EEF4FF]",
-    accent: "text-[#1D63FF]",
-  },
-  {
-    title: "Medical Prep Info",
-    text: "How should I prepare for an outpatient fasting lipid panel blood test?",
-    tint: "bg-[#F4EEFF]",
-    accent: "text-[#6D28D9]",
-  },
-  {
-    title: "My Schedule",
-    text: "Show all of my upcoming confirmed clinic appointments.",
-    tint: "bg-[#F4F5F9]",
-    accent: "text-[#16181D]",
-  },
+const ARCH_MODE_LABELS = {
+  full: "Version C · Full + Verifier",
+  multi_no_verify: "Version B · Multi (No Verifier)",
+  single_agent: "Version A · Single Agent",
+};
+
+const STARTER_CHIPS = [
+  "Book a cardiologist tomorrow morning",
+  "Which doctor has the most open slots?",
+  "What are the prep instructions for an ECG?",
 ];
 
 /**
@@ -337,12 +322,12 @@ export default function ChatWindow({
             </svg>
           </IconBadge>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#16181D]">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
                 ClinicSync AI Assistant
               </h2>
-              <StatusPill tone="green" dot>
-                Online
+              <StatusPill tone="indigo">
+                {ARCH_MODE_LABELS[configFlags.architecture_mode] || "Version C · Full + Verifier"}
               </StatusPill>
             </div>
             <p className="truncate text-xs text-slate-400">
@@ -359,7 +344,7 @@ export default function ChatWindow({
               type="button"
               onClick={() => setSettingsOpen((prev) => !prev)}
               title="Agent runtime settings"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F5F9] text-slate-500 transition hover:bg-slate-200/70 hover:text-[#16181D]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-900"
             >
               <svg
                 className="h-3.5 w-3.5"
@@ -377,7 +362,7 @@ export default function ChatWindow({
             </button>
 
             {settingsOpen && (
-              <div className="absolute right-0 z-20 mt-2 w-64 rounded-[20px] border border-slate-200/80 bg-white p-3.5 shadow-[0_16px_36px_-12px_rgba(15,23,42,0.18)]">
+              <div className="absolute right-0 z-20 mt-2 w-64 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-lg">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                   Architecture Mode
                 </p>
@@ -390,7 +375,7 @@ export default function ChatWindow({
                       architecture_mode: e.target.value,
                     }))
                   }
-                  className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-[#F4F5F9] px-3 py-1.5 text-xs font-medium text-[#16181D] focus:border-[#1D63FF] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
                 >
                   <option value="full">Version C — Full + Verifier</option>
                   <option value="multi_no_verify">Version B — Multi (No Verifier)</option>
@@ -407,9 +392,9 @@ export default function ChatWindow({
                   ].map((item) => (
                     <label
                       key={item.key}
-                      className="flex cursor-pointer items-center justify-between rounded-xl px-2 py-1.5 hover:bg-[#F4F5F9]"
+                      className="flex cursor-pointer items-center justify-between rounded-xl px-2 py-1.5 hover:bg-slate-100"
                     >
-                      <span className="font-medium text-[#16181D]">
+                      <span className="font-medium text-slate-900">
                         {item.label}
                       </span>
                       <input
@@ -421,7 +406,7 @@ export default function ChatWindow({
                             [item.key]: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 rounded accent-[#1D63FF]"
+                        className="h-4 w-4 rounded accent-teal-700"
                       />
                     </label>
                   ))}
@@ -433,7 +418,7 @@ export default function ChatWindow({
           <button
             type="button"
             onClick={onNewThread}
-            className="rounded-full bg-[#F4F5F9] px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70"
+            className="rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70"
           >
             New Chat
           </button>
@@ -443,8 +428,8 @@ export default function ChatWindow({
             onClick={onToggleAuditDrawer}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               auditDrawerOpen
-                ? "bg-[#16181D] text-white"
-                : "bg-[#EEF4FF] text-[#1D63FF] hover:bg-[#DBEAFE]"
+                ? "bg-teal-700 text-white"
+                : "bg-teal-50 text-teal-700 hover:bg-teal-100"
             }`}
           >
             {auditDrawerOpen ? "Hide Trace" : "Inspect Trace"}
@@ -454,10 +439,10 @@ export default function ChatWindow({
 
       {/* Urgent-Care Escalation Banner */}
       {escalatedBanner && (
-        <div className="border-b border-rose-200 bg-[#FEF2F2] px-6 py-3.5">
+        <div className="border-b border-rose-200 bg-rose-50 px-6 py-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EF4444] text-white">
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white">
                 <svg
                   className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"
@@ -473,7 +458,7 @@ export default function ChatWindow({
                 </svg>
               </span>
               <div className="text-xs">
-                <p className="font-bold text-[#B91C1C]">
+                <p className="font-bold text-rose-700">
                   Urgent Care Escalation Triggered
                 </p>
                 <p className="mt-0.5 leading-relaxed text-rose-900/90">
@@ -499,7 +484,7 @@ export default function ChatWindow({
         {messages.length === 0 && (
           <div className="flex h-full flex-col justify-center">
             <div className="mx-auto max-w-lg text-center">
-              <h3 className="text-lg font-bold tracking-tight text-[#16181D]">
+              <h3 className="text-lg font-bold tracking-tight text-slate-900">
                 How can I help {patient?.name?.split(" ")[0] || "you"} today?
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -522,22 +507,17 @@ export default function ChatWindow({
                 </div>
               )}
 
-              {/* Starter Cards (Neutrade Style) */}
-              <div className="mt-6 grid grid-cols-1 gap-2.5 text-left sm:grid-cols-2">
-                {SUGGESTED_PROMPTS.map((item) => (
+              {/* 3 Clickable Starter Prompt Chips */}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                {STARTER_CHIPS.map((promptText) => (
                   <button
-                    key={item.title}
+                    key={promptText}
                     type="button"
                     disabled={sending}
-                    onClick={() => sendMessage(item.text)}
-                    className={`rounded-[20px] ${item.tint} p-4 transition hover:brightness-97 disabled:opacity-50`}
+                    onClick={() => sendMessage(promptText)}
+                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 disabled:opacity-50"
                   >
-                    <p className={`text-xs font-bold ${item.accent}`}>
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-snug text-slate-600">
-                      {item.text}
-                    </p>
+                    {promptText}
                   </button>
                 ))}
               </div>
@@ -558,12 +538,12 @@ export default function ChatWindow({
                 }`}
               >
                 <div
-                  className={`rounded-[22px] px-4 py-3 text-[13px] leading-relaxed ${
+                  className={`rounded-xl px-4 py-3 text-[13px] leading-relaxed ${
                     isUser
-                      ? "rounded-br-md bg-[#16181D] text-white"
+                      ? "rounded-br-md bg-teal-700 text-white"
                       : msg.status === "escalated"
-                        ? "rounded-bl-md border border-rose-200 bg-[#FEF2F2] text-rose-950"
-                        : "rounded-bl-md border border-slate-200/70 bg-[#FAFBFD] text-[#16181D]"
+                        ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-950"
+                        : "rounded-bl-md border border-slate-200/70 bg-slate-50/70 text-slate-900"
                   }`}
                 >
                   {!isUser && msg.route && (
@@ -604,14 +584,14 @@ export default function ChatWindow({
 
                   {/* Confirmed Booking Receipt */}
                   {msg.booking && msg.booking.id && msg.booking.doctor_name && (
-                    <div className="mt-3 rounded-[18px] border border-emerald-200/80 bg-[#ECFDF3] p-3.5 text-xs">
+                    <div className="mt-3 rounded-xl border border-emerald-200/80 bg-emerald-50 p-3.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[#15803D]">
+                        <span className="font-bold text-emerald-700">
                           Booking Confirmed · Ref #{msg.booking.id}
                         </span>
                         <OriginPill createdBy={msg.booking.created_by || "agent"} />
                       </div>
-                      <p className="mt-1.5 font-semibold text-[#16181D]">
+                      <p className="mt-1.5 font-semibold text-slate-900">
                         {msg.booking.doctor_name} ({msg.booking.specialty})
                       </p>
                       <p className="tabular-nums mt-0.5 text-slate-600">
@@ -635,17 +615,17 @@ export default function ChatWindow({
                           type="button"
                           disabled={sending || resuming || hasPendingHitl}
                           onClick={() => handlePickAlternative(alt)}
-                          className="flex w-full items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2 text-left text-xs transition hover:border-[#1D63FF] hover:bg-[#EEF4FF]/40 disabled:opacity-50"
+                          className="flex w-full items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2 text-left text-xs transition hover:border-teal-600 hover:bg-teal-50/50 disabled:opacity-50"
                         >
                           <div>
-                            <p className="font-semibold text-[#16181D]">
+                            <p className="font-semibold text-slate-900">
                               {alt.doctor_name || "Doctor"}
                             </p>
                             <p className="tabular-nums text-[11px] text-slate-500">
                               {formatDateTimeLabel(alt.start_at, alt.end_at)}
                             </p>
                           </div>
-                          <span className="rounded-full bg-[#EEF4FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D63FF]">
+                          <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
                             Select
                           </span>
                         </button>
@@ -668,7 +648,7 @@ export default function ChatWindow({
 
         {sending && (
           <div className="flex justify-start">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/70 bg-[#FAFBFD] px-4 py-2.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-50/70 px-4 py-2.5">
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
@@ -681,7 +661,7 @@ export default function ChatWindow({
 
       {/* Inline Error Banner */}
       {chatError && (
-        <div className="mx-6 mb-2 flex items-center justify-between rounded-2xl bg-[#FEF2F2] px-4 py-2 text-xs font-medium text-[#DC2626]">
+        <div className="mx-6 mb-2 flex items-center justify-between rounded-2xl bg-rose-50 px-4 py-2 text-xs font-medium text-rose-700">
           <span>{chatError}</span>
           <button
             type="button"
@@ -707,8 +687,8 @@ export default function ChatWindow({
             e.preventDefault();
             sendMessage(input);
           }}
-          className={`flex items-center gap-2 rounded-full bg-[#F4F5F9] p-1.5 pl-4 transition ${
-            hasPendingHitl ? "opacity-60" : "focus-within:ring-2 focus-within:ring-[#1D63FF]/20"
+          className={`flex items-center gap-2 rounded-full bg-slate-100 p-1.5 pl-4 transition ${
+            hasPendingHitl ? "opacity-60" : "focus-within:ring-2 focus-within:ring-teal-600/20"
           }`}
         >
           <input
@@ -721,13 +701,13 @@ export default function ChatWindow({
                 ? "Waiting for your approval decision..."
                 : "Ask about doctor availability, book a slot, or clinic prep..."
             }
-            className="w-full bg-transparent text-xs text-[#16181D] placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed"
+            className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:cursor-not-allowed"
           />
           <button
             type="submit"
             disabled={!input.trim() || sending || resuming || hasPendingHitl}
             aria-label="Send message"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1D63FF] text-white shadow-[0_6px_16px_-6px_rgba(29,99,255,0.65)] transition hover:bg-[#1552DB] disabled:opacity-40"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-40"
           >
             <svg
               className="h-4 w-4"

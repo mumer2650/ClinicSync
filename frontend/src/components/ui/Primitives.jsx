@@ -1,15 +1,14 @@
 /**
  * Shared ClinicSync Design System Primitives.
- * Used uniformly across Phase 2 (Clinic Portal), Phase 3 (AI Assistant),
- * and Phase 4 (Admin & Audit) for a cohesive bento-style product UI.
+ * Calm, high-trust clinical AI palette: Crisp Slate, Clinical Teal, and Muted Indigo.
  */
 
 const AVATAR_PALETTES = [
-  "bg-[#EEF4FF] text-[#1D63FF]",
-  "bg-[#ECFDF3] text-[#15803D]",
-  "bg-[#F4EEFF] text-[#6D28D9]",
-  "bg-[#FFF4ED] text-[#C2410C]",
-  "bg-[#ECFEFF] text-[#0E7490]",
+  "bg-teal-50 text-teal-700 border border-teal-200/70",
+  "bg-indigo-50 text-indigo-700 border border-indigo-200/70",
+  "bg-emerald-50 text-emerald-700 border border-emerald-200/70",
+  "bg-sky-50 text-sky-700 border border-sky-200/70",
+  "bg-amber-50 text-amber-700 border border-amber-200/70",
 ];
 
 export function getInitials(name = "") {
@@ -44,7 +43,7 @@ export function Avatar({ name, seed = "", size = "md" }) {
 }
 
 /**
- * Clean bento surface card shared across every view.
+ * Clean surface card shared across every view.
  */
 export function BentoCard({
   children,
@@ -54,10 +53,10 @@ export function BentoCard({
 }) {
   return (
     <section
-      className={`rounded-[24px] transition-shadow ${
+      className={`rounded-xl transition-shadow ${
         dark
-          ? "bg-[#16181D] text-white shadow-[0_12px_32px_-12px_rgba(22,24,29,0.45)]"
-          : "bg-white text-[#16181D] border border-slate-200/70 shadow-[0_2px_16px_-4px_rgba(15,23,42,0.05)]"
+          ? "bg-[#0F292E] text-white border border-teal-900/40 shadow-sm"
+          : "bg-white text-slate-900 border border-slate-200/80 shadow-sm"
       } ${padding} ${className}`}
     >
       {children}
@@ -66,20 +65,22 @@ export function BentoCard({
 }
 
 /**
- * Circular icon badge for BentoCard headers (Moneed / Neutrade signature).
+ * Icon badge for BentoCard headers.
  */
 export function IconBadge({ children, tone = "neutral" }) {
   const tones = {
-    neutral: "bg-[#F4F5F9] text-[#16181D]",
-    blue: "bg-[#EEF4FF] text-[#1D63FF]",
-    green: "bg-[#ECFDF3] text-[#16A34A]",
-    violet: "bg-[#F4EEFF] text-[#7C3AED]",
-    red: "bg-[#FEF2F2] text-[#DC2626]",
-    dark: "bg-white/10 text-white",
+    neutral: "bg-slate-100 text-slate-700 border border-slate-200/70",
+    blue: "bg-teal-50 text-teal-700 border border-teal-200/70",
+    teal: "bg-teal-50 text-teal-700 border border-teal-200/70",
+    green: "bg-emerald-50 text-emerald-700 border border-emerald-200/70",
+    violet: "bg-indigo-50 text-indigo-600 border border-indigo-200/70",
+    indigo: "bg-indigo-50 text-indigo-600 border border-indigo-200/70",
+    red: "bg-rose-50 text-rose-700 border border-rose-200/70",
+    dark: "bg-white/10 text-white border border-white/15",
   };
   return (
     <span
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
         tones[tone] || tones.neutral
       }`}
     >
@@ -89,32 +90,38 @@ export function IconBadge({ children, tone = "neutral" }) {
 }
 
 /**
- * Unified semantic status pill.
+ * Unified soft-tinted semantic status pill (no harsh neon solid fills).
  */
 export function StatusPill({ children, tone = "neutral", dot = false }) {
   const tones = {
-    green: "bg-[#ECFDF3] text-[#15803D]",
-    solidGreen: "bg-[#16A34A] text-white",
-    blue: "bg-[#EEF4FF] text-[#1D63FF]",
-    violet: "bg-[#F4EEFF] text-[#6D28D9]",
-    amber: "bg-[#FFF7ED] text-[#C2410C]",
-    red: "bg-[#FEF2F2] text-[#DC2626]",
-    solidRed: "bg-[#EF4444] text-white",
-    neutral: "bg-[#F4F5F9] text-slate-600",
-    darkGlass: "bg-white/12 text-white/90",
+    green: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    solidGreen: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    blue: "bg-teal-50 text-teal-700 border border-teal-200",
+    teal: "bg-teal-50 text-teal-700 border border-teal-200",
+    violet: "bg-indigo-50 text-indigo-700 border border-indigo-200",
+    indigo: "bg-indigo-50 text-indigo-700 border border-indigo-200",
+    amber: "bg-amber-50 text-amber-700 border border-amber-200",
+    red: "bg-rose-50 text-rose-700 border border-rose-200",
+    solidRed: "bg-rose-50 text-rose-700 border border-rose-200",
+    neutral: "bg-slate-100 text-slate-600 border border-slate-200/80",
+    darkGlass: "bg-white/10 text-teal-50 border border-white/15",
   };
   const dotColors = {
-    green: "bg-[#16A34A]",
-    blue: "bg-[#1D63FF]",
-    violet: "bg-[#7C3AED]",
-    amber: "bg-[#EA580C]",
-    red: "bg-[#DC2626]",
+    green: "bg-emerald-500",
+    solidGreen: "bg-emerald-500",
+    blue: "bg-teal-600",
+    teal: "bg-teal-600",
+    violet: "bg-indigo-500",
+    indigo: "bg-indigo-500",
+    amber: "bg-amber-500",
+    red: "bg-rose-500",
+    solidRed: "bg-rose-500",
     neutral: "bg-slate-400",
     darkGlass: "bg-emerald-400",
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium leading-none ${
         tones[tone] || tones.neutral
       }`}
     >
@@ -136,15 +143,15 @@ export function OriginPill({ createdBy, dark = false }) {
   if (dark) {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border ${
           isAgent
-            ? "bg-[#7C3AED]/25 text-violet-200"
-            : "bg-[#1D63FF]/25 text-blue-200"
+            ? "bg-indigo-500/20 text-indigo-100 border-indigo-400/30"
+            : "bg-teal-500/20 text-teal-100 border-teal-400/30"
         }`}
       >
         <span
           className={`h-1.5 w-1.5 rounded-full ${
-            isAgent ? "bg-violet-400" : "bg-blue-400"
+            isAgent ? "bg-indigo-300" : "bg-teal-300"
           }`}
         />
         {isAgent ? "AI Assistant" : "Manual"}
@@ -152,7 +159,7 @@ export function OriginPill({ createdBy, dark = false }) {
     );
   }
   return (
-    <StatusPill tone={isAgent ? "violet" : "blue"} dot>
+    <StatusPill tone={isAgent ? "indigo" : "teal"} dot>
       {isAgent ? "AI Assistant" : "Manual"}
     </StatusPill>
   );
