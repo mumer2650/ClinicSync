@@ -95,7 +95,7 @@ export default function MyAppointments({
             </svg>
           </IconBadge>
           <div>
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#16181D]">
+            <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
               My Appointments
             </h2>
             <p className="text-xs text-slate-400">
@@ -103,13 +103,13 @@ export default function MyAppointments({
             </p>
           </div>
         </div>
-        <span className="tabular-nums rounded-full bg-[#F4F5F9] px-2.5 py-1 text-xs font-semibold text-[#16181D]">
+        <span className="tabular-nums rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-900">
           {counts.active}
         </span>
       </div>
 
       {/* Segmented Filter Pills */}
-      <div className="mt-4 grid grid-cols-3 gap-1 rounded-full bg-[#F4F5F9] p-1 text-xs font-medium">
+      <div className="mt-4 grid grid-cols-3 gap-1 rounded-full bg-slate-100 p-1 text-xs font-medium">
         {[
           { id: "active", label: `Upcoming (${counts.active})` },
           { id: "all", label: `All (${counts.all})` },
@@ -121,8 +121,8 @@ export default function MyAppointments({
             onClick={() => setFilter(tab.id)}
             className={`rounded-full py-1.5 transition ${
               filter === tab.id
-                ? "bg-[#16181D] text-white shadow-2xs"
-                : "text-slate-500 hover:text-[#16181D]"
+                ? "bg-teal-700 text-white shadow-2xs"
+                : "text-slate-500 hover:text-slate-900"
             }`}
           >
             {tab.label}
@@ -133,7 +133,7 @@ export default function MyAppointments({
       {/* Appointments List */}
       <div className="clean-scroll mt-4 max-h-[520px] space-y-2.5 overflow-y-auto pr-0.5">
         {cancelError && (
-          <div className="rounded-2xl bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+          <div className="rounded-2xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
             {cancelError}
           </div>
         )}
@@ -143,7 +143,7 @@ export default function MyAppointments({
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="animate-pulse rounded-[18px] bg-[#FAFBFD] p-3.5"
+                className="animate-pulse rounded-xl bg-slate-50/70 p-3.5"
               >
                 <div className="flex items-center gap-3">
                   <div className="h-8 w-8 rounded-full bg-slate-200/80" />
@@ -158,8 +158,8 @@ export default function MyAppointments({
         )}
 
         {!loading && visibleAppointments.length === 0 && (
-          <div className="rounded-[20px] bg-[#FAFBFD] px-4 py-10 text-center">
-            <p className="text-xs font-semibold text-[#16181D]">
+          <div className="rounded-xl bg-slate-50/70 px-4 py-10 text-center">
+            <p className="text-xs font-semibold text-slate-900">
               No {filter === "all" ? "" : `${filter} `}appointments
             </p>
             <p className="mt-1 text-[11px] text-slate-400">
@@ -179,10 +179,10 @@ export default function MyAppointments({
             return (
               <div
                 key={appt.id}
-                className={`rounded-[18px] border p-3.5 transition ${
+                className={`rounded-xl border p-3.5 transition ${
                   appt.status === "cancelled"
-                    ? "border-slate-100 bg-[#FAFBFD] opacity-70"
-                    : "border-slate-100 bg-[#FAFBFD] hover:border-slate-200 hover:bg-white"
+                    ? "border-slate-100 bg-slate-50/70 opacity-70"
+                    : "border-slate-100 bg-slate-50/70 hover:border-slate-200 hover:bg-white"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2.5">
@@ -193,7 +193,7 @@ export default function MyAppointments({
                       size="sm"
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[#16181D]">
+                      <p className="truncate text-xs font-semibold text-slate-900">
                         {appt.doctor_name}
                       </p>
                       <p className="truncate text-[11px] text-slate-400">
@@ -205,7 +205,7 @@ export default function MyAppointments({
                 </div>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
-                  <span className="tabular-nums font-semibold text-[#16181D]">
+                  <span className="tabular-nums font-semibold text-slate-900">
                     {formatDateTimeLabel(appt.start_at, appt.end_at)}
                   </span>
                   <span className="tabular-nums text-[11px] text-slate-400">
@@ -234,7 +234,7 @@ export default function MyAppointments({
                         setCancelError(null);
                         setConfirmingId(appt.id);
                       }}
-                      className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-500 transition hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                      className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
                     >
                       Cancel
                     </button>
@@ -246,7 +246,7 @@ export default function MyAppointments({
                         type="button"
                         disabled={isCancelling}
                         onClick={() => setConfirmingId(null)}
-                        className="rounded-full bg-[#F4F5F9] px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-200/70"
+                        className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-200/70"
                       >
                         Keep
                       </button>
@@ -254,7 +254,7 @@ export default function MyAppointments({
                         type="button"
                         disabled={isCancelling}
                         onClick={() => handleConfirmCancel(appt.id)}
-                        className="rounded-full bg-[#EF4444] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#DC2626] disabled:opacity-50"
+                        className="rounded-full bg-rose-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
                       >
                         {isCancelling ? "..." : "Confirm"}
                       </button>

@@ -99,7 +99,7 @@ export default function DoctorList({
             </svg>
           </IconBadge>
           <div>
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#16181D]">
+            <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
               Doctors &amp; Availability
             </h2>
             <p className="text-xs text-slate-400">
@@ -129,7 +129,7 @@ export default function DoctorList({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search doctor or branch"
-              className="w-44 rounded-full border border-slate-200/80 bg-[#F4F5F9] py-1.5 pl-8 pr-3 text-xs text-[#16181D] placeholder:text-slate-400 transition focus:w-52 focus:border-[#1D63FF] focus:bg-white focus:outline-none"
+              className="w-44 rounded-full border border-slate-200/80 bg-slate-100 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:w-52 focus:border-teal-600 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -137,7 +137,7 @@ export default function DoctorList({
             aria-label="Filter by Specialty"
             value={selectedSpecialty}
             onChange={(e) => onSpecialtyChange(e.target.value)}
-            className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-[#16181D] transition hover:border-slate-300 focus:border-[#1D63FF] focus:outline-none"
+            className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 transition hover:border-slate-300 focus:border-teal-600 focus:outline-none"
           >
             <option value="">All Specialties</option>
             {SPECIALTIES.map((spec) => (
@@ -152,7 +152,7 @@ export default function DoctorList({
             aria-label="Select Date"
             value={selectedDate}
             onChange={(e) => onDateChange(e.target.value)}
-            className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-[#16181D] transition hover:border-slate-300 focus:border-[#1D63FF] focus:outline-none"
+            className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 transition hover:border-slate-300 focus:border-teal-600 focus:outline-none"
           />
 
           <button
@@ -160,7 +160,7 @@ export default function DoctorList({
             onClick={onRefresh}
             disabled={loading}
             title="Refresh availability"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-500 transition hover:border-slate-300 hover:text-[#16181D] disabled:opacity-50"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-500 transition hover:border-slate-300 hover:text-slate-900 disabled:opacity-50"
           >
             <svg
               className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -181,7 +181,7 @@ export default function DoctorList({
 
       {/* Sub-bar: Quick Dates + Available Only Pill */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#F4F5F9] p-1">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-slate-100 p-1">
           {quickDates.map((d) => {
             const active = selectedDate === d.value;
             return (
@@ -191,8 +191,8 @@ export default function DoctorList({
                 onClick={() => onDateChange(d.value)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? "bg-[#16181D] text-white shadow-2xs"
-                    : "text-slate-500 hover:text-[#16181D]"
+                    ? "bg-teal-700 text-white shadow-2xs"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 {d.label}
@@ -206,13 +206,13 @@ export default function DoctorList({
           onClick={() => setOnlyAvailable((prev) => !prev)}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
             onlyAvailable
-              ? "bg-[#EEF4FF] text-[#1D63FF]"
-              : "bg-[#F4F5F9] text-slate-600 hover:text-[#16181D]"
+              ? "bg-teal-50 text-teal-700"
+              : "bg-slate-100 text-slate-600 hover:text-slate-900"
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              onlyAvailable ? "bg-[#1D63FF]" : "bg-slate-400"
+              onlyAvailable ? "bg-teal-700" : "bg-slate-400"
             }`}
           />
           Open slots only
@@ -226,7 +226,7 @@ export default function DoctorList({
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="animate-pulse rounded-[20px] border border-slate-100 bg-[#FAFBFD] p-4"
+                className="animate-pulse rounded-xl border border-slate-100 bg-slate-50/70 p-4"
               >
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-full bg-slate-200/80" />
@@ -246,8 +246,8 @@ export default function DoctorList({
         )}
 
         {!loading && filteredDoctors.length === 0 && (
-          <div className="rounded-[20px] bg-[#FAFBFD] px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-[#16181D]">
+          <div className="rounded-xl bg-slate-50/70 px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-slate-900">
               No doctors match your current filter
             </p>
             <p className="mt-1 text-xs text-slate-400">
@@ -261,7 +261,7 @@ export default function DoctorList({
                   setOnlyAvailable(false);
                   if (selectedSpecialty) onSpecialtyChange("");
                 }}
-                className="mt-4 rounded-full bg-[#16181D] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-slate-800"
+                className="mt-4 rounded-full bg-[#0F292E] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-slate-800"
               >
                 Reset Filters
               </button>
@@ -281,7 +281,7 @@ export default function DoctorList({
             return (
               <article
                 key={doctor.id}
-                className="rounded-[20px] border border-slate-100 bg-[#FAFBFD] p-4 transition hover:border-slate-200/90 hover:bg-white hover:shadow-[0_4px_16px_-6px_rgba(15,23,42,0.06)]"
+                className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 transition hover:border-slate-200/90 hover:bg-white hover:shadow-[0_4px_16px_-6px_rgba(15,23,42,0.06)]"
               >
                 {/* Doctor Header Row */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -289,7 +289,7 @@ export default function DoctorList({
                     <Avatar name={doctor.name} seed={doctor.id} size="md" />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#16181D]">
+                        <h3 className="text-sm font-semibold text-slate-900">
                           {doctor.name}
                         </h3>
                         <StatusPill tone="blue">{doctor.specialty}</StatusPill>
@@ -302,12 +302,12 @@ export default function DoctorList({
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="tabular-nums text-sm font-bold text-[#16181D]">
+                      <p className="tabular-nums text-sm font-bold text-slate-900">
                         PKR {Number(doctor.consultation_fee).toLocaleString()}
                       </p>
                       <p className="text-[11px] font-medium text-slate-400">
                         {openCount > 0 ? (
-                          <span className="text-[#16A34A]">
+                          <span className="text-emerald-700">
                             {openCount} slot{openCount === 1 ? "" : "s"} open
                           </span>
                         ) : (
@@ -354,7 +354,7 @@ export default function DoctorList({
                                   <span
                                     key={slot.start_at}
                                     title={`Booked (Ref #${slot.appointment_id})`}
-                                    className="tabular-nums inline-flex items-center rounded-full bg-[#F4F5F9] px-3 py-1.5 text-xs font-medium text-slate-400 line-through select-none"
+                                    className="tabular-nums inline-flex items-center rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-400 line-through select-none"
                                   >
                                     {label}
                                   </span>
@@ -367,7 +367,7 @@ export default function DoctorList({
                                   onClick={() =>
                                     onSelectSlot({ doctor, shift, slot })
                                   }
-                                  className="tabular-nums inline-flex items-center rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#16181D] transition hover:border-[#1D63FF] hover:bg-[#1D63FF] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#1D63FF]/30"
+                                  className="tabular-nums inline-flex items-center rounded-lg border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-teal-700 hover:text-white hover:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-600/25"
                                 >
                                   {label}
                                 </button>

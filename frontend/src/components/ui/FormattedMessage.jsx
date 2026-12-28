@@ -7,7 +7,7 @@ function renderInline(text) {
   return tokens.map((tok, i) => {
     if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
       return (
-        <strong key={i} className="font-semibold text-[#16181D]">
+        <strong key={i} className="font-semibold text-slate-900">
           {tok.slice(2, -2)}
         </strong>
       );
@@ -16,7 +16,7 @@ function renderInline(text) {
       return (
         <code
           key={i}
-          className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[11px] text-[#16181D]"
+          className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-800 border border-slate-200/70"
         >
           {tok.slice(1, -1)}
         </code>
@@ -72,7 +72,7 @@ export default function FormattedMessage({ content }) {
           className="my-2 overflow-x-auto rounded-xl border border-slate-200/80 bg-white"
         >
           <table className="min-w-full text-left text-xs">
-            <thead className="border-b border-slate-100 bg-[#F4F5F9] text-[11px] font-semibold text-slate-600">
+            <thead className="border-b border-slate-100 bg-slate-50 text-[11px] font-semibold text-slate-600">
               <tr>
                 {headers.map((h, hi) => (
                   <th key={hi} className="px-3 py-2">
@@ -104,7 +104,7 @@ export default function FormattedMessage({ content }) {
       blocks.push(
         <h4
           key={`h-${i}`}
-          className="pt-1 text-[13px] font-bold tracking-tight text-[#16181D]"
+          className="pt-1 text-[13px] font-bold tracking-tight text-slate-900"
         >
           {renderInline(headingMatch[2])}
         </h4>

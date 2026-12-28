@@ -98,7 +98,7 @@ export default function BookingModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16181D]/45 p-4 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
@@ -106,13 +106,13 @@ export default function BookingModal({
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
     >
-      <div className="w-full max-w-md overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-16px_rgba(15,23,42,0.3)]">
+      <div className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-xl">
         {/* Top Modal Bar */}
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
           <div>
             <h3
               id="booking-modal-title"
-              className="text-base font-bold tracking-tight text-[#16181D]"
+              className="text-base font-bold tracking-tight text-slate-900"
             >
               Confirm Appointment
             </h3>
@@ -125,7 +125,7 @@ export default function BookingModal({
             disabled={submitting}
             onClick={onClose}
             aria-label="Close booking modal"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F5F9] text-slate-500 transition hover:bg-slate-200/70 hover:text-[#16181D]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-900"
           >
             <svg
               className="h-4 w-4"
@@ -151,7 +151,7 @@ export default function BookingModal({
           className="space-y-4 px-6 pb-6 pt-2"
         >
           {/* Sleek Dark Focus Summary Card */}
-          <div className="rounded-[22px] bg-[#16181D] p-4 text-white">
+          <div className="rounded-xl bg-[#0F292E] p-4 text-white">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <Avatar
@@ -187,10 +187,10 @@ export default function BookingModal({
 
           {/* Urgency Pill Selector */}
           <div>
-            <label className="block text-xs font-semibold text-[#16181D]">
+            <label className="block text-xs font-semibold text-slate-900">
               Urgency
             </label>
-            <div className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-full bg-[#F4F5F9] p-1">
+            <div className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-full bg-slate-100 p-1">
               {URGENCY_LEVELS.map((opt) => {
                 const active = urgency === opt.value;
                 return (
@@ -200,8 +200,8 @@ export default function BookingModal({
                     onClick={() => setUrgency(opt.value)}
                     className={`rounded-full py-1.5 text-xs font-semibold transition ${
                       active
-                        ? "bg-[#16181D] text-white shadow-2xs"
-                        : "text-slate-500 hover:text-[#16181D]"
+                        ? "bg-teal-700 text-white shadow-2xs"
+                        : "text-slate-500 hover:text-slate-900"
                     }`}
                   >
                     {opt.label}
@@ -215,7 +215,7 @@ export default function BookingModal({
           <div>
             <label
               htmlFor="booking-visit-reason"
-              className="block text-xs font-semibold text-[#16181D]"
+              className="block text-xs font-semibold text-slate-900"
             >
               Reason for Visit{" "}
               <span className="font-normal text-slate-400">(optional)</span>
@@ -226,13 +226,13 @@ export default function BookingModal({
               value={visitReason}
               onChange={(e) => setVisitReason(e.target.value)}
               placeholder="Briefly describe your visit (e.g., Routine follow-up, ECG review)"
-              className="mt-1.5 w-full resize-none rounded-2xl border border-slate-200/80 bg-[#FAFBFD] px-3.5 py-2.5 text-xs text-[#16181D] placeholder:text-slate-400 focus:border-[#1D63FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63FF]/15"
+              className="mt-1.5 w-full resize-none rounded-2xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/15"
             />
           </div>
 
           {/* 409 SLOT_CONFLICT Recovery Panel */}
           {conflictInfo && (
-            <div className="rounded-2xl border border-amber-200 bg-[#FFF7ED] p-3.5 text-xs space-y-2.5">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs space-y-2.5">
               <div>
                 <p className="font-semibold text-amber-900">
                   This slot was just taken
@@ -252,17 +252,17 @@ export default function BookingModal({
                       type="button"
                       disabled={submitting}
                       onClick={() => handleSelectAlternative(alt)}
-                      className="flex w-full items-center justify-between rounded-xl bg-white px-3 py-2 text-left shadow-2xs transition hover:ring-1 hover:ring-[#1D63FF]"
+                      className="flex w-full items-center justify-between rounded-xl bg-white px-3 py-2 text-left shadow-2xs transition hover:ring-1 hover:ring-teal-600"
                     >
                       <div>
-                        <p className="font-semibold text-[#16181D]">
+                        <p className="font-semibold text-slate-900">
                           {alt.doctor_name || target.doctor_name}
                         </p>
                         <p className="tabular-nums text-[11px] text-slate-500">
                           {formatDateTimeLabel(alt.start_at, alt.end_at)}
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#EEF4FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D63FF]">
+                      <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
                         Book
                       </span>
                     </button>
@@ -274,7 +274,7 @@ export default function BookingModal({
 
           {/* Error Notice */}
           {errorMsg && (
-            <div className="rounded-2xl bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+            <div className="rounded-2xl bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
               {errorMsg}
             </div>
           )}
@@ -285,14 +285,14 @@ export default function BookingModal({
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="rounded-full bg-[#F4F5F9] px-5 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70 disabled:opacity-50"
+              className="rounded-full bg-slate-100 px-5 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200/70 disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#1D63FF] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(29,99,255,0.65)] transition hover:bg-[#1552DB] disabled:opacity-50"
+              className="rounded-full bg-teal-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-50"
             >
               {submitting ? "Confirming..." : "Confirm Appointment"}
             </button>
