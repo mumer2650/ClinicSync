@@ -57,10 +57,16 @@ def api_client(tmp_path, monkeypatch):
     monkeypatch.setattr(db_session, "get_clinic_db_path", lambda: db_path)
     monkeypatch.setattr(db_session, "get_checkpoints_db_path", lambda: cp_path)
     orig_get_mem = memory_tools.get_patient_memory
+    orig_get_profile = memory_tools.get_patient_profile
     monkeypatch.setattr(
         chat_router,
         "get_patient_memory",
         lambda patient_id: orig_get_mem(patient_id, db_path=db_path),
+    )
+    monkeypatch.setattr(
+        chat_router,
+        "get_patient_profile",
+        lambda patient_id: orig_get_profile(patient_id, db_path=db_path),
     )
     monkeypatch.setattr(
         admin_router,

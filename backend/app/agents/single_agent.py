@@ -16,6 +16,7 @@ from app.agents.booking_agent import (
 from app.agents.state import AgentState
 from app.agents.tool_runner import run_tool_agent
 from app.config import SEED_REFERENCE_DATE, get_llm, invoke_with_backoff
+from app.tools.memory_tools import format_patient_identity
 from app.tools.sql_read_tools import (
     get_clinic_stats,
     get_doctor_availability,
@@ -36,7 +37,7 @@ SINGLE_AGENT_TOOLS = [
 
 SINGLE_AGENT_PROMPT = """You are ClinicSync, a single all-in-one outpatient clinic assistant.
 Today's clinic reference date is {reference_date}.
-Active patient_id: {patient_id}.
+Active patient: {patient_identity}.
 {memory_block}
 
 You have direct access to read-only SQL tools, `run_readonly_sql` (SELECT-only), and `web_search`.
@@ -71,7 +72,7 @@ def single_agent_node(state: AgentState) -> Command[Literal["booking_hitl", "__e
         agent_name="single_agent",
         system_prompt=SINGLE_AGENT_PROMPT.format(
             reference_date=SEED_REFERENCE_DATE,
-            patient_id=state["patient_id"],
+            patient_identity=format_patient_identity(state["patient_id"], state.get("patient_profile")),
             memory_block=memory_block,
         ),
         tools=SINGLE_AGENT_TOOLS,

@@ -9,10 +9,11 @@ from langgraph.types import Command
 from app.agents.audit_helper import log_audit_event, now_ms
 from app.agents.state import AgentState, RouteDecision
 from app.config import MAX_STEPS_PER_TURN, SEED_REFERENCE_DATE, get_llm, invoke_with_backoff
+from app.tools.memory_tools import format_patient_identity
 
 SUPERVISOR_SYSTEM_PROMPT = """You are the Supervisor Orchestrator for ClinicSync, an outpatient clinic & appointment assistant.
 Today's clinic reference date is {reference_date}.
-Active patient_id: {patient_id}.
+Active patient: {patient_identity}.
 {memory_block}
 
 Route each user request to exactly ONE next_agent using structured output:
@@ -71,7 +72,7 @@ def supervisor_node(
 
     prompt = SUPERVISOR_SYSTEM_PROMPT.format(
         reference_date=SEED_REFERENCE_DATE,
-        patient_id=state["patient_id"],
+        patient_identity=format_patient_identity(state["patient_id"], state.get("patient_profile")),
         memory_block=_format_memory_block(state),
     )
 

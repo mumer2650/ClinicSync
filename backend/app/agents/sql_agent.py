@@ -7,6 +7,7 @@ from langgraph.types import Command
 from app.agents.state import AgentState
 from app.agents.tool_runner import run_tool_agent
 from app.config import SEED_REFERENCE_DATE
+from app.tools.memory_tools import format_patient_identity
 from app.tools.sql_read_tools import (
     get_clinic_stats,
     get_doctor_availability,
@@ -17,7 +18,7 @@ from app.tools.sql_read_tools import (
 
 SQL_AGENT_PROMPT = """You are the SQL Analytics Agent for ClinicSync.
 Today's clinic reference date is {reference_date}.
-Active patient_id: {patient_id}.
+Active patient: {patient_identity}.
 
 Use ONLY your read-only tools to answer availability, schedule, appointment, waitlist, or clinic statistics questions:
 - Prefer `get_doctor_availability`, `get_clinic_stats`, `get_patient_appointments`, and `get_waitlist_status`.
@@ -38,7 +39,7 @@ def sql_analytics_node(state: AgentState) -> Command[Literal["supervisor"]]:
     """Answer read-only clinic data and analytics queries."""
     prompt = SQL_AGENT_PROMPT.format(
         reference_date=SEED_REFERENCE_DATE,
-        patient_id=state["patient_id"],
+        patient_identity=format_patient_identity(state["patient_id"], state.get("patient_profile")),
     )
     ai_msg = run_tool_agent(
         state=state,

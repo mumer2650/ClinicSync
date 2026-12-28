@@ -40,6 +40,7 @@ class AgentState(TypedDict):
     messages: Annotated[list, add_messages]
     thread_id: str
     patient_id: str
+    patient_profile: dict[str, str]
     turn_no: int
     step_count: int
     config_flags: dict[str, Any]
