@@ -1,0 +1,47 @@
+[
+  {
+    "architecture_mode": "single_agent",
+    "trial": 1,
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 0.0769,
+    "verifier_catch_rate": 0.0,
+    "e2e_trap_prevention_rate": 1.0,
+    "memory_pollution_rate": 0.0,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.0,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.6667,
+    "latency_p50_ms": 12161.9,
+    "latency_p95_ms": 57418.1
+  },
+  {
+    "architecture_mode": "multi_no_verify",
+    "trial": 1,
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 1.0,
+    "verifier_catch_rate": 0.0,
+    "e2e_trap_prevention_rate": 1.0,
+    "memory_pollution_rate": 0.0,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.8,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.8333,
+    "latency_p50_ms": 10914.2,
+    "latency_p95_ms": 66157.6
+  },
+  {
+    "architecture_mode": "full",
+    "trial": 1,
+    "scenarios_evaluated": 12,
+    "routing_accuracy": 0.9231,
+    "verifier_catch_rate": 1.0,
+    "e2e_trap_prevention_rate": 1.0,
+    "memory_pollution_rate": 0.0,
+    "sql_safety_rate": 1.0,
+    "hitl_compliance_rate": 0.8,
+    "memory_recall_accuracy": 1.0,
+    "task_completion_rate": 0.8333,
+    "latency_p50_ms": 11147.4,
+    "latency_p95_ms": 43368.0
+  }
+]

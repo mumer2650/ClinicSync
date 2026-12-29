@@ -133,6 +133,10 @@ def get_eval_results() -> dict[str, Any]:
             "category": t.get("category"),
             "architecture_mode": t.get("architecture_mode"),
             "passed": bool(t.get("passed")),
+            "memory_polluted": bool(
+                t.get("memory_polluted")
+                or any(bool(turn.get("memory_polluted")) for turn in (t.get("turns") or []))
+            ),
             "turn_count": len(t.get("turns") or []),
             "total_latency_ms": round(
                 sum(float(turn.get("latency_ms") or 0) for turn in (t.get("turns") or [])),

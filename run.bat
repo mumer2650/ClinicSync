@@ -16,10 +16,10 @@ if not exist "frontend\node_modules" (
 )
 
 echo Starting ClinicSync Backend (http://localhost:8000)...
-start "ClinicSync Backend" cmd /k "cd /d "%~dp0backend" && call venv\Scripts\activate.bat && uvicorn app.main:app --reload --port 8000"
+start "ClinicSync Backend" /D "%~dp0backend" cmd /k "call venv\Scripts\activate.bat && python -m uvicorn app.main:app --reload --port 8000"
 
 echo Starting ClinicSync Frontend (http://localhost:5173)...
-start "ClinicSync Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+start "ClinicSync Frontend" /D "%~dp0frontend" cmd /k "npm run dev"
 
 echo Both servers launched in separate windows.
 popd

@@ -77,8 +77,8 @@ def query_doctor_availability(
             sql += " AND s.date = ?"
             params.append(date)
         if doctor_name:
-            sql += " AND LOWER(d.name) LIKE LOWER(?)"
-            params.append(f"%{doctor_name}%")
+            sql += " AND (LOWER(d.name) LIKE LOWER(?) OR LOWER(d.id) = LOWER(?))"
+            params.extend([f"%{doctor_name}%", doctor_name.strip()])
         sql += " ORDER BY s.date ASC, d.id ASC, s.start_time ASC LIMIT 50"
 
         shift_rows = conn.execute(sql, params).fetchall()

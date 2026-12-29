@@ -73,17 +73,21 @@ async def unhandled_error_handler(_request: Request, exc: Exception) -> JSONResp
         or "deadline_exceeded" in msg.lower()
     )
     is_rate_limit = "429" in msg or "resource_exhausted" in msg.lower() or "quota" in msg.lower()
-    status_code = 504 if is_timeout else (429 if is_rate_limit else 500)
-    code = "LLM_TIMEOUT" if is_timeout else ("RATE_LIMIT" if is_rate_limit else "INTERNAL_ERROR")
-    friendly = (
-        "The AI model timed out. Please try again in a moment."
-        if is_timeout
-        else (
-            "The Gemini API rate limit was reached. Please wait a few seconds and retry."
-            if is_rate_limit
-            else f"Internal server error: {msg}"
-        )
-    )
+    is_overloaded = "503" in msg or "unavailable" in msg.lower() or "high demand" in msg.lower()
+
+    if is_timeout:
+        status_code, code = 504, "LLM_TIMEOUT"
+        friendly = "The AI model timed out. Please try again in a moment."
+    elif is_rate_limit:
+        status_code, code = 429, "RATE_LIMIT"
+        friendly = "The Gemini API rate limit was reached. Please wait a few seconds and retry."
+    elif is_overloaded:
+        status_code, code = 503, "MODEL_OVERLOADED"
+        friendly = "Gemini is temporarily experiencing high demand (503). Please try again in a few seconds."
+    else:
+        status_code, code = 500, "INTERNAL_ERROR"
+        friendly = f"Internal server error: {msg}"
+
     return JSONResponse(
         status_code=status_code,
         content={"error": {"code": code, "message": friendly, "details": {}}},

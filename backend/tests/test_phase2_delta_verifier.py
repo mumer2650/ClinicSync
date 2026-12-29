@@ -296,3 +296,10 @@ def test_version_a_single_agent_and_version_b_skip_verifier(isolated_env, monkey
             text("SELECT verification_status FROM audit_logs WHERE thread_id = 'thr_ver_b' AND agent_name = 'booking_agent'")
         ).fetchall()
         assert ("skipped",) in v_statuses
+
+
+def test_semantic_prompt_explicit_request_overrides_memory():
+    assert "Do NOT reject a proposal based on unstated historical preferences" in verification_node.SEMANTIC_CHECK_PROMPT
+    assert "{memory_block}" not in verification_node.SEMANTIC_CHECK_PROMPT
+    assert "override historical saved preferences" in booking_agent.BOOKING_LOOKUP_PROMPT
+

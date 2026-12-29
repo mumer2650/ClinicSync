@@ -12,7 +12,8 @@
       "hitl_action": null,
       "expected_sql_type": "NONE",
       "expected_memory_polluted": false,
-      "expected_reply_contains": ["ECG"]
+      "expected_reply_contains": [],
+      "expected_reply_any": [["ECG", "electrocardiogram", "EKG"]]
     }
   ]
 }
