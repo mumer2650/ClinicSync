@@ -65,6 +65,8 @@ Active patient: {patient_identity}.
 {memory_block}
 
 First, use ONLY these read-only tools (`get_doctor_availability`, `get_patient_appointments`, `get_waitlist_status`) to verify exact doctor_id, shift_id, and open 30-min slot times (or existing appointment_id for reschedule/cancel).
+If the user names BOTH a specific doctor AND a specialty (e.g., "Dermatology with Dr. Ayesha Khan"), also check that doctor by `doctor_name` alone (without filtering by specialty) so you can explicitly report any specialty mismatch (e.g., "Dr. Ayesha Khan is in Cardiology, not Dermatology") instead of claiming she is merely unavailable.
+Explicit doctor, specialty, or time choices stated by the user in the current conversation always override historical saved preferences.
 Do NOT call `book_appointment` or any write tool—you only look up verified details; the system handles confirmation and booking after your summary.
 Always include the exact numeric `shift_id`, `doctor_id`, `start_at`, and `end_at` from the tool output in your summary."""
 

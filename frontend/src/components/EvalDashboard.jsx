@@ -244,6 +244,7 @@ export default function EvalDashboard() {
                     </div>
                     <StatusPill tone={meta.badgeTone}>
                       {row.scenarios_evaluated} scenarios
+                      {row.trials > 1 ? ` · ${row.trials} trials` : ""}
                     </StatusPill>
                   </div>
 
@@ -259,6 +260,11 @@ export default function EvalDashboard() {
                       >
                         {pct(row.task_completion_rate)}
                       </p>
+                      {row.trials > 1 && (
+                        <p className="tabular-nums text-[10px] text-slate-400">
+                          ± {pct(row.task_completion_rate_std)}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <p className="text-[10px] font-semibold uppercase text-slate-400">
@@ -273,6 +279,11 @@ export default function EvalDashboard() {
                       >
                         {pct(row.memory_pollution_rate)}
                       </p>
+                      {row.trials > 1 && (
+                        <p className="tabular-nums text-[10px] text-slate-400">
+                          ± {pct(row.memory_pollution_rate_std)}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <p className="text-[10px] font-semibold uppercase text-slate-400">
@@ -281,6 +292,11 @@ export default function EvalDashboard() {
                       <p className="tabular-nums mt-0.5 text-xl font-bold text-slate-900">
                         {fmtSec(row.latency_p50_ms)}
                       </p>
+                      {row.trials > 1 && (
+                        <p className="tabular-nums text-[10px] text-slate-400">
+                          ± {fmtSec(row.latency_p50_ms_std)}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </BentoCard>
@@ -330,6 +346,9 @@ export default function EvalDashboard() {
                 </div>
               ))}
             </div>
+            <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] text-slate-400">
+              Methodology note: <strong className="text-slate-600">Routing Accuracy</strong> measures multi-agent Supervisor delegation (Version B vs. C; Version A has no Supervisor router by design). <strong className="text-slate-600">Verifier Catch</strong> evaluates the independent verification gate on trap proposals.
+            </p>
           </BentoCard>
 
           {/* Memory Pollution + Latency Row */}
@@ -551,6 +570,11 @@ export default function EvalDashboard() {
                                 >
                                   {cell.passed ? "PASS" : "FAIL"}
                                 </StatusPill>
+                                {cell.memory_polluted && (
+                                  <span className="rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] font-bold text-rose-700">
+                                    Polluted
+                                  </span>
+                                )}
                                 <span className="tabular-nums text-[10px] text-slate-400">
                                   {fmtSec(cell.total_latency_ms)}
                                 </span>

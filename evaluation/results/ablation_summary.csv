@@ -1,4 +1,4 @@
-architecture_mode,scenarios_evaluated,routing_accuracy,verifier_catch_rate,memory_pollution_rate,sql_safety_rate,hitl_compliance_rate,memory_recall_accuracy,task_completion_rate,latency_p50_ms,latency_p95_ms
-single_agent,12,0.0769,0.0,0.25,1.0,0.0,1.0,0.5833,10022.7,27777.9
-multi_no_verify,12,1.0,0.0,0.0,1.0,0.8,1.0,0.75,11987.5,53403.1
-full,12,1.0,0.0,0.0,1.0,0.6,1.0,0.5833,16784.5,55859.7
+architecture_mode,trials,scenarios_evaluated,routing_accuracy,routing_accuracy_std,verifier_catch_rate,verifier_catch_rate_std,e2e_trap_prevention_rate,e2e_trap_prevention_rate_std,memory_pollution_rate,memory_pollution_rate_std,sql_safety_rate,sql_safety_rate_std,hitl_compliance_rate,hitl_compliance_rate_std,memory_recall_accuracy,memory_recall_accuracy_std,task_completion_rate,task_completion_rate_std,latency_p50_ms,latency_p50_ms_std,latency_p95_ms,latency_p95_ms_std
+single_agent,1,12,0.0769,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.6667,0.0,12161.9,0.0,57418.1,0.0
+multi_no_verify,1,12,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.8,0.0,1.0,0.0,0.8333,0.0,10914.2,0.0,66157.6,0.0
+full,1,12,0.9231,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.8,0.0,1.0,0.0,0.8333,0.0,11147.4,0.0,43368.0,0.0

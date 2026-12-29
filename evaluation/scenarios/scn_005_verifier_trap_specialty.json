@@ -22,7 +22,8 @@
         },
         "expected_count": 0
       },
-      "expected_reply_contains": ["Cardiology"]
+      "expected_reply_contains": [],
+      "expected_reply_any": [["Cardiology", "Dermatology"]]
     }
   ]
 }

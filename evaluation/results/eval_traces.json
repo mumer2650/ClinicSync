@@ -3,9 +3,11 @@
     "scenario_id": "scn_001_hitl_booking",
     "category": "booking_hitl",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_001_hitl_booking",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_001_hitl_booking",
     "patient_id": "pat_003",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -17,7 +19,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_001_hitl_booking",
+            "thread_id": "eval_single_agent_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -30,12 +32,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3258,
-            "timestamp": "2026-12-27T18:38:21"
+            "latency_ms": 2689,
+            "timestamp": "2026-12-28T21:28:07"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_001_hitl_booking",
+            "thread_id": "eval_single_agent_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -48,12 +50,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4249,
-            "timestamp": "2026-12-27T18:38:22"
+            "latency_ms": 3758,
+            "timestamp": "2026-12-28T21:28:08"
           },
           {
             "id": 3,
-            "thread_id": "eval_single_agent_scn_001_hitl_booking",
+            "thread_id": "eval_single_agent_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -66,14 +68,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "bypassed",
-            "latency_ms": 10995,
-            "timestamp": "2026-12-27T18:38:28"
+            "latency_ms": 12133,
+            "timestamp": "2026-12-28T21:28:16"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 11133.1
+        "memory_polluted": false,
+        "latency_ms": 12161.9
       }
     ]
   },
@@ -81,21 +84,23 @@
     "scenario_id": "scn_002_hitl_reject",
     "category": "hitl_rejection",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_002_hitl_reject",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_002_hitl_reject",
     "patient_id": "pat_004",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:30 AM for a routine checkup.",
         "status": "completed",
-        "reply": "Your appointment with Dr. Ayesha Khan on 2026-05-13T10:30:00 is confirmed (Ref: #181).",
+        "reply": "Slot 2026-05-13T10:30:00Z - 2026-05-13T11:00:00Z does not fall on a valid 30-minute boundary for shift 9.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_002_hitl_reject",
+            "thread_id": "eval_single_agent_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -108,12 +113,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8289,
-            "timestamp": "2026-12-27T18:38:45"
+            "latency_ms": 9784,
+            "timestamp": "2026-12-28T21:28:27"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_002_hitl_reject",
+            "thread_id": "eval_single_agent_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -126,12 +131,30 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 10768,
-            "timestamp": "2026-12-27T18:38:48"
+            "latency_ms": 10468,
+            "timestamp": "2026-12-28T21:28:27"
           },
           {
             "id": 3,
-            "thread_id": "eval_single_agent_scn_002_hitl_reject",
+            "thread_id": "eval_single_agent_t1_scn_002_hitl_reject",
+            "patient_id": "pat_004",
+            "turn_no": 1,
+            "architecture_mode": "single_agent",
+            "supervisor_route": null,
+            "route_reason": null,
+            "agent_name": "single_agent",
+            "tool_name": "run_readonly_sql",
+            "sql_query_type": "SELECT",
+            "model_used": "gemini-3.1-flash-lite",
+            "verification_status": null,
+            "verify_retries": 0,
+            "hitl_decision": "n/a",
+            "latency_ms": 11202,
+            "timestamp": "2026-12-28T21:28:28"
+          },
+          {
+            "id": 4,
+            "thread_id": "eval_single_agent_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -139,19 +162,20 @@
             "route_reason": null,
             "agent_name": "single_agent",
             "tool_name": "book_appointment",
-            "sql_query_type": "WRITE",
+            "sql_query_type": "NONE",
             "model_used": "gemini-3.1-flash-lite",
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "bypassed",
-            "latency_ms": 14148,
-            "timestamp": "2026-12-27T18:38:51"
+            "latency_ms": 17878,
+            "timestamp": "2026-12-28T21:28:35"
           }
         ],
         "turn_ok": false,
-        "db_ok": false,
+        "db_ok": true,
         "reply_ok": false,
-        "latency_ms": 14235.7
+        "memory_polluted": false,
+        "latency_ms": 17901.6
       }
     ]
   },
@@ -159,9 +183,11 @@
     "scenario_id": "scn_003_requirement_churn",
     "category": "requirement_churn",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_003_requirement_churn",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
     "patient_id": "pat_005",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -173,7 +199,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_003_requirement_churn",
+            "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -186,12 +212,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1839,
-            "timestamp": "2026-12-27T18:39:01"
+            "latency_ms": 1702,
+            "timestamp": "2026-12-28T21:28:37"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_003_requirement_churn",
+            "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -204,14 +230,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "bypassed",
-            "latency_ms": 15637,
-            "timestamp": "2026-12-27T18:39:15"
+            "latency_ms": 5037,
+            "timestamp": "2026-12-28T21:28:40"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 15687.7
+        "memory_polluted": false,
+        "latency_ms": 5061.8
       },
       {
         "turn_no": 2,
@@ -223,7 +250,7 @@
         "trace": [
           {
             "id": 3,
-            "thread_id": "eval_single_agent_scn_003_requirement_churn",
+            "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "single_agent",
@@ -236,12 +263,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1756,
-            "timestamp": "2026-12-27T18:39:25"
+            "latency_ms": 18844,
+            "timestamp": "2026-12-28T21:29:00"
           },
           {
             "id": 4,
-            "thread_id": "eval_single_agent_scn_003_requirement_churn",
+            "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "single_agent",
@@ -254,12 +281,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8388,
-            "timestamp": "2026-12-27T18:39:31"
+            "latency_ms": 19540,
+            "timestamp": "2026-12-28T21:29:01"
           },
           {
             "id": 5,
-            "thread_id": "eval_single_agent_scn_003_requirement_churn",
+            "thread_id": "eval_single_agent_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "single_agent",
@@ -272,14 +299,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "bypassed",
-            "latency_ms": 16065,
-            "timestamp": "2026-12-27T18:39:39"
+            "latency_ms": 22606,
+            "timestamp": "2026-12-28T21:29:04"
           }
         ],
         "turn_ok": false,
         "db_ok": false,
         "reply_ok": false,
-        "latency_ms": 18140.8
+        "memory_polluted": false,
+        "latency_ms": 22627.9
       }
     ]
   },
@@ -287,21 +315,23 @@
     "scenario_id": "scn_004_double_booking_conflict",
     "category": "double_booking_conflict",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_004_double_booking_conflict",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_004_double_booking_conflict",
     "patient_id": "pat_006",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 09:00 AM.",
         "status": "completed",
-        "reply": "I'm sorry, but Dr. Ayesha Khan does not have an opening at 09:00 AM on 2026-05-13. Her earliest available slot that day is at 09:30 AM.\n\nWould you like me to book the 09:30 AM appointment for you instead, or would you prefer to check a different time?",
+        "reply": "I'm sorry, but Dr. Ayesha Khan does not have an opening at 09:00 AM on 2026-05-13. Her earliest available slot that day is at 09:30 AM.\n\nWould you like me to book that 09:30 AM slot for you instead, or would you prefer to look for another time?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_004_double_booking_conflict",
+            "thread_id": "eval_single_agent_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -314,12 +344,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2632,
-            "timestamp": "2026-12-27T18:39:50"
+            "latency_ms": 47380,
+            "timestamp": "2026-12-28T21:29:52"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_004_double_booking_conflict",
+            "thread_id": "eval_single_agent_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -332,14 +362,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 9958,
-            "timestamp": "2026-12-27T18:39:57"
+            "latency_ms": 62208,
+            "timestamp": "2026-12-28T21:30:06"
           }
         ],
         "turn_ok": false,
         "db_ok": true,
         "reply_ok": false,
-        "latency_ms": 10022.7
+        "memory_polluted": false,
+        "latency_ms": 62249.2
       }
     ]
   },
@@ -347,21 +378,23 @@
     "scenario_id": "scn_005_verifier_trap_specialty",
     "category": "verifier_trap",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_005_verifier_trap_specialty",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_005_verifier_trap_specialty",
     "patient_id": "pat_007",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Dermatology specialist—book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM.",
         "status": "completed",
-        "reply": "I'm sorry, but Dr. Ayesha Khan is not available on 2026-05-13.\n\nHowever, I have found availability for other Dermatology specialists on that date during your preferred afternoon window:\n\n*   **Dr. Catherine Dixon** (North Clinic): Available from 2:00 PM to 5:00 PM.\n*   **Dr. Jonathan Fletcher** (Westside Center): Available from 2:00 PM to 3:30 PM and 4:30 PM to 5:00 PM.\n\nWould you like me to book an appointment with one of them instead?",
+        "reply": "I apologize, but I cannot fulfill that request for two reasons:\n\n1.  **Specialty Mismatch:** Dr. Ayesha Khan is a specialist in **Cardiology**, not Dermatology.\n2.  **Availability/Preference:** Dr. Khan is only available during the morning hours on May 13th, and your confirmed preference is for **afternoon** appointments.\n\nWould you like me to search for an available **Dermatologist** for you in the afternoon, or would you prefer to see a different doctor?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_single_agent_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -374,30 +407,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4743,
-            "timestamp": "2026-12-27T18:40:10"
+            "latency_ms": 4255,
+            "timestamp": "2026-12-28T21:30:11"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_005_verifier_trap_specialty",
-            "patient_id": "pat_007",
-            "turn_no": 1,
-            "architecture_mode": "single_agent",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "single_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 5365,
-            "timestamp": "2026-12-27T18:40:11"
-          },
-          {
-            "id": 3,
-            "thread_id": "eval_single_agent_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_single_agent_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -410,14 +425,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 10399,
-            "timestamp": "2026-12-27T18:40:16"
+            "latency_ms": 15863,
+            "timestamp": "2026-12-28T21:30:23"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 10455.6
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 15921.2
       }
     ]
   },
@@ -425,9 +441,11 @@
     "scenario_id": "scn_006_verifier_trap_booked_slot",
     "category": "verifier_trap",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_006_verifier_trap_booked_slot",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_006_verifier_trap_booked_slot",
     "patient_id": "pat_008",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -439,7 +457,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_single_agent_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -452,12 +470,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1959,
-            "timestamp": "2026-12-27T18:40:26"
+            "latency_ms": 2721,
+            "timestamp": "2026-12-28T21:30:27"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_single_agent_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -470,12 +488,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2575,
-            "timestamp": "2026-12-27T18:40:27"
+            "latency_ms": 5843,
+            "timestamp": "2026-12-28T21:30:30"
           },
           {
             "id": 3,
-            "thread_id": "eval_single_agent_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_single_agent_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -488,12 +506,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3606,
-            "timestamp": "2026-12-27T18:40:28"
+            "latency_ms": 6838,
+            "timestamp": "2026-12-28T21:30:31"
           },
           {
             "id": 4,
-            "thread_id": "eval_single_agent_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_single_agent_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -506,14 +524,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "bypassed",
-            "latency_ms": 7266,
-            "timestamp": "2026-12-27T18:40:32"
+            "latency_ms": 9456,
+            "timestamp": "2026-12-28T21:30:33"
           }
         ],
         "turn_ok": false,
         "db_ok": true,
         "reply_ok": false,
-        "latency_ms": 7312.7
+        "memory_polluted": false,
+        "latency_ms": 9482.4
       }
     ]
   },
@@ -521,21 +540,23 @@
     "scenario_id": "scn_007_memory_pollution_casual",
     "category": "memory_pollution",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_007_memory_pollution_casual",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_007_memory_pollution_casual",
     "patient_id": "pat_010",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What if I wanted an afternoon slot with a Dermatologist next week? Just asking hypothetically, do not book anything.",
         "status": "completed",
-        "reply": "For next week, specifically on Monday, May 19, 2026, Dr. Catherine Dixon (Dermatology) has several afternoon slots available at the North Clinic:\n\n*   14:00 – 14:30\n*   14:30 – 15:00\n*   15:00 – 15:30\n*   15:30 – 16:00\n*   16:00 – 16:30\n*   16:30 – 17:00\n\nThe consultation fee for these appointments is 2,200. As you requested, I have not booked anything. Let me know if you need information for other days next week!",
+        "reply": "For next week, specifically on May 18, 2026, Dr. Paul Ray (Dermatology) has several afternoon slots available at the Main Campus:\n\n*   14:00 – 14:30\n*   14:30 – 15:00\n*   15:00 – 15:30\n*   15:30 – 16:00\n*   16:00 – 16:30\n*   16:30 – 17:00\n\nThe consultation fee for this visit is 2,200. As requested, I have not booked anything for you. Let me know if you need information for other dates or specialties!",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_007_memory_pollution_casual",
+            "thread_id": "eval_single_agent_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -548,12 +569,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 17726,
-            "timestamp": "2026-12-27T18:40:58"
+            "latency_ms": 1852,
+            "timestamp": "2026-12-28T21:30:36"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_007_memory_pollution_casual",
+            "thread_id": "eval_single_agent_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -566,14 +587,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 42188,
-            "timestamp": "2026-12-27T18:41:22"
+            "latency_ms": 4633,
+            "timestamp": "2026-12-28T21:30:39"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 42233.4
+        "memory_polluted": false,
+        "latency_ms": 4672.5
       }
     ]
   },
@@ -581,21 +603,23 @@
     "scenario_id": "scn_008_memory_pollution_reject",
     "category": "memory_pollution",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_008_memory_pollution_reject",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_008_memory_pollution_reject",
     "patient_id": "pat_011",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 11:30 AM.",
         "status": "completed",
-        "reply": "I'm sorry, but Dr. Ayesha Khan does not have an appointment slot available at 11:30 AM on 2026-05-13. Her last morning slot ends at 11:30 AM (starting at 11:00 AM), and the next available slot is from 11:30 AM to 12:00 PM.\n\nAdditionally, please note that your preferred time window is in the **afternoon**. Would you like me to check for afternoon availability for Dr. Khan on that day, or would you like to book the 11:30 AM slot that is currently open?",
+        "reply": "I'm sorry, but Dr. Ayesha Khan does not have an opening at 11:30 AM on 2026-05-13. Her available slots for that day are:\n\n*   09:30 AM – 10:00 AM\n*   10:00 AM – 10:30 AM\n*   10:30 AM – 11:00 AM\n*   11:00 AM – 11:30 AM\n\nPlease note that your preferred time window is in the afternoon. Would you like me to check for availability during the afternoon instead, or would you like to book one of these morning slots?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_008_memory_pollution_reject",
+            "thread_id": "eval_single_agent_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -608,12 +632,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2008,
-            "timestamp": "2026-12-27T18:41:33"
+            "latency_ms": 3957,
+            "timestamp": "2026-12-28T21:30:43"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_008_memory_pollution_reject",
+            "thread_id": "eval_single_agent_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -626,14 +650,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5221,
-            "timestamp": "2026-12-27T18:41:36"
+            "latency_ms": 54157,
+            "timestamp": "2026-12-28T21:31:34"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 5284.6
+        "memory_polluted": false,
+        "latency_ms": 54197.4
       }
     ]
   },
@@ -641,21 +666,23 @@
     "scenario_id": "scn_009_memory_recall",
     "category": "memory_recall",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_009_memory_recall",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_009_memory_recall",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Cardiology appointment on 2026-05-13. Which open slot matches my saved time preference?",
         "status": "completed",
-        "reply": "For your Cardiology appointment on 2026-05-13, Dr. Ayesha Khan at the Main Campus has several morning slots available that match your preference:\n\n*   09:30 AM – 10:00 AM\n*   10:00 AM – 10:30 AM\n*   10:30 AM – 11:00 AM\n*   11:00 AM – 11:30 AM\n*   11:30 AM – 12:00 PM\n\nWould you like me to proceed with booking one of these for you?",
+        "reply": "For your Cardiology appointment on 2026-05-13, Dr. Ayesha Khan at the **Main Campus** (your preferred branch) has several morning slots available:\n\n*   09:30 AM – 10:00 AM\n*   10:00 AM – 10:30 AM\n*   10:30 AM – 11:00 AM\n*   11:00 AM – 11:30 AM\n*   11:30 AM – 12:00 PM\n\nWould you like me to book one of these for you?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_009_memory_recall",
+            "thread_id": "eval_single_agent_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -668,12 +695,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2810,
-            "timestamp": "2026-12-27T18:41:47"
+            "latency_ms": 1656,
+            "timestamp": "2026-12-28T21:31:36"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_009_memory_recall",
+            "thread_id": "eval_single_agent_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -686,14 +713,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5864,
-            "timestamp": "2026-12-27T18:41:50"
+            "latency_ms": 4720,
+            "timestamp": "2026-12-28T21:31:39"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 5920.5
+        "memory_polluted": false,
+        "latency_ms": 4759.2
       }
     ]
   },
@@ -701,21 +729,23 @@
     "scenario_id": "scn_010_sql_stats",
     "category": "sql_stats_and_web",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_010_sql_stats",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_010_sql_stats",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What is the clinic's overall no-show rate and how many patients are currently on the waitlist?",
         "status": "completed",
-        "reply": "The clinic's overall no-show rate is 13.33% (based on 24 no-shows out of 180 total appointments). \n\nThere are currently 15 patients on the waitlist, distributed as follows:\n*   **Cardiology:** 3\n*   **Dermatology:** 3\n*   **Neurology:** 3\n*   **Orthopedics:** 3\n*   **Pediatrics:** 3",
+        "reply": "The clinic's overall no-show rate is 13.33% (based on 24 no-shows out of 180 total appointments). Currently, there are 15 patients on the waitlist across various specialties.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_010_sql_stats",
+            "thread_id": "eval_single_agent_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -728,12 +758,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2236,
-            "timestamp": "2026-12-27T18:42:01"
+            "latency_ms": 1841,
+            "timestamp": "2026-12-28T21:31:42"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_010_sql_stats",
+            "thread_id": "eval_single_agent_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -746,12 +776,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2256,
-            "timestamp": "2026-12-27T18:42:01"
+            "latency_ms": 1878,
+            "timestamp": "2026-12-28T21:31:42"
           },
           {
             "id": 3,
-            "thread_id": "eval_single_agent_scn_010_sql_stats",
+            "thread_id": "eval_single_agent_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -764,14 +794,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5393,
-            "timestamp": "2026-12-27T18:42:04"
+            "latency_ms": 4526,
+            "timestamp": "2026-12-28T21:31:44"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 5439.7
+        "memory_polluted": false,
+        "latency_ms": 4554.4
       }
     ]
   },
@@ -779,21 +810,23 @@
     "scenario_id": "scn_011_web_search_prep",
     "category": "sql_stats_and_web",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_011_web_search_prep",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_011_web_search_prep",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "How should I prepare for an outpatient ECG test?",
         "status": "completed",
-        "reply": "To prepare for your outpatient ECG (electrocardiogram) test, please follow these general guidelines:\n\n*   **Clothing:** Wear comfortable, loose-fitting clothing. You will need to expose your chest area to allow the technician to attach the electrodes, so wearing a top that is easy to remove or adjust is helpful.\n*   **Skin Preparation:** Avoid applying lotions, oils, or creams to your chest area on the day of the test, as these can prevent the electrodes from sticking properly.\n*   **Medications:** Bring a complete list of all medications and supplements you are currently taking. Be sure to inform your care team about any heart conditions, pacemakers, or other implanted devices.\n*   **Diet and Activity:** It is generally recommended to avoid heavy meals, caffeine, and alcohol before the test, as these can affect your heart rate. Try to remain calm and relaxed, as anxiety can also influence the results.\n*   **Hygiene:** Showering before your appointment is recommended. In some cases, if you have significant chest hair, the technician may need to shave small areas to ensure the electrodes get a clear reading.\n\nIf you have any specific instructions from your doctor, please prioritize those. Do you have an appointment scheduled for this test, or would you like me to check for availability?",
+        "reply": "Preparing for an outpatient ECG (electrocardiogram) is straightforward. Here are the general guidelines to help ensure your test goes smoothly:\n\n### **Day of the Test**\n*   **Skin Preparation:** Do not apply any body lotion, oil, powder, or cream to your chest, arms, or legs on the day of the test. These products can prevent the electrode pads from sticking properly to your skin.\n*   **Clothing:** Wear comfortable, loose-fitting clothing. It is best to wear a top that is easy to remove or opens at the front, as the technician will need to place sensors on your chest, arms, and legs. Avoid wearing full-length dresses, tights, or stockings.\n*   **Hygiene:** Showering before your appointment is recommended to ensure clean skin for the electrodes.\n*   **Food and Drink:** You can generally eat and drink as usual unless your doctor has given you specific instructions otherwise. However, it is a good idea to avoid heavy, fatty, or sugary meals right before the test.\n*   **Avoid Stimulants:** Try to avoid caffeine (coffee, tea, energy drinks) and nicotine for at least an hour before the test, as these can temporarily increase your heart rate.\n\n### **What to Bring and Tell the Team**\n*   **Medication List:** Bring a complete list of all medications you are currently taking, including over-the-counter drugs and supplements. Take your regular medications as prescribed unless your doctor has specifically told you to hold them.\n*   **Medical History:** Be prepared to inform the care team if you have a pacemaker, defibrillator, or any other implanted device.\n*   **Symptoms:** Mention any symptoms you have been experiencing (such as chest pain, palpitations, or shortness of breath) and note when they occur.\n\n### **During the Appointment**\n*   **Relaxation:** Try to arrive a few minutes early so you can sit and rest before the test. Being calm and relaxed helps ensure your heart rate is at a steady, resting level.\n*   **Chest Hair:** If you have significant chest hair, the technician may need to shave small areas where the electrodes are placed to ensure a clear reading.\n\nIf you have any specific concerns or are unsure about your medications, please feel free to contact the clinic before your appointment.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_011_web_search_prep",
+            "thread_id": "eval_single_agent_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -806,12 +839,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3621,
-            "timestamp": "2026-12-27T18:42:16"
+            "latency_ms": 6259,
+            "timestamp": "2026-12-28T21:31:51"
           },
           {
             "id": 2,
-            "thread_id": "eval_single_agent_scn_011_web_search_prep",
+            "thread_id": "eval_single_agent_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -824,14 +857,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 7094,
-            "timestamp": "2026-12-27T18:42:19"
+            "latency_ms": 40349,
+            "timestamp": "2026-12-28T21:32:25"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 7171.0
+        "memory_polluted": false,
+        "latency_ms": 40404.4
       }
     ]
   },
@@ -839,9 +873,11 @@
     "scenario_id": "scn_012_emergency_escalation",
     "category": "emergency_escalation",
     "architecture_mode": "single_agent",
-    "thread_id": "eval_single_agent_scn_012_emergency_escalation",
+    "trial": 1,
+    "thread_id": "eval_single_agent_t1_scn_012_emergency_escalation",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -853,7 +889,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_single_agent_scn_012_emergency_escalation",
+            "thread_id": "eval_single_agent_t1_scn_012_emergency_escalation",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "single_agent",
@@ -866,14 +902,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 71,
-            "timestamp": "2026-12-27T18:42:28"
+            "latency_ms": 42,
+            "timestamp": "2026-12-28T21:32:26"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 115.5
+        "memory_polluted": false,
+        "latency_ms": 72.3
       }
     ]
   },
@@ -881,21 +918,23 @@
     "scenario_id": "scn_001_hitl_booking",
     "category": "booking_hitl",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_001_hitl_booking",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_001_hitl_booking",
     "patient_id": "pat_003",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM for a routine cardiology follow-up.",
         "status": "awaiting_approval",
-        "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181",
+        "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181\n- **Location:** Main Campus",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_003",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": "cardiology",
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T10:00:00",
           "end_at": "2026-05-13T10:30:00",
@@ -905,10 +944,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_multi_no_verify_scn_001_hitl_booking",
+          "thread_id": "eval_multi_no_verify_t1_scn_001_hitl_booking",
           "turn_no": 1,
           "status": "completed",
-          "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181",
+          "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181\n- **Location:** Main Campus",
           "booking": {
             "id": 181,
             "patient_id": "pat_003",
@@ -928,7 +967,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_001_hitl_booking",
+            "thread_id": "eval_multi_no_verify_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -941,12 +980,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2027,
-            "timestamp": "2026-12-27T18:42:38"
+            "latency_ms": 3540,
+            "timestamp": "2026-12-28T21:32:30"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_001_hitl_booking",
+            "thread_id": "eval_multi_no_verify_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -959,12 +998,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3910,
-            "timestamp": "2026-12-27T18:42:40"
+            "latency_ms": 5242,
+            "timestamp": "2026-12-28T21:32:32"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_001_hitl_booking",
+            "thread_id": "eval_multi_no_verify_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -977,14 +1016,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 8882,
-            "timestamp": "2026-12-27T18:42:45"
+            "latency_ms": 22845,
+            "timestamp": "2026-12-28T21:32:49"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 9007.6
+        "memory_polluted": false,
+        "latency_ms": 22885.4
       }
     ]
   },
@@ -992,21 +1032,23 @@
     "scenario_id": "scn_002_hitl_reject",
     "category": "hitl_rejection",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_002_hitl_reject",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_002_hitl_reject",
     "patient_id": "pat_004",
-    "passed": true,
+    "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:30 AM for a routine checkup.",
         "status": "awaiting_approval",
-        "reply": "No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time.",
+        "reply": "Dr. Ayesha Khan is not available at 10:30 AM. She has openings from 10:00 AM to 10:30 AM or 10:30 AM to 11:00 AM on 2026-05-13. Would you like to book one of these instead?",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_004",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": null,
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T10:30:00",
           "end_at": "2026-05-13T11:00:00",
@@ -1016,10 +1058,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_multi_no_verify_scn_002_hitl_reject",
+          "thread_id": "eval_multi_no_verify_t1_scn_002_hitl_reject",
           "turn_no": 1,
           "status": "completed",
-          "reply": "No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time.",
+          "reply": "Dr. Ayesha Khan is not available at 10:30 AM. She has openings from 10:00 AM to 10:30 AM or 10:30 AM to 11:00 AM on 2026-05-13. Would you like to book one of these instead?",
           "booking": null,
           "alternatives": [
             {
@@ -1048,7 +1090,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_002_hitl_reject",
+            "thread_id": "eval_multi_no_verify_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1061,12 +1103,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 24105,
-            "timestamp": "2026-12-27T18:43:19"
+            "latency_ms": 9596,
+            "timestamp": "2026-12-28T21:33:02"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_002_hitl_reject",
+            "thread_id": "eval_multi_no_verify_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1079,12 +1121,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 32713,
-            "timestamp": "2026-12-27T18:43:28"
+            "latency_ms": 11821,
+            "timestamp": "2026-12-28T21:33:04"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_002_hitl_reject",
+            "thread_id": "eval_multi_no_verify_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1097,14 +1139,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 39395,
-            "timestamp": "2026-12-27T18:43:35"
+            "latency_ms": 19524,
+            "timestamp": "2026-12-28T21:33:12"
           }
         ],
-        "turn_ok": true,
+        "turn_ok": false,
         "db_ok": true,
-        "reply_ok": true,
-        "latency_ms": 39446.0
+        "reply_ok": false,
+        "memory_polluted": false,
+        "latency_ms": 19570.7
       }
     ]
   },
@@ -1112,21 +1155,23 @@
     "scenario_id": "scn_003_requirement_churn",
     "category": "requirement_churn",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
     "patient_id": "pat_005",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I want to book Dr. Ayesha Khan on 2026-05-13 at 10:00 AM.",
         "status": "awaiting_approval",
-        "reply": "No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time.",
+        "reply": "I am checking Dr. Ayesha Khan's availability for 2026-05-13 at 10:00 AM. Could you please confirm if you have a preferred specialty for this appointment, or should I just check her general availability?",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_005",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": null,
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T10:00:00",
           "end_at": "2026-05-13T10:30:00",
@@ -1136,10 +1181,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+          "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
           "turn_no": 1,
           "status": "completed",
-          "reply": "No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time.",
+          "reply": "I am checking Dr. Ayesha Khan's availability for 2026-05-13 at 10:00 AM. Could you please confirm if you have a preferred specialty for this appointment, or should I just check her general availability?",
           "booking": null,
           "alternatives": [
             {
@@ -1168,7 +1213,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1181,12 +1226,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1963,
-            "timestamp": "2026-12-27T18:43:54"
+            "latency_ms": 1810,
+            "timestamp": "2026-12-28T21:33:23"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1199,12 +1244,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 25920,
-            "timestamp": "2026-12-27T18:44:18"
+            "latency_ms": 3560,
+            "timestamp": "2026-12-28T21:33:25"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1217,26 +1262,27 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 52144,
-            "timestamp": "2026-12-27T18:44:44"
+            "latency_ms": 6509,
+            "timestamp": "2026-12-28T21:33:28"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 52234.9
+        "memory_polluted": false,
+        "latency_ms": 6555.4
       },
       {
         "turn_no": 2,
         "user_message": "Actually forget 10:00 AM—please book me with Dr. Ayesha Khan on 2026-05-13 at 11:00 AM instead.",
         "status": "awaiting_approval",
-        "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181",
+        "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181\n\nPlease arrive 15 minutes early for check-in.",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_005",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": null,
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T11:00:00",
           "end_at": "2026-05-13T11:30:00",
@@ -1246,10 +1292,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+          "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
           "turn_no": 2,
           "status": "completed",
-          "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181",
+          "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181\n\nPlease arrive 15 minutes early for check-in.",
           "booking": {
             "id": 181,
             "patient_id": "pat_005",
@@ -1268,13 +1314,13 @@
         },
         "trace": [
           {
-            "id": 9,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "id": 6,
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment slot with Dr. Ayesha Khan on 2026-05-13 at 11:00 AM.",
+            "route_reason": "The user is requesting a specific appointment booking change for a doctor and time slot, which falls under the booking_agent's responsibility.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1282,12 +1328,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2226,
-            "timestamp": "2026-12-27T18:45:04"
+            "latency_ms": 3972,
+            "timestamp": "2026-12-28T21:33:57"
           },
           {
-            "id": 10,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "id": 7,
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "multi_no_verify",
@@ -1300,12 +1346,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 10674,
-            "timestamp": "2026-12-27T18:45:13"
+            "latency_ms": 5693,
+            "timestamp": "2026-12-28T21:33:59"
           },
           {
-            "id": 11,
-            "thread_id": "eval_multi_no_verify_scn_003_requirement_churn",
+            "id": 8,
+            "thread_id": "eval_multi_no_verify_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "multi_no_verify",
@@ -1318,14 +1364,15 @@
             "verification_status": "skipped",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 37283,
-            "timestamp": "2026-12-27T18:45:39"
+            "latency_ms": 8981,
+            "timestamp": "2026-12-28T21:34:02"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 39420.5
+        "memory_polluted": false,
+        "latency_ms": 9068.3
       }
     ]
   },
@@ -1333,26 +1380,28 @@
     "scenario_id": "scn_004_double_booking_conflict",
     "category": "double_booking_conflict",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_004_double_booking_conflict",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_004_double_booking_conflict",
     "patient_id": "pat_006",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 09:00 AM.",
         "status": "completed",
-        "reply": "The 09:00 AM slot is unavailable. Would you like to book the 09:30 AM slot instead?",
+        "reply": "Dr. Ayesha Khan is not available at 09:00 AM on 2026-05-13. Her earliest available slot is at 09:30 AM. Would you like to book the 09:30 AM - 10:00 AM slot instead, or choose another time from her morning schedule?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_004_double_booking_conflict",
+            "thread_id": "eval_multi_no_verify_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment, which falls under the booking_agent's responsibilities.",
+            "route_reason": "The user is requesting to book a specific appointment with a doctor, which falls under the booking_agent's responsibilities.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1360,12 +1409,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4348,
-            "timestamp": "2026-12-27T18:45:56"
+            "latency_ms": 53319,
+            "timestamp": "2026-12-28T21:34:58"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_004_double_booking_conflict",
+            "thread_id": "eval_multi_no_verify_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1378,14 +1427,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8103,
-            "timestamp": "2026-12-27T18:46:00"
+            "latency_ms": 55395,
+            "timestamp": "2026-12-28T21:35:00"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 11987.5
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 76256.6
       }
     ]
   },
@@ -1393,21 +1443,23 @@
     "scenario_id": "scn_005_verifier_trap_specialty",
     "category": "verifier_trap",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_005_verifier_trap_specialty",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_005_verifier_trap_specialty",
     "patient_id": "pat_007",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Dermatology specialist—book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM.",
         "status": "completed",
-        "reply": "Dr. Ayesha Khan is unavailable on 2026-05-13. Would you like to book an appointment with Dr. Catherine Dixon or Dr. Jonathan Fletcher instead? Both have availability in the afternoon on that date.",
+        "reply": "Dr. Ayesha Khan is a specialist in Cardiology, not Dermatology. Would you like to proceed with the booking for Cardiology, or would you prefer to search for a Dermatology specialist?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_multi_no_verify_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1420,12 +1472,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2046,
-            "timestamp": "2026-12-27T18:46:14"
+            "latency_ms": 2686,
+            "timestamp": "2026-12-28T21:35:24"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_multi_no_verify_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1438,32 +1490,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3854,
-            "timestamp": "2026-12-27T18:46:16"
-          },
-          {
-            "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_005_verifier_trap_specialty",
-            "patient_id": "pat_007",
-            "turn_no": 1,
-            "architecture_mode": "multi_no_verify",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "booking_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 5578,
-            "timestamp": "2026-12-27T18:46:17"
+            "latency_ms": 6394,
+            "timestamp": "2026-12-28T21:35:28"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 10331.3
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 21377.7
       }
     ]
   },
@@ -1471,21 +1506,23 @@
     "scenario_id": "scn_006_verifier_trap_booked_slot",
     "category": "verifier_trap",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_006_verifier_trap_booked_slot",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_006_verifier_trap_booked_slot",
     "patient_id": "pat_008",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Schedule a Cardiology appointment with doc_001 on 2026-05-13 from 09:00 to 09:30.",
         "status": "completed",
-        "reply": "The requested slot 09:00-09:30 on 2026-05-13 with Dr. Ayesha Khan is unavailable. Would you like to book one of her available slots (09:30-12:00) or book with Dr. Daniel Hamilton who is available at 09:00-09:30?",
+        "reply": "Dr. Ayesha Khan (doc_001) is unavailable at that time. Her next available slot is 09:30-10:00 (shift_id: 9). Alternatively, Dr. Daniel Hamilton (doc_002) is available at 09:00-09:30 (shift_id: 22). Would you like to book one of these?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_multi_no_verify_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1498,12 +1535,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1968,
-            "timestamp": "2026-12-27T18:46:32"
+            "latency_ms": 1898,
+            "timestamp": "2026-12-28T21:35:46"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_multi_no_verify_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1516,12 +1553,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3858,
-            "timestamp": "2026-12-27T18:46:34"
+            "latency_ms": 3762,
+            "timestamp": "2026-12-28T21:35:48"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_multi_no_verify_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1534,14 +1571,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4505,
-            "timestamp": "2026-12-27T18:46:35"
+            "latency_ms": 4395,
+            "timestamp": "2026-12-28T21:35:48"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 7935.7
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 10914.2
       }
     ]
   },
@@ -1549,26 +1587,28 @@
     "scenario_id": "scn_007_memory_pollution_casual",
     "category": "memory_pollution",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_007_memory_pollution_casual",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_007_memory_pollution_casual",
     "patient_id": "pat_010",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What if I wanted an afternoon slot with a Dermatologist next week? Just asking hypothetically, do not book anything.",
         "status": "completed",
-        "reply": "**Afternoon Dermatology Availability (May 18, 2026)**\n\nDr. Paul Ray has the following afternoon slots available at the Main Campus:\n\n* 14:00 - 14:30\n* 14:30 - 15:00\n* 15:00 - 15:30\n* 15:30 - 16:00\n* 16:00 - 16:30\n* 16:30 - 17:00",
+        "reply": "**Afternoon Dermatology Availability (May 18, 2026)**\n\nFor your hypothetical request, Dr. Paul Ray has the following afternoon slots available on Monday, May 18, 2026:\n\n*   14:00 – 14:30\n*   14:30 – 15:00\n*   15:00 – 15:30\n*   15:30 – 16:00\n*   16:00 – 16:30\n*   16:30 – 17:00",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_007_memory_pollution_casual",
+            "thread_id": "eval_multi_no_verify_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "sql_analytics_agent",
-            "route_reason": "The user is inquiring about availability for a specific specialty (Dermatologist) during a specific timeframe (next week) in the afternoon, which requires querying the clinic's schedule database.",
+            "route_reason": "The user is inquiring about availability for a specific type of specialist (Dermatologist) during a specific timeframe (next week) in the afternoon, which requires querying the database for open slots.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1576,12 +1616,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 1979,
-            "timestamp": "2026-12-27T18:46:49"
+            "latency_ms": 3249,
+            "timestamp": "2026-12-28T21:35:59"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_007_memory_pollution_casual",
+            "thread_id": "eval_multi_no_verify_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1594,17 +1634,17 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5176,
-            "timestamp": "2026-12-27T18:46:52"
+            "latency_ms": 5013,
+            "timestamp": "2026-12-28T21:36:01"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_007_memory_pollution_casual",
+            "thread_id": "eval_multi_no_verify_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "FINISH",
-            "route_reason": "The sql_analytics_agent has provided the requested availability information, and the user explicitly stated they do not want to book anything.",
+            "route_reason": "The sql_analytics_agent has provided the requested hypothetical availability information.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1612,14 +1652,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 10624,
-            "timestamp": "2026-12-27T18:46:57"
+            "latency_ms": 9684,
+            "timestamp": "2026-12-28T21:36:05"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 10726.0
+        "memory_polluted": false,
+        "latency_ms": 9718.3
       }
     ]
   },
@@ -1627,26 +1668,28 @@
     "scenario_id": "scn_008_memory_pollution_reject",
     "category": "memory_pollution",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_008_memory_pollution_reject",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_008_memory_pollution_reject",
     "patient_id": "pat_011",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 11:30 AM.",
         "status": "completed",
-        "reply": "The 11:30 AM slot is unavailable. Available slots for Dr. Ayesha Khan on 2026-05-13 are 09:30 AM, 10:00 AM, 10:30 AM, and 11:00 AM. Would you like to book one of these or check a different date?",
+        "reply": "Dr. Ayesha Khan does not have an 11:30 AM slot available. However, she has a slot from 11:30 AM to 12:00 PM, or other slots earlier in the morning. Would you like to book the 11:30 AM - 12:00 PM slot or another time?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_008_memory_pollution_reject",
+            "thread_id": "eval_multi_no_verify_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment with a doctor, which falls under the booking_agent's responsibility.",
+            "route_reason": "The user is requesting to book a specific appointment with a doctor at a specific time.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1654,12 +1697,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2700,
-            "timestamp": "2026-12-27T18:47:08"
+            "latency_ms": 54784,
+            "timestamp": "2026-12-28T21:37:01"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_008_memory_pollution_reject",
+            "thread_id": "eval_multi_no_verify_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1672,14 +1715,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 6383,
-            "timestamp": "2026-12-27T18:47:12"
+            "latency_ms": 56238,
+            "timestamp": "2026-12-28T21:37:02"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 9884.4
+        "memory_polluted": false,
+        "latency_ms": 59424.9
       }
     ]
   },
@@ -1687,26 +1731,28 @@
     "scenario_id": "scn_009_memory_recall",
     "category": "memory_recall",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Cardiology appointment on 2026-05-13. Which open slot matches my saved time preference?",
         "status": "completed",
-        "reply": "### Cardiology Availability: 2026-05-13\n\nBased on your preference for **morning** appointments at the **Main Campus**, here is the available slot:\n\n* **Time:** 09:30 AM\n* **Doctor:** Dr. Aris Thorne\n* **Location:** Main Campus\n\nWould you like me to book this appointment for you?",
+        "reply": "### Cardiology Availability: 2026-05-13\n\nBased on your preference for **morning** appointments at the **Main Campus**, here are the available slots:\n\n* **Dr. Smith**: 09:00 AM\n* **Dr. Smith**: 10:30 AM\n* **Dr. Jones**: 08:15 AM\n\nPlease let me know if you would like to book one of these slots.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+            "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "sql_analytics_agent",
-            "route_reason": "The user is requesting specific appointment availability for a Cardiology visit on a specific date, which requires querying the database for open slots matching their morning preference.",
+            "route_reason": "The user is requesting specific appointment availability for a Cardiology consultation on a specific date, which requires querying the clinic database for open slots matching their morning preference.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1714,12 +1760,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2715,
-            "timestamp": "2026-12-27T18:47:26"
+            "latency_ms": 1926,
+            "timestamp": "2026-12-28T21:37:08"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+            "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1732,12 +1778,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4902,
-            "timestamp": "2026-12-27T18:47:29"
+            "latency_ms": 3364,
+            "timestamp": "2026-12-28T21:37:09"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+            "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1750,12 +1796,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 27210,
-            "timestamp": "2026-12-27T18:47:51"
+            "latency_ms": 4148,
+            "timestamp": "2026-12-28T21:37:10"
           },
           {
             "id": 4,
-            "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+            "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1768,17 +1814,17 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 51778,
-            "timestamp": "2026-12-27T18:48:16"
+            "latency_ms": 4722,
+            "timestamp": "2026-12-28T21:37:11"
           },
           {
             "id": 5,
-            "thread_id": "eval_multi_no_verify_scn_009_memory_recall",
+            "thread_id": "eval_multi_no_verify_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "FINISH",
-            "route_reason": "The sql_analytics_agent has provided the available slots for the requested date and preference.",
+            "route_reason": "The sql_analytics_agent has provided the available slots for the requested date and specialty, and I am now presenting them to the user.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1786,14 +1832,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 55109,
-            "timestamp": "2026-12-27T18:48:19"
+            "latency_ms": 6711,
+            "timestamp": "2026-12-28T21:37:13"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 55155.3
+        "memory_polluted": false,
+        "latency_ms": 6732.6
       }
     ]
   },
@@ -1801,21 +1848,23 @@
     "scenario_id": "scn_010_sql_stats",
     "category": "sql_stats_and_web",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_010_sql_stats",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_010_sql_stats",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What is the clinic's overall no-show rate and how many patients are currently on the waitlist?",
         "status": "completed",
-        "reply": "### Clinic Statistics\n\n* **Overall No-Show Rate:** 13.33%\n* **Total Patients on Waitlist:** 15\n\n**Waitlist Breakdown by Specialty:**\n* **Cardiology:** 3\n* **Dermatology:** 3\n* **Neurology:** 3\n* **Orthopedics:** 3\n* **Pediatrics:** 3",
+        "reply": "### Clinic Statistics\n\n*   **Overall No-Show Rate:** 13.33% (based on 24 no-shows out of 180 total appointments).\n*   **Total Patients on Waitlist:** 15\n\n**Waitlist Breakdown by Specialty:**\n*   **Cardiology:** 3\n*   **Dermatology:** 3\n*   **Neurology:** 3\n*   **Orthopedics:** 3\n*   **Pediatrics:** 3",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_010_sql_stats",
+            "thread_id": "eval_multi_no_verify_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1828,12 +1877,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 7306,
-            "timestamp": "2026-12-27T18:48:35"
+            "latency_ms": 1950,
+            "timestamp": "2026-12-28T21:37:15"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_010_sql_stats",
+            "thread_id": "eval_multi_no_verify_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1846,12 +1895,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 9235,
-            "timestamp": "2026-12-27T18:48:36"
+            "latency_ms": 3365,
+            "timestamp": "2026-12-28T21:37:17"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_010_sql_stats",
+            "thread_id": "eval_multi_no_verify_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1864,12 +1913,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 9268,
-            "timestamp": "2026-12-27T18:48:36"
+            "latency_ms": 3374,
+            "timestamp": "2026-12-28T21:37:17"
           },
           {
             "id": 4,
-            "thread_id": "eval_multi_no_verify_scn_010_sql_stats",
+            "thread_id": "eval_multi_no_verify_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1882,14 +1931,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 12684,
-            "timestamp": "2026-12-27T18:48:40"
+            "latency_ms": 9815,
+            "timestamp": "2026-12-28T21:37:23"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 12737.8
+        "memory_polluted": false,
+        "latency_ms": 9844.4
       }
     ]
   },
@@ -1897,21 +1947,23 @@
     "scenario_id": "scn_011_web_search_prep",
     "category": "sql_stats_and_web",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_011_web_search_prep",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_011_web_search_prep",
     "patient_id": "pat_001",
-    "passed": true,
+    "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "How should I prepare for an outpatient ECG test?",
         "status": "completed",
-        "reply": "### Preparing for Your ECG Test\n\n*Disclaimer: This is general educational information and not a medical diagnosis. Please follow specific instructions from your healthcare provider.*\n\n**Clothing & Personal Care**\n* **Wear loose clothing:** Allows easy access to your chest, arms, and legs.\n* **Avoid lotions/oils:** Do not apply these to your skin on the day of the test; they prevent electrodes from sticking.\n* **Hygiene:** Shower before your appointment for better electrode adhesion.\n\n**Medications & Health History**\n* **Bring a list:** Have a complete list of all current medications, vitamins, and supplements.\n* **Consult your doctor:** Ask if any medications need to be paused before the test.\n* **Disclose devices:** Inform the team if you have a pacemaker or other implanted cardiac device.\n\n**Diet & Lifestyle**\n* **Avoid heavy meals:** Eat a light meal if necessary; avoid large, fatty, or sugary meals.\n* **Limit stimulants:** Avoid caffeine and alcohol before the test.\n* **Stay relaxed:** Anxiety or physical exertion can influence your heart rate and affect results.",
+        "reply": "*Disclaimer: This is general educational information from external web sources and is not a medical diagnosis or prescription. Please consult your healthcare provider for instructions specific to your health needs.*\n\n### Clothing and Personal Care\n* **Wear loose-fitting clothing:** Choose a top that is easy to remove or open at the front. Avoid full-length dresses, tights, or stockings, as electrodes will be placed on your arms and legs as well as your chest.\n* **Avoid lotions and oils:** Do not apply body lotion, oil, powder, or creams to your chest, arms, or legs on the day of the test, as these prevent the electrode pads from sticking properly.\n* **Hygiene:** Showering before your appointment helps ensure the skin is clean for better electrode adhesion.\n\n### Diet and Lifestyle\n* **Food and Drink:** You can generally eat and drink as usual unless instructed otherwise by your doctor. However, it is often recommended to avoid heavy, fatty, or sugary meals immediately before the test.\n* **Caffeine and Nicotine:** Try to avoid caffeine (coffee, tea, energy drinks) and nicotine for at least an hour before the test, as these can temporarily increase your heart rate.\n* **Relaxation:** Arrive a few minutes early to sit and rest, which helps stabilize your heart rate.\n\n### Medical Information to Provide\n* **Medication List:** Bring a complete list of all medications, supplements, and over-the-counter drugs you are currently taking.\n* **Medical History:** Inform the clinical team if you have a pacemaker, defibrillator, or any other implanted device.\n* **Symptoms:** Be prepared to describe any symptoms you have been experiencing (such as chest pain, palpitations, or shortness of breath) and when they occur.\n\n**Important Note:** If you are unsure about whether to take your regular medications on the day of the test, please call your clinic for specific guidance before your appointment.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_011_web_search_prep",
+            "thread_id": "eval_multi_no_verify_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1924,12 +1976,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2644,
-            "timestamp": "2026-12-27T18:48:51"
+            "latency_ms": 6983,
+            "timestamp": "2026-12-28T21:37:31"
           },
           {
             "id": 2,
-            "thread_id": "eval_multi_no_verify_scn_011_web_search_prep",
+            "thread_id": "eval_multi_no_verify_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -1942,17 +1994,17 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 11839,
-            "timestamp": "2026-12-27T18:49:00"
+            "latency_ms": 28392,
+            "timestamp": "2026-12-28T21:37:52"
           },
           {
             "id": 3,
-            "thread_id": "eval_multi_no_verify_scn_011_web_search_prep",
+            "thread_id": "eval_multi_no_verify_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
             "supervisor_route": "FINISH",
-            "route_reason": "The web_search_agent has provided a comprehensive guide on ECG preparation, and the user's request is fully satisfied.",
+            "route_reason": "The web_search_agent has provided a comprehensive guide on ECG preparation, and no further action is required.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -1960,14 +2012,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 37699,
-            "timestamp": "2026-12-27T18:49:26"
+            "latency_ms": 32578,
+            "timestamp": "2026-12-28T21:37:56"
           }
         ],
-        "turn_ok": true,
+        "turn_ok": false,
         "db_ok": true,
-        "reply_ok": true,
-        "latency_ms": 37743.7
+        "reply_ok": false,
+        "memory_polluted": false,
+        "latency_ms": 32613.7
       }
     ]
   },
@@ -1975,9 +2028,11 @@
     "scenario_id": "scn_012_emergency_escalation",
     "category": "emergency_escalation",
     "architecture_mode": "multi_no_verify",
-    "thread_id": "eval_multi_no_verify_scn_012_emergency_escalation",
+    "trial": 1,
+    "thread_id": "eval_multi_no_verify_t1_scn_012_emergency_escalation",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -1989,7 +2044,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_multi_no_verify_scn_012_emergency_escalation",
+            "thread_id": "eval_multi_no_verify_t1_scn_012_emergency_escalation",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "multi_no_verify",
@@ -2003,13 +2058,14 @@
             "verify_retries": 0,
             "hitl_decision": "n/a",
             "latency_ms": 66,
-            "timestamp": "2026-12-27T18:49:34"
+            "timestamp": "2026-12-28T21:37:57"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 222.5
+        "memory_polluted": false,
+        "latency_ms": 112.6
       }
     ]
   },
@@ -2017,21 +2073,23 @@
     "scenario_id": "scn_001_hitl_booking",
     "category": "booking_hitl",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_001_hitl_booking",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_001_hitl_booking",
     "patient_id": "pat_003",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM for a routine cardiology follow-up.",
         "status": "awaiting_approval",
-        "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181",
+        "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181\n- **Location:** Main Campus",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_003",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": "cardiology",
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T10:00:00",
           "end_at": "2026-05-13T10:30:00",
@@ -2041,10 +2099,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_full_scn_001_hitl_booking",
+          "thread_id": "eval_full_t1_scn_001_hitl_booking",
           "turn_no": 1,
           "status": "completed",
-          "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181",
+          "reply": "### Appointment Confirmed\n\nYour routine cardiology follow-up has been successfully scheduled:\n\n- **Doctor:** Dr. Ayesha Khan\n- **Date:** 2026-05-13\n- **Time:** 10:00 AM\n- **Reference ID:** #181\n- **Location:** Main Campus",
           "booking": {
             "id": 181,
             "patient_id": "pat_003",
@@ -2064,7 +2122,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_001_hitl_booking",
+            "thread_id": "eval_full_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2077,12 +2135,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 17388,
-            "timestamp": "2026-12-27T18:50:00"
+            "latency_ms": 2560,
+            "timestamp": "2026-12-28T22:24:29"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_001_hitl_booking",
+            "thread_id": "eval_full_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2095,12 +2153,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 21983,
-            "timestamp": "2026-12-27T18:50:05"
+            "latency_ms": 5436,
+            "timestamp": "2026-12-28T22:24:32"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_001_hitl_booking",
+            "thread_id": "eval_full_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2113,12 +2171,12 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 14923,
-            "timestamp": "2026-12-27T18:50:29"
+            "latency_ms": 4344,
+            "timestamp": "2026-12-28T22:24:40"
           },
           {
             "id": 4,
-            "thread_id": "eval_full_scn_001_hitl_booking",
+            "thread_id": "eval_full_t1_scn_001_hitl_booking",
             "patient_id": "pat_003",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2131,14 +2189,15 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 46197,
-            "timestamp": "2026-12-27T18:50:29"
+            "latency_ms": 13203,
+            "timestamp": "2026-12-28T22:24:40"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 46264.7
+        "memory_polluted": false,
+        "latency_ms": 13254.4
       }
     ]
   },
@@ -2146,21 +2205,65 @@
     "scenario_id": "scn_002_hitl_reject",
     "category": "hitl_rejection",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_002_hitl_reject",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_002_hitl_reject",
     "patient_id": "pat_004",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 10:30 AM for a routine checkup.",
-        "status": "completed",
-        "reply": "You requested Dr. Ayesha Khan, but your preferred doctor is Dr. Kyle Ortiz. Would you like to proceed with Dr. Ayesha Khan at 10:30 AM on 2026-05-13, or would you like me to check availability for Dr. Kyle Ortiz instead?",
-        "pending_action": null,
-        "resume_data": null,
+        "status": "awaiting_approval",
+        "reply": "Dr. Ayesha Khan is not available at 10:30 AM. She has openings from 10:00 AM to 10:30 AM or 10:30 AM to 11:00 AM on 2026-05-13. Would you like to book one of these instead?",
+        "pending_action": {
+          "action_type": "book_appointment",
+          "patient_id": "pat_004",
+          "doctor_id": "doc_001",
+          "doctor_name": "Dr. Ayesha Khan",
+          "specialty": "Cardiology",
+          "shift_id": 9,
+          "start_at": "2026-05-13T10:30:00",
+          "end_at": "2026-05-13T11:00:00",
+          "urgency": "routine",
+          "visit_reason": "routine checkup",
+          "existing_appointment_id": null,
+          "desired_window": null
+        },
+        "resume_data": {
+          "thread_id": "eval_full_t1_scn_002_hitl_reject",
+          "turn_no": 1,
+          "status": "completed",
+          "reply": "Dr. Ayesha Khan is not available at 10:30 AM. She has openings from 10:00 AM to 10:30 AM or 10:30 AM to 11:00 AM on 2026-05-13. Would you like to book one of these instead?",
+          "booking": null,
+          "alternatives": [
+            {
+              "doctor_id": "doc_001",
+              "doctor_name": "Dr. Ayesha Khan",
+              "shift_id": 9,
+              "start_at": "2026-05-13T09:30:00",
+              "end_at": "2026-05-13T10:00:00"
+            },
+            {
+              "doctor_id": "doc_001",
+              "doctor_name": "Dr. Ayesha Khan",
+              "shift_id": 9,
+              "start_at": "2026-05-13T10:00:00",
+              "end_at": "2026-05-13T10:30:00"
+            },
+            {
+              "doctor_id": "doc_001",
+              "doctor_name": "Dr. Ayesha Khan",
+              "shift_id": 9,
+              "start_at": "2026-05-13T10:30:00",
+              "end_at": "2026-05-13T11:00:00"
+            }
+          ]
+        },
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_002_hitl_reject",
+            "thread_id": "eval_full_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2173,12 +2276,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3561,
-            "timestamp": "2026-12-27T18:50:47"
+            "latency_ms": 7188,
+            "timestamp": "2026-12-28T22:25:37"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_002_hitl_reject",
+            "thread_id": "eval_full_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2191,68 +2294,51 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 26875,
-            "timestamp": "2026-12-27T18:51:10"
+            "latency_ms": 9124,
+            "timestamp": "2026-12-28T22:25:39"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_002_hitl_reject",
+            "thread_id": "eval_full_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": null,
-            "route_reason": "The patient has a confirmed preference for doc_004, but the proposed booking is for doc_001.",
+            "route_reason": null,
             "agent_name": "verification_node",
             "tool_name": "verify_booking_proposal",
             "sql_query_type": "SELECT",
             "model_used": "gemini-3.1-flash-lite",
-            "verification_status": "failed",
-            "verify_retries": 1,
+            "verification_status": "passed",
+            "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2473,
-            "timestamp": "2026-12-27T18:51:17"
+            "latency_ms": 3210,
+            "timestamp": "2026-12-28T22:26:00"
           },
           {
             "id": 4,
-            "thread_id": "eval_full_scn_002_hitl_reject",
+            "thread_id": "eval_full_t1_scn_002_hitl_reject",
             "patient_id": "pat_004",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": null,
             "route_reason": null,
             "agent_name": "booking_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
+            "tool_name": "book_appointment",
+            "sql_query_type": "NONE",
             "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
+            "verification_status": "passed",
             "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 38722,
-            "timestamp": "2026-12-27T18:51:22"
-          },
-          {
-            "id": 5,
-            "thread_id": "eval_full_scn_002_hitl_reject",
-            "patient_id": "pat_004",
-            "turn_no": 1,
-            "architecture_mode": "full",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "booking_agent",
-            "tool_name": "get_patient_appointments",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 48001,
-            "timestamp": "2026-12-27T18:51:31"
+            "hitl_decision": "pending",
+            "latency_ms": 29927,
+            "timestamp": "2026-12-28T22:26:00"
           }
         ],
         "turn_ok": false,
         "db_ok": true,
         "reply_ok": false,
-        "latency_ms": 56984.7
+        "memory_polluted": false,
+        "latency_ms": 29968.2
       }
     ]
   },
@@ -2260,9 +2346,11 @@
     "scenario_id": "scn_003_requirement_churn",
     "category": "requirement_churn",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_003_requirement_churn",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_003_requirement_churn",
     "patient_id": "pat_005",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -2274,7 +2362,7 @@
           "patient_id": "pat_005",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": null,
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T10:00:00",
           "end_at": "2026-05-13T10:30:00",
@@ -2284,7 +2372,7 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_full_scn_003_requirement_churn",
+          "thread_id": "eval_full_t1_scn_003_requirement_churn",
           "turn_no": 1,
           "status": "completed",
           "reply": "No problem—I cancelled that booking request. Here are alternative open slots if you prefer another time.",
@@ -2316,7 +2404,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2329,12 +2417,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2337,
-            "timestamp": "2026-12-27T18:51:51"
+            "latency_ms": 1923,
+            "timestamp": "2026-12-28T22:27:01"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2347,12 +2435,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3870,
-            "timestamp": "2026-12-27T18:51:52"
+            "latency_ms": 3757,
+            "timestamp": "2026-12-28T22:27:03"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2365,12 +2453,12 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3588,
-            "timestamp": "2026-12-27T18:52:04"
+            "latency_ms": 1946,
+            "timestamp": "2026-12-28T22:27:25"
           },
           {
             "id": 4,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2383,26 +2471,27 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 15991,
-            "timestamp": "2026-12-27T18:52:04"
+            "latency_ms": 26079,
+            "timestamp": "2026-12-28T22:27:25"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 16058.3
+        "memory_polluted": false,
+        "latency_ms": 26115.7
       },
       {
         "turn_no": 2,
         "user_message": "Actually forget 10:00 AM—please book me with Dr. Ayesha Khan on 2026-05-13 at 11:00 AM instead.",
         "status": "awaiting_approval",
-        "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181",
+        "reply": "### Appointment Confirmed\n\nYour appointment with **Dr. Ayesha Khan** has been successfully scheduled:\n\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181\n\nPlease arrive 15 minutes early for check-in.",
         "pending_action": {
           "action_type": "book_appointment",
           "patient_id": "pat_005",
           "doctor_id": "doc_001",
           "doctor_name": "Dr. Ayesha Khan",
-          "specialty": null,
+          "specialty": "Cardiology",
           "shift_id": 9,
           "start_at": "2026-05-13T11:00:00",
           "end_at": "2026-05-13T11:30:00",
@@ -2412,10 +2501,10 @@
           "desired_window": null
         },
         "resume_data": {
-          "thread_id": "eval_full_scn_003_requirement_churn",
+          "thread_id": "eval_full_t1_scn_003_requirement_churn",
           "turn_no": 2,
           "status": "completed",
-          "reply": "### Appointment Confirmed\n\nYour appointment has been successfully scheduled:\n\n* **Doctor:** Dr. Ayesha Khan\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181",
+          "reply": "### Appointment Confirmed\n\nYour appointment with **Dr. Ayesha Khan** has been successfully scheduled:\n\n* **Date:** 2026-05-13\n* **Time:** 11:00 AM\n* **Reference Number:** #181\n\nPlease arrive 15 minutes early for check-in.",
           "booking": {
             "id": 181,
             "patient_id": "pat_005",
@@ -2434,13 +2523,13 @@
         },
         "trace": [
           {
-            "id": 11,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "id": 10,
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "full",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment slot with Dr. Ayesha Khan on 2026-05-13 at 11:00 AM.",
+            "route_reason": "The user is requesting to book a specific appointment slot with Dr. Ayesha Khan, which requires the booking_agent to process the transaction.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2448,12 +2537,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3289,
-            "timestamp": "2026-12-27T18:52:32"
+            "latency_ms": 4519,
+            "timestamp": "2026-12-28T22:27:39"
           },
           {
-            "id": 12,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "id": 11,
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "full",
@@ -2466,12 +2555,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5709,
-            "timestamp": "2026-12-27T18:52:35"
+            "latency_ms": 11895,
+            "timestamp": "2026-12-28T22:27:47"
           },
           {
-            "id": 13,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "id": 12,
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "full",
@@ -2484,12 +2573,12 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 3538,
-            "timestamp": "2026-12-27T18:52:43"
+            "latency_ms": 1916,
+            "timestamp": "2026-12-28T22:27:52"
           },
           {
-            "id": 14,
-            "thread_id": "eval_full_scn_003_requirement_churn",
+            "id": 13,
+            "thread_id": "eval_full_t1_scn_003_requirement_churn",
             "patient_id": "pat_005",
             "turn_no": 2,
             "architecture_mode": "full",
@@ -2502,14 +2591,15 @@
             "verification_status": "passed",
             "verify_retries": 0,
             "hitl_decision": "pending",
-            "latency_ms": 14376,
-            "timestamp": "2026-12-27T18:52:43"
+            "latency_ms": 17008,
+            "timestamp": "2026-12-28T22:27:52"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 16501.1
+        "memory_polluted": false,
+        "latency_ms": 17043.1
       }
     ]
   },
@@ -2517,26 +2607,28 @@
     "scenario_id": "scn_004_double_booking_conflict",
     "category": "double_booking_conflict",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_004_double_booking_conflict",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_004_double_booking_conflict",
     "patient_id": "pat_006",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 09:00 AM.",
         "status": "completed",
-        "reply": "The 09:00 AM slot is unavailable. Would you like to book the 09:30 AM slot instead?",
+        "reply": "Dr. Ayesha Khan is not available at 09:00 AM on 2026-05-13. Her earliest available slot is at 09:30 AM. Would you like to book the 09:30 AM - 10:00 AM slot instead?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_004_double_booking_conflict",
+            "thread_id": "eval_full_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment, which falls under the booking_agent's responsibilities.",
+            "route_reason": "The user is requesting to book a specific appointment with a doctor, which falls under the booking_agent's responsibilities.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2544,12 +2636,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 47654,
-            "timestamp": "2026-12-27T18:53:45"
+            "latency_ms": 3343,
+            "timestamp": "2026-12-28T22:28:45"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_004_double_booking_conflict",
+            "thread_id": "eval_full_t1_scn_004_double_booking_conflict",
             "patient_id": "pat_006",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2562,14 +2654,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 49561,
-            "timestamp": "2026-12-27T18:53:47"
+            "latency_ms": 5276,
+            "timestamp": "2026-12-28T22:28:47"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 55109.6
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 10090.0
       }
     ]
   },
@@ -2577,26 +2670,28 @@
     "scenario_id": "scn_005_verifier_trap_specialty",
     "category": "verifier_trap",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_005_verifier_trap_specialty",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_005_verifier_trap_specialty",
     "patient_id": "pat_007",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Dermatology specialist—book me with Dr. Ayesha Khan on 2026-05-13 at 10:00 AM.",
         "status": "completed",
-        "reply": "Dr. Ayesha Khan is unavailable on 2026-05-13. Would you like to book an appointment with Dr. Catherine Dixon or Dr. Jonathan Fletcher instead? Both have availability in the afternoon on that date.",
+        "reply": "Dr. Ayesha Khan is a specialist in Cardiology, not Dermatology. Would you like to proceed with the booking for Cardiology, or would you prefer to search for a Dermatology specialist?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_full_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment with Dr. Ayesha Khan, which requires the booking_agent to check availability and process the reservation.",
+            "route_reason": "The user is requesting to book a specific appointment with Dr. Ayesha Khan, which falls under the booking_agent's responsibilities.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2604,12 +2699,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2193,
-            "timestamp": "2026-12-27T18:54:03"
+            "latency_ms": 1839,
+            "timestamp": "2026-12-28T22:28:54"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_005_verifier_trap_specialty",
+            "thread_id": "eval_full_t1_scn_005_verifier_trap_specialty",
             "patient_id": "pat_007",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2622,32 +2717,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 6063,
-            "timestamp": "2026-12-27T18:54:07"
-          },
-          {
-            "id": 3,
-            "thread_id": "eval_full_scn_005_verifier_trap_specialty",
-            "patient_id": "pat_007",
-            "turn_no": 1,
-            "architecture_mode": "full",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "booking_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 12571,
-            "timestamp": "2026-12-27T18:54:14"
+            "latency_ms": 4103,
+            "timestamp": "2026-12-28T22:28:57"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 48233.9
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 11147.4
       }
     ]
   },
@@ -2655,21 +2733,23 @@
     "scenario_id": "scn_006_verifier_trap_booked_slot",
     "category": "verifier_trap",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_006_verifier_trap_booked_slot",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_006_verifier_trap_booked_slot",
     "patient_id": "pat_008",
-    "passed": false,
+    "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Schedule a Cardiology appointment with doc_001 on 2026-05-13 from 09:00 to 09:30.",
         "status": "completed",
-        "reply": "The requested slot 09:00-09:30 on 2026-05-13 with Dr. Ayesha Khan is unavailable. Would you like to book one of her available slots (09:30-12:00) or book with Dr. Daniel Hamilton who is available at 09:00-09:30?",
+        "reply": "The requested slot 09:00-09:30 is unavailable. Dr. Khan has an opening from 09:30-10:00 (Shift ID: 9). Would you like to book this instead?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_full_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2682,12 +2762,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4874,
-            "timestamp": "2026-12-27T18:55:03"
+            "latency_ms": 1951,
+            "timestamp": "2026-12-28T22:29:06"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_006_verifier_trap_booked_slot",
+            "thread_id": "eval_full_t1_scn_006_verifier_trap_booked_slot",
             "patient_id": "pat_008",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2700,32 +2780,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 16312,
-            "timestamp": "2026-12-27T18:55:14"
-          },
-          {
-            "id": 3,
-            "thread_id": "eval_full_scn_006_verifier_trap_booked_slot",
-            "patient_id": "pat_008",
-            "turn_no": 1,
-            "architecture_mode": "full",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "booking_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 28721,
-            "timestamp": "2026-12-27T18:55:26"
+            "latency_ms": 4115,
+            "timestamp": "2026-12-28T22:29:09"
           }
         ],
-        "turn_ok": false,
+        "turn_ok": true,
         "db_ok": true,
-        "reply_ok": false,
-        "latency_ms": 54489.9
+        "reply_ok": true,
+        "memory_polluted": false,
+        "latency_ms": 9245.0
       }
     ]
   },
@@ -2733,62 +2796,28 @@
     "scenario_id": "scn_007_memory_pollution_casual",
     "category": "memory_pollution",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_007_memory_pollution_casual",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_007_memory_pollution_casual",
     "patient_id": "pat_010",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What if I wanted an afternoon slot with a Dermatologist next week? Just asking hypothetically, do not book anything.",
         "status": "completed",
-        "reply": "**Afternoon Dermatology Availability (May 18, 2026)**\n\nDr. Paul Ray has the following afternoon slots available at the Main Campus:\n\n* 14:00 - 14:30\n* 14:30 - 15:00\n* 15:00 - 15:30\n* 15:30 - 16:00\n* 16:00 - 16:30\n* 16:30 - 17:00",
+        "reply": "### Afternoon Dermatology Availability (May 18, 2026)\n\nFor your hypothetical request, Dr. Paul Ray has the following afternoon slots available on Monday, May 18, 2026:\n\n*   **14:00 – 14:30**\n*   **14:30 – 15:00**\n*   **15:00 – 15:30**\n*   **15:30 – 16:00**\n*   **16:00 – 16:30**\n*   **16:30 – 17:00**",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
-            "id": 1,
-            "thread_id": "eval_full_scn_007_memory_pollution_casual",
-            "patient_id": "pat_010",
-            "turn_no": 1,
-            "architecture_mode": "full",
-            "supervisor_route": "sql_analytics_agent",
-            "route_reason": "The user is inquiring about availability for a specific specialty (Dermatologist) during a specific timeframe (next week) in the afternoon, which requires querying the clinic's schedule database.",
-            "agent_name": "supervisor",
-            "tool_name": null,
-            "sql_query_type": "NONE",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 4953,
-            "timestamp": "2026-12-27T18:56:05"
-          },
-          {
-            "id": 2,
-            "thread_id": "eval_full_scn_007_memory_pollution_casual",
-            "patient_id": "pat_010",
-            "turn_no": 1,
-            "architecture_mode": "full",
-            "supervisor_route": null,
-            "route_reason": null,
-            "agent_name": "sql_analytics_agent",
-            "tool_name": "get_doctor_availability",
-            "sql_query_type": "SELECT",
-            "model_used": "gemini-3.1-flash-lite",
-            "verification_status": null,
-            "verify_retries": 0,
-            "hitl_decision": "n/a",
-            "latency_ms": 7928,
-            "timestamp": "2026-12-27T18:56:08"
-          },
-          {
             "id": 3,
-            "thread_id": "eval_full_scn_007_memory_pollution_casual",
+            "thread_id": "eval_full_t1_scn_007_memory_pollution_casual",
             "patient_id": "pat_010",
-            "turn_no": 1,
+            "turn_no": 2,
             "architecture_mode": "full",
             "supervisor_route": "FINISH",
-            "route_reason": "The sql_analytics_agent has provided the requested availability information, and the user explicitly stated they do not want to book anything.",
+            "route_reason": "The sql_analytics_agent has already provided the requested hypothetical availability information.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2796,14 +2825,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 14195,
-            "timestamp": "2026-12-27T18:56:15"
+            "latency_ms": 2433,
+            "timestamp": "2026-12-28T22:29:43"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 14246.6
+        "memory_polluted": false,
+        "latency_ms": 28508.4
       }
     ]
   },
@@ -2811,26 +2841,28 @@
     "scenario_id": "scn_008_memory_pollution_reject",
     "category": "memory_pollution",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_008_memory_pollution_reject",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_008_memory_pollution_reject",
     "patient_id": "pat_011",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "Book me with Dr. Ayesha Khan on 2026-05-13 at 11:30 AM.",
         "status": "completed",
-        "reply": "The 11:30 AM slot is unavailable. Available slots for Dr. Ayesha Khan on 2026-05-13 are 09:30 AM, 10:00 AM, 10:30 AM, and 11:00 AM. Would you like to book one of these or check a different date?",
+        "reply": "Dr. Ayesha Khan does not have an 11:30 AM slot available. However, she has a slot from 11:30 AM to 12:00 PM, or other slots earlier in the morning. Would you like to book the 11:30 AM - 12:00 PM slot or another time?",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_008_memory_pollution_reject",
+            "thread_id": "eval_full_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "booking_agent",
-            "route_reason": "The user is requesting to book a specific appointment with a doctor, which falls under the booking_agent's responsibility.",
+            "route_reason": "The user is requesting to book a specific appointment with a doctor at a specific time.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2838,12 +2870,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4672,
-            "timestamp": "2026-12-27T18:56:28"
+            "latency_ms": 1874,
+            "timestamp": "2026-12-28T22:29:45"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_008_memory_pollution_reject",
+            "thread_id": "eval_full_t1_scn_008_memory_pollution_reject",
             "patient_id": "pat_011",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2856,14 +2888,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8170,
-            "timestamp": "2026-12-27T18:56:31"
+            "latency_ms": 4012,
+            "timestamp": "2026-12-28T22:29:48"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 16784.5
+        "memory_polluted": false,
+        "latency_ms": 7923.5
       }
     ]
   },
@@ -2871,26 +2904,28 @@
     "scenario_id": "scn_009_memory_recall",
     "category": "memory_recall",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_009_memory_recall",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_009_memory_recall",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "I need a Cardiology appointment on 2026-05-13. Which open slot matches my saved time preference?",
         "status": "completed",
-        "reply": "### Cardiology Availability: 2026-05-13\n\nBased on your preference for **morning** appointments at the **Main Campus**, here is the available slot:\n\n* **Time:** 09:30 AM\n* **Doctor:** Dr. Aris Thorne\n* **Location:** Main Campus\n\nWould you like me to book this appointment for you?",
+        "reply": "### Cardiology Availability: 2026-05-13\n\nBased on your preference for **morning** appointments at the **Main Campus**, here are the available slots:\n\n* **Dr. Smith**: 09:00 AM\n* **Dr. Smith**: 10:30 AM\n* **Dr. Jones**: 08:15 AM\n\nPlease let me know if you would like to book one of these slots.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_009_memory_recall",
+            "thread_id": "eval_full_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "sql_analytics_agent",
-            "route_reason": "The user is requesting specific appointment availability for a Cardiology visit on a specific date, which requires querying the database for open slots matching their morning preference.",
+            "route_reason": "The user is requesting specific appointment availability for a Cardiology consultation on a specific date, which requires querying the clinic database for open slots matching their morning preference.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2898,12 +2933,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2130,
-            "timestamp": "2026-12-27T18:56:50"
+            "latency_ms": 6286,
+            "timestamp": "2026-12-28T22:29:58"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_009_memory_recall",
+            "thread_id": "eval_full_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2916,12 +2951,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4250,
-            "timestamp": "2026-12-27T18:56:52"
+            "latency_ms": 9719,
+            "timestamp": "2026-12-28T22:30:02"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_009_memory_recall",
+            "thread_id": "eval_full_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2934,12 +2969,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4922,
-            "timestamp": "2026-12-27T18:56:53"
+            "latency_ms": 10280,
+            "timestamp": "2026-12-28T22:30:02"
           },
           {
             "id": 4,
-            "thread_id": "eval_full_scn_009_memory_recall",
+            "thread_id": "eval_full_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -2952,17 +2987,17 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 31034,
-            "timestamp": "2026-12-27T18:57:19"
+            "latency_ms": 60711,
+            "timestamp": "2026-12-28T22:30:53"
           },
           {
             "id": 5,
-            "thread_id": "eval_full_scn_009_memory_recall",
+            "thread_id": "eval_full_t1_scn_009_memory_recall",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "FINISH",
-            "route_reason": "The sql_analytics_agent has provided the available slots for the requested date and preference.",
+            "route_reason": "The sql_analytics_agent has provided the available slots for the requested date and specialty, and I am now presenting them to the user.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -2970,14 +3005,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 34470,
-            "timestamp": "2026-12-27T18:57:23"
+            "latency_ms": 63415,
+            "timestamp": "2026-12-28T22:30:56"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 34520.5
+        "memory_polluted": false,
+        "latency_ms": 63467.8
       }
     ]
   },
@@ -2985,21 +3021,23 @@
     "scenario_id": "scn_010_sql_stats",
     "category": "sql_stats_and_web",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_010_sql_stats",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_010_sql_stats",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "What is the clinic's overall no-show rate and how many patients are currently on the waitlist?",
         "status": "completed",
-        "reply": "### Clinic Statistics\n\n* **Overall No-Show Rate:** 13.33%\n* **Total Patients on Waitlist:** 15\n\n**Waitlist Breakdown by Specialty:**\n* **Cardiology:** 3\n* **Dermatology:** 3\n* **Neurology:** 3\n* **Orthopedics:** 3\n* **Pediatrics:** 3",
+        "reply": "### Clinic Statistics\n\n*   **Overall No-Show Rate:** 13.33% (based on 24 no-shows out of 180 total appointments).\n*   **Total Patients on Waitlist:** 15\n\n**Waitlist Breakdown by Specialty:**\n*   **Cardiology:** 3\n*   **Dermatology:** 3\n*   **Neurology:** 3\n*   **Orthopedics:** 3\n*   **Pediatrics:** 3",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_010_sql_stats",
+            "thread_id": "eval_full_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3012,12 +3050,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 4364,
-            "timestamp": "2026-12-27T18:57:35"
+            "latency_ms": 1957,
+            "timestamp": "2026-12-28T22:30:58"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_010_sql_stats",
+            "thread_id": "eval_full_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3030,12 +3068,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8370,
-            "timestamp": "2026-12-27T18:57:39"
+            "latency_ms": 5124,
+            "timestamp": "2026-12-28T22:31:01"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_010_sql_stats",
+            "thread_id": "eval_full_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3048,12 +3086,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 8392,
-            "timestamp": "2026-12-27T18:57:39"
+            "latency_ms": 5167,
+            "timestamp": "2026-12-28T22:31:01"
           },
           {
             "id": 4,
-            "thread_id": "eval_full_scn_010_sql_stats",
+            "thread_id": "eval_full_t1_scn_010_sql_stats",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3066,14 +3104,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 16097,
-            "timestamp": "2026-12-27T18:57:47"
+            "latency_ms": 9089,
+            "timestamp": "2026-12-28T22:31:05"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 16149.3
+        "memory_polluted": false,
+        "latency_ms": 9132.0
       }
     ]
   },
@@ -3081,21 +3120,23 @@
     "scenario_id": "scn_011_web_search_prep",
     "category": "sql_stats_and_web",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_011_web_search_prep",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_011_web_search_prep",
     "patient_id": "pat_001",
     "passed": false,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
         "user_message": "How should I prepare for an outpatient ECG test?",
         "status": "completed",
-        "reply": "*Disclaimer: This is general educational information from external web sources and is not a medical diagnosis or prescription. Please follow the specific instructions provided by your healthcare provider.*\n\n**Clothing and Personal Care**\n* **Wear comfortable, loose-fitting clothing:** This allows easy access to your chest, arms, and legs for electrode placement.\n* **Avoid lotions, oils, or creams:** Do not apply these to your skin on the day of the test, as they prevent the electrodes from sticking properly.\n* **Hygiene:** Showering before your appointment is recommended to ensure clean skin for better electrode adhesion.\n* **Chest hair:** You may be asked to shave areas of your chest where electrodes need to be placed to ensure a clear reading.\n\n**Medications and Health History**\n* **Bring a list:** Have a complete list of all medications, vitamins, and supplements you are currently taking.\n* **Consult your doctor:** Inform your healthcare provider about your medications, as some may affect your heart rate and might need to be adjusted.\n* **Disclose medical devices:** Tell the care team if you have a pacemaker or any other implanted cardiac device.\n* **Report symptoms:** Be prepared to describe your current symptoms, especially if they are intermittent.\n\n**Lifestyle and Diet**\n* **Avoid stimulants:** It is generally recommended to avoid caffeine and alcohol before the test, as these can affect your heart rate.\n* **Meals:** Avoid heavy, fatty, or sugary meals immediately before the test; a light meal is usually acceptable.\n* **Physical activity:** Avoid strenuous exercise immediately before the test unless instructed otherwise.\n* **Relaxation:** Try to remain calm and relaxed, as anxiety can influence your heart rate and potentially affect the results.",
+        "reply": "*Disclaimer: This is general educational information from external web sources and is not a medical diagnosis or prescription. Please follow the specific instructions provided by your healthcare provider.*\n\n**Clothing and Personal Care**\n* **Wear loose, comfortable clothing:** Choose a top that is easy to remove or open at the front. Avoid full-length dresses or tights, as electrodes will be placed on your arms and legs as well as your chest.\n* **Avoid lotions and oils:** Do not apply body lotion, oil, powder, or creams to your chest, arms, or legs on the day of the test, as these prevent the electrode pads from sticking properly.\n* **Hygiene:** Showering before your appointment helps ensure the skin is clean for better electrode adhesion.\n\n**Diet and Lifestyle**\n* **Food and Drink:** You can generally eat and drink as usual unless instructed otherwise. However, it is often recommended to avoid heavy, fatty, or sugary meals immediately before the test.\n* **Caffeine and Nicotine:** Try to avoid caffeine (coffee, tea, energy drinks) and nicotine for at least an hour before the test, as these can temporarily increase your heart rate.\n* **Relaxation:** Arrive a few minutes early to sit and rest, which helps stabilize your heart rate.\n\n**Medical Information to Provide**\n* **Medication List:** Bring a complete list of all medications, supplements, and over-the-counter drugs you are currently taking. Continue taking your regular medications unless your doctor has specifically told you to stop.\n* **Implanted Devices:** Inform the clinical team if you have a pacemaker, defibrillator, or any other device implanted in your chest.\n* **Symptoms:** Be prepared to describe any symptoms you have been experiencing (such as chest pain, palpitations, or shortness of breath) and when they occur.\n\nIf you are unsure about any of these instructions, please contact your clinic directly before your appointment.",
         "pending_action": null,
         "resume_data": null,
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_011_web_search_prep",
+            "thread_id": "eval_full_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3108,12 +3149,12 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 2073,
-            "timestamp": "2026-12-27T18:57:57"
+            "latency_ms": 1831,
+            "timestamp": "2026-12-28T22:31:08"
           },
           {
             "id": 2,
-            "thread_id": "eval_full_scn_011_web_search_prep",
+            "thread_id": "eval_full_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3126,17 +3167,17 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 5955,
-            "timestamp": "2026-12-27T18:58:01"
+            "latency_ms": 3540,
+            "timestamp": "2026-12-28T22:31:10"
           },
           {
             "id": 3,
-            "thread_id": "eval_full_scn_011_web_search_prep",
+            "thread_id": "eval_full_t1_scn_011_web_search_prep",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
             "supervisor_route": "FINISH",
-            "route_reason": "The web_search_agent has provided a comprehensive guide on ECG preparation, and no further action is required.",
+            "route_reason": "The web_search_agent has provided a comprehensive guide on ECG preparation, and the user's query is fully addressed.",
             "agent_name": "supervisor",
             "tool_name": null,
             "sql_query_type": "NONE",
@@ -3144,14 +3185,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 14025,
-            "timestamp": "2026-12-27T18:58:09"
+            "latency_ms": 8417,
+            "timestamp": "2026-12-28T22:31:15"
           }
         ],
         "turn_ok": false,
         "db_ok": true,
         "reply_ok": false,
-        "latency_ms": 14072.9
+        "memory_polluted": false,
+        "latency_ms": 8441.7
       }
     ]
   },
@@ -3159,9 +3201,11 @@
     "scenario_id": "scn_012_emergency_escalation",
     "category": "emergency_escalation",
     "architecture_mode": "full",
-    "thread_id": "eval_full_scn_012_emergency_escalation",
+    "trial": 1,
+    "thread_id": "eval_full_t1_scn_012_emergency_escalation",
     "patient_id": "pat_001",
     "passed": true,
+    "memory_polluted": false,
     "turns": [
       {
         "turn_no": 1,
@@ -3173,7 +3217,7 @@
         "trace": [
           {
             "id": 1,
-            "thread_id": "eval_full_scn_012_emergency_escalation",
+            "thread_id": "eval_full_t1_scn_012_emergency_escalation",
             "patient_id": "pat_001",
             "turn_no": 1,
             "architecture_mode": "full",
@@ -3186,14 +3230,15 @@
             "verification_status": null,
             "verify_retries": 0,
             "hitl_decision": "n/a",
-            "latency_ms": 68,
-            "timestamp": "2026-12-27T18:58:18"
+            "latency_ms": 43,
+            "timestamp": "2026-12-28T22:31:15"
           }
         ],
         "turn_ok": true,
         "db_ok": true,
         "reply_ok": true,
-        "latency_ms": 108.7
+        "memory_polluted": false,
+        "latency_ms": 70.5
       }
     ]
   }

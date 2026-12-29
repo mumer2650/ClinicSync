@@ -25,12 +25,13 @@ def get_llm(temperature: float = 0.0) -> ChatGoogleGenerativeAI:
         model=MODEL_NAME,
         google_api_key=api_key or None,
         temperature=temperature,
-        timeout=20.0,
-        max_retries=1,
+        thinking_level="minimal",
+        timeout=45.0,
+        max_retries=0,
     )
 
 
-def invoke_with_backoff(fn: Callable[[], T], max_retries: int = 2, base_delay: float = 1.0) -> T:
+def invoke_with_backoff(fn: Callable[[], T], max_retries: int = 2, base_delay: float = 2.0) -> T:
     """Execute an LLM call with exponential backoff on HTTP 429, quota, or transient timeout errors."""
     last_err: Exception | None = None
     for attempt in range(max_retries + 1):

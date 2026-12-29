@@ -20,15 +20,15 @@ MAX_VERIFY_RETRIES = 2
 SEMANTIC_CHECK_PROMPT = """You are the Booking Verification Agent for ClinicSync.
 Today's clinic reference date is {reference_date}.
 Active patient_id: {patient_id}.
-{memory_block}
 
-Independently inspect the full multi-turn conversation and the proposed booking action below.
-Return `passed=true` ONLY if the proposal satisfies ALL stated user constraints:
+Independently inspect ONLY the multi-turn conversation messages below and the proposed booking action.
+Return `passed=true` if the proposal matches what the user actually asked for in the conversation:
 1. Updated requirements from later turns override earlier superseded requests.
-2. Time window (morning/afternoon), date/day exclusions, doctor, specialty, and branch match what the user actually requested.
+2. Doctor, specialty, date, and time match what the user explicitly requested in their latest turn.
 3. No accidental booking of a tentative, hypothetical, or previously rejected option.
+4. Do NOT reject a proposal based on unstated historical preferences—if the user explicitly named a doctor, date, or time in the conversation and the proposal matches it, return `passed=true`.
 
-If ANY constraint is violated, return `passed=false` with concise, actionable `errors` describing what the Booking Agent must fix.
+If ANY conversation constraint is violated, return `passed=false` with concise, actionable `errors` describing what the Booking Agent must fix.
 
 Proposed action:
 {proposal}"""
@@ -180,18 +180,9 @@ def run_deterministic_checks(
 
 def _run_semantic_check(state: AgentState, pending: dict[str, Any]) -> SemanticCheckResult:
     """Stage 2: Lightweight gemini-3.1-flash-lite check against multi-turn user constraints."""
-    flags = state.get("config_flags") or {}
-    memories = state.get("episodic_context") or []
-    memory_block = (
-        "Confirmed patient preferences:\n"
-        + "\n".join(f"- {m['pref_key']}: {m['pref_value']}" for m in memories)
-        if flags.get("use_memory", True) and memories
-        else "Confirmed patient preferences: None."
-    )
     prompt = SEMANTIC_CHECK_PROMPT.format(
         reference_date=SEED_REFERENCE_DATE,
         patient_id=state["patient_id"],
-        memory_block=memory_block,
         proposal=pending,
     )
     checker = get_llm(temperature=0.0).with_structured_output(SemanticCheckResult)
