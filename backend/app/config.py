@@ -13,7 +13,7 @@ load_dotenv(_PROJECT_ROOT / ".env")
 
 MODEL_NAME = "gemini-3.1-flash-lite"
 MAX_STEPS_PER_TURN = 8
-SEED_REFERENCE_DATE = os.getenv("SEED_REFERENCE_DATE", "2026-05-12")
+SEED_REFERENCE_DATE = os.getenv("SEED_REFERENCE_DATE", "2026-12-30")
 
 T = TypeVar("T")
 

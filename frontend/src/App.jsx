@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import apiClient, { ApiClientError } from "./api/client";
 import {
   SEED_REFERENCE_DATE,
-  addDaysIso,
+  SPECIALTIES,
   formatDateTimeLabel,
   formatShortDate,
 } from "./api/constants";
 import AdminPanel from "./components/AdminPanel";
+import AppointmentCalendar from "./components/AppointmentCalendar";
 import AuditDrawer from "./components/AuditDrawer";
 import BookingModal from "./components/BookingModal";
 import ChatWindow from "./components/ChatWindow";
@@ -364,47 +365,37 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#F4F6FA] text-slate-900">
       {/* Top Application Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-[0_1px_3px_rgba(15,23,42,0.04)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-5">
           {/* Brand Logo */}
           <button
             type="button"
             onClick={() => setActiveTab("portal")}
-            className="flex items-center gap-2.5 text-left focus:outline-none"
+            className="flex items-center gap-3 text-left focus:outline-none group"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 shadow-sm">
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                <rect
-                  x="4"
-                  y="10"
-                  width="16"
-                  height="4"
-                  rx="2"
-                  fill="#FFFFFF"
-                />
-                <rect
-                  x="10"
-                  y="4"
-                  width="4"
-                  height="16"
-                  rx="2"
-                  fill="#99F6E4"
-                />
-              </svg>
-            </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
-              ClinicSync
-            </span>
+            <img
+              src="/logo.svg"
+              alt="ClinicSync"
+              className="h-10 w-10 rounded-xl shadow-[0_6px_16px_-6px_rgba(37,99,235,0.55)] transition-transform duration-200 group-hover:scale-105"
+            />
+            <div className="leading-none">
+              <span className="block text-[21px] font-extrabold tracking-tight text-slate-900">
+                Clinic<span className="text-[#2563EB]">Sync</span>
+              </span>
+              <span className="block pt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Outpatient AI
+              </span>
+            </div>
           </button>
 
-          {/* Center Floating Pill Navigation */}
+          {/* Center Clean Tab Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="order-3 mx-auto flex w-full justify-center md:order-2 md:w-auto"
           >
-            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50 p-1">
+            <div className="inline-flex items-center gap-7">
               {NAV_TABS.map((tab) => {
                 const active = activeTab === tab.id;
                 return (
@@ -415,10 +406,10 @@ export default function App() {
                       setActiveTab(tab.id);
                       if (tab.id === "admin") fetchGlobalAudit();
                     }}
-                    className={`rounded-lg px-4 py-1.5 text-xs transition ${
+                    className={`border-b-[2.5px] py-2.5 text-sm font-bold tracking-tight transition focus:outline-none ${
                       active
-                        ? "bg-teal-50 text-teal-800 border border-teal-200 font-medium"
-                        : "border border-transparent font-medium text-slate-500 hover:text-slate-900"
+                        ? "border-[#2563EB] text-[#2563EB]"
+                        : "border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900"
                     }`}
                   >
                     {tab.label}
@@ -428,46 +419,8 @@ export default function App() {
             </div>
           </nav>
 
-          {/* Right Utility Controls + Patient Profile Switcher */}
+          {/* Right Patient Profile Switcher */}
           <div className="order-2 flex items-center gap-2.5 md:order-3">
-            <button
-              type="button"
-              onClick={() => loadWorkspace(selectedPatientId)}
-              title={
-                backendStatus === "online"
-                  ? `Connected to ${apiClient.getApiBaseUrl()} — click to refresh`
-                  : `Backend offline (${apiClient.getApiBaseUrl()}) — click to retry`
-              }
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
-                backendStatus === "online"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70"
-                  : backendStatus === "connecting"
-                    ? "border-amber-200 bg-amber-50 text-amber-700"
-                    : "border-rose-200 bg-rose-50 text-rose-700"
-              }`}
-            >
-              <span className="relative flex h-2 w-2">
-                {backendStatus === "online" && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                )}
-                <span
-                  className={`relative inline-flex h-2 w-2 rounded-full ${
-                    backendStatus === "online"
-                      ? "bg-emerald-500"
-                      : backendStatus === "connecting"
-                        ? "bg-amber-500"
-                        : "bg-rose-500"
-                  }`}
-                />
-              </span>
-              <span className="hidden sm:inline">
-                {backendStatus === "online"
-                  ? "System Online"
-                  : backendStatus === "connecting"
-                    ? "Connecting"
-                    : "Offline"}
-              </span>
-            </button>
 
             <div className="relative" ref={patientMenuRef}>
               <button
@@ -526,8 +479,8 @@ export default function App() {
                           onClick={() => handlePatientSelect(p.id)}
                           className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition ${
                             active
-                              ? "bg-teal-50 text-teal-900 border border-teal-200"
-                              : "hover:bg-slate-50 text-slate-900 border border-transparent"
+                              ? "bg-blue-50 text-blue-900 border border-blue-200"
+                              : "hover:bg-[#F4F6FA] text-slate-900 border border-transparent"
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -538,10 +491,10 @@ export default function App() {
                               </p>
                               <p
                                 className={`truncate text-[10px] ${
-                                  active ? "text-teal-700" : "text-slate-400"
+                                  active ? "text-[#2E7CF6]" : "text-slate-400"
                                 }`}
                               >
-                                {p.id} · {p.preferred_branch || "Main Campus"}
+                                {p.preferred_branch || "Main Campus"}
                               </p>
                             </div>
                           </div>
@@ -568,7 +521,11 @@ export default function App() {
       </header>
 
       {/* Main Bento Workspace */}
-      <main className="mx-auto max-w-[1320px] px-4 pb-12 pt-2 sm:px-6 lg:px-8">
+      <main
+        className={`mx-auto max-w-[1480px] px-4 pt-4 sm:px-5 ${
+          activeTab === "assistant" ? "pb-3" : "pb-8"
+        }`}
+      >
         {/* Offline / Error Banner */}
         {errorMessage && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-white px-5 py-3.5 shadow-sm">
@@ -598,7 +555,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => loadWorkspace(selectedPatientId)}
-              className="rounded-lg bg-teal-700 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-teal-800"
+              className="rounded-lg bg-[#2E7CF6] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#1D63FF]"
             >
               Retry Connection
             </button>
@@ -623,115 +580,234 @@ export default function App() {
         )}
 
         {/* ================================================================
-            VIEW 1: CLINIC PORTAL (PHASE 2)
+            VIEW 1: CLINIC PORTAL (MEDICORE-INSPIRED LAYOUT)
            ================================================================ */}
         {activeTab === "portal" && (
-          <div className="space-y-5">
-            {/* Top Bento Summary Row */}
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <BentoCard className="lg:col-span-5 flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <IconBadge tone="blue">
-                      <svg
-                        className="h-4 w-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                    </IconBadge>
-                    <span className="text-sm font-semibold text-slate-900">
-                      Open Clinic Slots
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+            {/* LEFT 8 COLUMNS: Heading + Specialty Pills + Hero Trio + Doctors */}
+            <div className="space-y-4 lg:col-span-8">
+              <div>
+                <h1 className="text-[28px] font-extrabold tracking-tight text-slate-900">
+                  Clinic Overview
+                </h1>
+                <p className="mt-0.5 text-sm text-slate-500">
+                  Centralized outpatient scheduling, doctor availability, and AI assistance.
+                </p>
+              </div>
+
+              {/* Specialty Filter Bar */}
+              <div className="flex flex-wrap items-center gap-2">
+                {["", ...SPECIALTIES].map((spec) => {
+                  const active = selectedSpecialty === spec;
+                  return (
+                    <button
+                      key={spec || "all"}
+                      type="button"
+                      onClick={() => handleSpecialtyChange(spec)}
+                      className={`rounded-lg px-3.5 py-2 text-[13px] font-semibold transition ${
+                        active
+                          ? "bg-[#2563EB] text-white shadow-sm"
+                          : "bg-white border border-slate-200/80 text-slate-700 hover:border-slate-300 hover:text-slate-900"
+                      }`}
+                    >
+                      {spec || "All Specialties"}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Top Metrics Trio Row */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                {/* 1. Patient Summary Card */}
+                <BentoCard
+                  dark
+                  padding="p-6"
+                  className="sm:col-span-5 flex flex-col justify-between gap-4"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-100/90">
+                      Current Patient
+                    </p>
+                    <p className="mt-1 text-2xl font-extrabold leading-tight tracking-tight text-white">
+                      {selectedPatient?.name || "Patient"}
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-blue-100">
+                      {selectedPatient?.preferred_branch || "Main Campus"} ·{" "}
+                      {(selectedPatient?.language_pref || "en").toUpperCase()}
+                    </p>
+                  </div>
+
+                  <div className="flex items-end justify-between gap-3 border-t border-white/15 pt-3.5">
+                    <p className="text-sm font-medium text-blue-50">
+                      {selectedPatient?.episodic_memory?.length
+                        ? `Prefers ${selectedPatient.episodic_memory
+                            .map((m) => m.pref_value)
+                            .slice(0, 2)
+                            .join(" · ")}`
+                        : "No saved preferences yet"}
+                    </p>
+                    <span className="tabular-nums shrink-0 text-sm font-bold text-white">
+                      {appointments.filter(
+                        (a) =>
+                          a.status === "confirmed" ||
+                          a.status === "pending_confirmation"
+                      ).length}{" "}
+                      upcoming
                     </span>
                   </div>
-                  <span className="rounded-full border border-slate-200/80 px-3 py-1 text-[11px] font-semibold text-slate-500">
-                    {formatShortDate(selectedDate)}
-                  </span>
-                </div>
+                </BentoCard>
 
-                <div className="mt-5 flex items-end justify-between gap-4">
+                {/* 2. Available Slots Card */}
+                <BentoCard
+                  padding="p-6"
+                  className="sm:col-span-4 flex flex-col justify-between gap-3"
+                >
                   <div>
-                    <p className="tabular-nums text-[40px] font-bold leading-none tracking-tight text-slate-900">
-                      {doctorsLoading ? "—" : slotStats.open}
+                    <p className="text-sm font-semibold text-slate-600">
+                      Available Slots
                     </p>
-                    <div className="mt-2.5 flex items-center gap-2">
-                      <StatusPill tone="green">
-                        {slotStats.openPct}% available
-                      </StatusPill>
-                      <span className="text-xs text-slate-400">
-                        of {slotStats.total} total slots
+                    <p className="tabular-nums mt-1.5 text-4xl font-extrabold leading-none tracking-tight text-slate-900">
+                      {doctorsLoading ? "—" : slotStats.open}
+                      <span className="ml-1.5 text-base font-semibold text-slate-400">
+                        / {slotStats.total}
                       </span>
-                    </div>
+                    </p>
                   </div>
 
-                  <div className="hidden sm:flex items-end gap-1.5 h-16">
-                    {slotStats.specialtyBars.map(([spec, count], idx) => {
-                      const heightPct = Math.max(
-                        22,
-                        Math.round((count / maxSpecialtySlots) * 100)
-                      );
-                      return (
-                        <div
-                          key={spec}
-                          title={`${spec}: ${count} open`}
-                          className="flex flex-col items-center gap-1"
-                        >
-                          <div
-                            style={{ height: `${heightPct}%` }}
-                            className={`w-3.5 rounded-t-md transition-all ${
-                              idx === 0
-                                ? "bg-teal-700"
-                                : idx === 1
-                                  ? "bg-indigo-500"
-                                  : "bg-teal-100"
-                            }`}
-                          />
-                        </div>
-                      );
-                    })}
+                  <div className="flex items-end justify-between gap-3 pt-2">
+                    <svg
+                      viewBox="0 0 120 38"
+                      className="h-11 w-32 overflow-visible"
+                      fill="none"
+                    >
+                      <path
+                        d="M2 26 L16 20 L28 28 L42 12 L56 24 L70 16 L84 22 L98 8 L118 18"
+                        stroke="#2563EB"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <p className="tabular-nums text-sm font-bold text-slate-700">
+                      {slotStats.openPct}% free
+                    </p>
                   </div>
-                </div>
+                </BentoCard>
 
-                <div className="mt-6 flex flex-wrap items-center gap-2">
+                {/* 3. Doctors On Duty with SVG Donut Ring */}
+                <BentoCard
+                  padding="p-5"
+                  className="sm:col-span-3 flex flex-col items-center justify-center gap-2.5 text-center"
+                >
+                  <div className="relative flex h-24 w-24 items-center justify-center">
+                    <svg viewBox="0 0 42 42" className="h-24 w-24 -rotate-90">
+                      <circle
+                        cx="21"
+                        cy="21"
+                        r="15.915"
+                        fill="transparent"
+                        stroke="#E2E8F0"
+                        strokeWidth="5"
+                      />
+                      <circle
+                        cx="21"
+                        cy="21"
+                        r="15.915"
+                        fill="transparent"
+                        stroke="#2563EB"
+                        strokeWidth="5"
+                        strokeDasharray={`${slotStats.activePct} ${100 - slotStats.activePct}`}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="tabular-nums absolute text-2xl font-extrabold text-slate-900">
+                      {doctorsLoading ? "—" : doctors.length}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">
+                      Doctors On Duty
+                    </p>
+                    <p className="tabular-nums text-xs font-medium text-slate-500">
+                      {slotStats.activePct}% active shifts
+                    </p>
+                  </div>
+                </BentoCard>
+              </div>
+
+              {/* Doctors & Availability */}
+              <DoctorList
+                doctors={doctors}
+                loading={doctorsLoading}
+                selectedSpecialty={selectedSpecialty}
+                selectedDate={selectedDate}
+                onSpecialtyChange={handleSpecialtyChange}
+                onDateChange={handleDateChange}
+                onSelectSlot={(sel) => setBookingSelection(sel)}
+                onRefresh={() => fetchDoctors(selectedSpecialty, selectedDate)}
+              />
+            </div>
+
+            {/* RIGHT 4 COLUMNS: Calendar + My Appointments + Quick Action Bar */}
+            <div className="space-y-5 lg:col-span-4">
+              <AppointmentCalendar
+                selectedDate={selectedDate}
+                appointments={appointments}
+                onSelectDate={handleDateChange}
+              />
+
+              <MyAppointments
+                appointments={appointments}
+                patientName={selectedPatient?.name}
+                loading={appointmentsLoading}
+                onCancelled={handleCancelled}
+              />
+
+              {/* Compact ClinicSync AI Quick Bar */}
+              <BentoCard padding="p-4">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    launchAssistantWithPrompt(quickPromptDraft);
+                  }}
+                  className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50 p-1.5 pl-4"
+                >
+                  <input
+                    type="text"
+                    value={quickPromptDraft}
+                    onChange={(e) => setQuickPromptDraft(e.target.value)}
+                    placeholder="Ask ClinicSync AI..."
+                    className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  />
                   <button
-                    type="button"
-                    disabled={!slotStats.earliestSelection}
-                    onClick={() =>
-                      setBookingSelection(slotStats.earliestSelection)
-                    }
-                    className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-teal-800 disabled:opacity-45"
+                    type="submit"
+                    aria-label="Send to AI Assistant"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2E7CF6] text-white transition hover:bg-[#1D63FF]"
                   >
-                    + Quick Book Next Slot
+                    <svg
+                      className="h-3.5 w-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 12h14m-6-6l6 6-6 6"
+                      />
+                    </svg>
                   </button>
+                </form>
+
+                {/* Medicore Bottom Action Bar: AI | Admin | Book an Appointment */}
+                <div className="mt-3 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setActiveTab("assistant")}
-                    className="rounded-lg bg-indigo-50 border border-indigo-200 px-4 py-2 text-xs font-medium text-indigo-700 transition hover:bg-indigo-100"
+                    title="Open AI Assistant"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white transition hover:bg-slate-800"
                   >
-                    Ask AI Assistant
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleDateChange(addDaysIso(SEED_REFERENCE_DATE, 1))
-                    }
-                    className="rounded-lg bg-slate-100 border border-slate-200/80 px-4 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-200/70"
-                  >
-                    Tomorrow
-                  </button>
-                </div>
-              </BentoCard>
-
-              <BentoCard className="lg:col-span-3 flex flex-col justify-between">
-                <div className="flex items-center gap-2.5">
-                  <IconBadge tone="green">
                     <svg
                       className="h-4 w-4"
                       viewBox="0 0 24 24"
@@ -742,282 +818,41 @@ export default function App() {
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
                       />
                     </svg>
-                  </IconBadge>
-                  <span className="text-sm font-semibold text-slate-900">
-                    Doctors On Duty
-                  </span>
-                </div>
-
-                <div className="mt-4">
-                  <p className="tabular-nums text-[34px] font-bold leading-none tracking-tight text-slate-900">
-                    {doctorsLoading ? "—" : doctors.length}
-                  </p>
-                  <p className="mt-1.5 text-xs text-slate-400">
-                    {slotStats.totalShifts} scheduled shifts
-                  </p>
-                </div>
-
-                <div className="mt-5 space-y-2.5">
-                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      style={{ width: `${slotStats.activePct}%` }}
-                      className="bg-teal-600 transition-all"
-                    />
-                    <div
-                      style={{ width: `${slotStats.delayedPct}%` }}
-                      className="bg-amber-400 transition-all"
-                    />
-                    <div
-                      style={{ width: `${slotStats.cancelledPct}%` }}
-                      className="bg-rose-400 transition-all"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] font-medium text-slate-500 tabular-nums">
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
-                      Active ({slotStats.activeShifts})
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                      Delayed ({slotStats.delayedShifts})
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                      Off ({slotStats.cancelledShifts})
-                    </span>
-                  </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("admin")}
+                    title="Clinic Admin"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
+                  >
+                    <svg
+                      className="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!slotStats.earliestSelection}
+                    onClick={() => setBookingSelection(slotStats.earliestSelection)}
+                    className="flex-1 rounded-full bg-[#2E7CF6] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_-6px_rgba(46,124,246,0.6)] transition hover:bg-[#1D63FF] disabled:opacity-45"
+                  >
+                    Book an Appointment
+                  </button>
                 </div>
               </BentoCard>
-
-              <BentoCard
-                dark={Boolean(nextUpcomingAppointment)}
-                className={`lg:col-span-4 flex flex-col justify-between ${
-                  nextUpcomingAppointment
-                    ? ""
-                    : "!bg-teal-50/50 !border-teal-200/80"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-semibold uppercase tracking-wider ${
-                      nextUpcomingAppointment ? "text-white/55" : "text-teal-800/70"
-                    }`}
-                  >
-                    Next Visit
-                  </span>
-                  {nextUpcomingAppointment ? (
-                    <OriginPill
-                      createdBy={nextUpcomingAppointment.created_by}
-                      dark
-                    />
-                  ) : (
-                    <StatusPill tone="teal">No Visit</StatusPill>
-                  )}
-                </div>
-
-                {nextUpcomingAppointment ? (
-                  <div className="mt-4">
-                    <p className="text-lg font-bold tracking-tight text-white">
-                      {nextUpcomingAppointment.doctor_name}
-                    </p>
-                    <p className="mt-0.5 text-xs text-teal-100/75">
-                      {nextUpcomingAppointment.specialty} · Ref #
-                      {nextUpcomingAppointment.id}
-                    </p>
-                    <p className="tabular-nums mt-4 text-sm font-semibold text-emerald-300">
-                      {formatDateTimeLabel(
-                        nextUpcomingAppointment.start_at,
-                        nextUpcomingAppointment.end_at
-                      )}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="mt-4">
-                    <p className="text-base font-semibold text-slate-900">
-                      No upcoming visit booked
-                    </p>
-                    <p className="mt-1 text-xs text-slate-600">
-                      Pick any open 30-minute time pill below or ask ClinicSync
-                      AI to find a slot for {selectedPatient?.name || "you"}.
-                    </p>
-                  </div>
-                )}
-
-                <div
-                  className={`mt-5 flex flex-wrap items-center gap-1.5 border-t pt-3.5 ${
-                    nextUpcomingAppointment ? "border-white/10" : "border-teal-200/70"
-                  }`}
-                >
-                  <span
-                    className={`text-[11px] ${
-                      nextUpcomingAppointment ? "text-white/50" : "text-slate-500"
-                    }`}
-                  >
-                    Saved preferences:
-                  </span>
-                  {selectedPatient?.episodic_memory?.length ? (
-                    selectedPatient.episodic_memory.slice(0, 2).map((m) => (
-                      <span
-                        key={m.pref_key}
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          nextUpcomingAppointment
-                            ? "bg-white/10 text-white/90"
-                            : "bg-white border border-teal-200/80 text-teal-800"
-                        }`}
-                      >
-                        {m.pref_value}
-                      </span>
-                    ))
-                  ) : (
-                    <span
-                      className={`text-[11px] ${
-                        nextUpcomingAppointment ? "text-white/40" : "text-slate-400"
-                      }`}
-                    >
-                      None yet
-                    </span>
-                  )}
-                </div>
-              </BentoCard>
-            </div>
-
-            {/* Main 2-Column Clinic Portal Grid */}
-            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <DoctorList
-                  doctors={doctors}
-                  loading={doctorsLoading}
-                  selectedSpecialty={selectedSpecialty}
-                  selectedDate={selectedDate}
-                  onSpecialtyChange={handleSpecialtyChange}
-                  onDateChange={handleDateChange}
-                  onSelectSlot={(sel) => setBookingSelection(sel)}
-                  onRefresh={() => fetchDoctors(selectedSpecialty, selectedDate)}
-                />
-              </div>
-
-              <div className="space-y-5 lg:col-span-4">
-                <MyAppointments
-                  appointments={appointments}
-                  patientName={selectedPatient?.name}
-                  loading={appointmentsLoading}
-                  onCancelled={handleCancelled}
-                />
-
-                {/* ClinicSync AI Quick-Launch Bento Card */}
-                <BentoCard padding="p-5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-slate-900">
-                      ClinicSync AI
-                    </h3>
-                    <StatusPill tone="violet">Multi-Agent</StatusPill>
-                  </div>
-
-                  <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        launchAssistantWithPrompt(
-                          "Find the earliest Cardiology slot on 2026-05-13 morning."
-                        )
-                      }
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-left transition hover:bg-white hover:border-teal-200"
-                    >
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-teal-200/70 bg-teal-50 text-teal-700">
-                        <svg
-                          className="h-3.5 w-3.5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                          />
-                        </svg>
-                      </span>
-                      <p className="mt-2.5 text-xs font-semibold text-slate-900">
-                        Smart Booking
-                      </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
-                        Find open slots with approval cards
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        launchAssistantWithPrompt(
-                          "How should I prepare for an outpatient fasting blood test?"
-                        )
-                      }
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 text-left transition hover:bg-white hover:border-indigo-200"
-                    >
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-indigo-200/70 bg-indigo-50 text-indigo-600">
-                        <svg
-                          className="h-3.5 w-3.5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"
-                          />
-                        </svg>
-                      </span>
-                      <p className="mt-2.5 text-xs font-semibold text-slate-900">
-                        Prep &amp; Policies
-                      </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
-                        Verified clinic prep guidance
-                      </p>
-                    </button>
-                  </div>
-
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      launchAssistantWithPrompt(quickPromptDraft);
-                    }}
-                    className="mt-3.5 flex items-center gap-2 rounded-lg border border-slate-200/80 bg-slate-50 p-1.5 pl-3.5"
-                  >
-                    <input
-                      type="text"
-                      value={quickPromptDraft}
-                      onChange={(e) => setQuickPromptDraft(e.target.value)}
-                      placeholder="Ask ClinicSync AI anything..."
-                      className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      aria-label="Open AI Assistant"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white transition hover:bg-teal-800"
-                    >
-                      <svg
-                        className="h-3.5 w-3.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 12h14m-6-6l6 6-6 6"
-                        />
-                      </svg>
-                    </button>
-                  </form>
-                </BentoCard>
-              </div>
             </div>
           </div>
         )}

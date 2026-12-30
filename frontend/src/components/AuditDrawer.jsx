@@ -36,7 +36,7 @@ function stepDotClass(row) {
     if (row.hitl_decision === "rejected") return "bg-rose-500 ring-rose-100";
     return "bg-amber-500 ring-amber-100";
   }
-  if (label === "Booking") return "bg-teal-600 ring-teal-100";
+  if (label === "Booking") return "bg-[#2E7CF6] ring-blue-100";
   if (label === "FINISH") return "bg-slate-600 ring-slate-200";
   if (label === "SQL Agent") return "bg-sky-600 ring-sky-100";
   if (label === "Web Agent") return "bg-indigo-500 ring-indigo-100";
@@ -86,7 +86,7 @@ export default function AuditDrawer({
   }, [logs]);
 
   return (
-    <BentoCard padding="p-5" className="flex h-[680px] flex-col">
+    <BentoCard padding="p-5" className="flex h-[calc(100vh-104px)] min-h-[540px] flex-col">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-2.5 min-w-0">
