@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cs-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="cs-pulse" x1="12" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="45%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#cs-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+  <path
+    d="M26 14a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v12h12a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H38v12a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V38H14a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h12V14Z"
+    fill="#FFFFFF"
+    fill-opacity="0.22"
+  />
+  <path
+    d="M12 33h10l4.5-9 6 17 5-12 3.5 4H52"
+    stroke="url(#cs-pulse)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="52" cy="33" r="3" fill="#FFFFFF" />
+</svg>

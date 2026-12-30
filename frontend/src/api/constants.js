@@ -3,7 +3,7 @@
  */
 
 export const SEED_REFERENCE_DATE =
-  import.meta.env?.VITE_SEED_REFERENCE_DATE || "2026-05-12";
+  import.meta.env?.VITE_SEED_REFERENCE_DATE || "2026-12-30";
 
 export const SPECIALTIES = [
   "Cardiology",

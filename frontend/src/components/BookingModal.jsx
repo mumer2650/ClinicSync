@@ -151,7 +151,7 @@ export default function BookingModal({
           className="space-y-4 px-6 pb-6 pt-2"
         >
           {/* Sleek Dark Focus Summary Card */}
-          <div className="rounded-xl bg-[#0F292E] p-4 text-white">
+          <div className="rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#1D63FF] p-4 text-white">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <Avatar
@@ -200,7 +200,7 @@ export default function BookingModal({
                     onClick={() => setUrgency(opt.value)}
                     className={`rounded-full py-1.5 text-xs font-semibold transition ${
                       active
-                        ? "bg-teal-700 text-white shadow-2xs"
+                        ? "bg-[#2E7CF6] text-white shadow-2xs"
                         : "text-slate-500 hover:text-slate-900"
                     }`}
                   >
@@ -226,7 +226,7 @@ export default function BookingModal({
               value={visitReason}
               onChange={(e) => setVisitReason(e.target.value)}
               placeholder="Briefly describe your visit (e.g., Routine follow-up, ECG review)"
-              className="mt-1.5 w-full resize-none rounded-2xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+              className="mt-1.5 w-full resize-none rounded-2xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2E7CF6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7CF6]/15"
             />
           </div>
 
@@ -252,7 +252,7 @@ export default function BookingModal({
                       type="button"
                       disabled={submitting}
                       onClick={() => handleSelectAlternative(alt)}
-                      className="flex w-full items-center justify-between rounded-xl bg-white px-3 py-2 text-left shadow-2xs transition hover:ring-1 hover:ring-teal-600"
+                      className="flex w-full items-center justify-between rounded-xl bg-white px-3 py-2 text-left shadow-2xs transition hover:ring-1 hover:ring-[#2E7CF6]"
                     >
                       <div>
                         <p className="font-semibold text-slate-900">
@@ -262,7 +262,7 @@ export default function BookingModal({
                           {formatDateTimeLabel(alt.start_at, alt.end_at)}
                         </p>
                       </div>
-                      <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-700">
+                      <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#2E7CF6]">
                         Book
                       </span>
                     </button>
@@ -292,7 +292,7 @@ export default function BookingModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-teal-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:opacity-50"
+              className="rounded-full bg-[#2E7CF6] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#1D63FF] disabled:opacity-50"
             >
               {submitting ? "Confirming..." : "Confirm Appointment"}
             </button>

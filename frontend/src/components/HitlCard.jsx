@@ -29,7 +29,7 @@ export default function HitlCard({
   const isResolved = decisionState !== "pending";
 
   return (
-    <div className="mt-3 overflow-hidden rounded-xl bg-[#0F292E] border border-teal-900/40 p-4 text-white shadow-sm">
+    <div className="mt-3 overflow-hidden rounded-xl bg-gradient-to-br from-[#3B82F6] via-[#2E7CF6] to-[#1D63FF] p-4 text-white shadow-sm">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export default function HitlCard({
               onChange={(e) => setUserNote(e.target.value)}
               disabled={busy}
               placeholder="Optional note (e.g., prefer later slot if rejecting)..."
-              className="w-full rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:border-teal-400 focus:outline-none"
+              className="w-full rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-white/40 focus:border-blue-300 focus:outline-none"
             />
           ) : (
             <button
@@ -157,7 +157,7 @@ export default function HitlCard({
               type="button"
               disabled={busy}
               onClick={() => onDecision(true, userNote.trim() || null)}
-              className="flex-1 rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-500 disabled:opacity-50"
+              className="flex-1 rounded-lg bg-[#2E7CF6] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#3B82F6] disabled:opacity-50"
             >
               {busy ? "Processing..." : "Approve & Confirm"}
             </button>

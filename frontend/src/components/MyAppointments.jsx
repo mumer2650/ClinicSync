@@ -75,7 +75,7 @@ export default function MyAppointments({
   };
 
   return (
-    <BentoCard padding="p-6">
+    <BentoCard padding="p-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
@@ -95,21 +95,21 @@ export default function MyAppointments({
             </svg>
           </IconBadge>
           <div>
-            <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-slate-900">
               My Appointments
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-[13px] text-slate-500">
               {patientName || "Active patient schedule"}
             </p>
           </div>
         </div>
-        <span className="tabular-nums rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-900">
+        <span className="tabular-nums text-sm font-bold text-slate-500">
           {counts.active}
         </span>
       </div>
 
-      {/* Segmented Filter Pills */}
-      <div className="mt-4 grid grid-cols-3 gap-1 rounded-full bg-slate-100 p-1 text-xs font-medium">
+      {/* Segmented Filter Tabs */}
+      <div className="mt-4 flex items-center gap-5 border-b border-slate-100 text-[13px] font-semibold">
         {[
           { id: "active", label: `Upcoming (${counts.active})` },
           { id: "all", label: `All (${counts.all})` },
@@ -119,10 +119,10 @@ export default function MyAppointments({
             key={tab.id}
             type="button"
             onClick={() => setFilter(tab.id)}
-            className={`rounded-full py-1.5 transition ${
+            className={`border-b-2 pb-2 transition ${
               filter === tab.id
-                ? "bg-teal-700 text-white shadow-2xs"
-                : "text-slate-500 hover:text-slate-900"
+                ? "border-[#2E7CF6] text-[#2E7CF6]"
+                : "border-transparent text-slate-500 hover:text-slate-900"
             }`}
           >
             {tab.label}
@@ -186,35 +186,28 @@ export default function MyAppointments({
                 }`}
               >
                 <div className="flex items-start justify-between gap-2.5">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Avatar
-                      name={appt.doctor_name}
-                      seed={appt.doctor_id}
-                      size="sm"
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-slate-900">
-                        {appt.doctor_name}
-                      </p>
-                      <p className="truncate text-[11px] text-slate-400">
-                        {appt.specialty}
-                      </p>
-                    </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-slate-900">
+                      {appt.doctor_name}
+                    </p>
+                    <p className="truncate text-xs font-medium text-slate-500">
+                      {appt.specialty}
+                    </p>
                   </div>
                   <OriginPill createdBy={appt.created_by} />
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
-                  <span className="tabular-nums font-semibold text-slate-900">
+                <div className="mt-2.5 flex items-center justify-between gap-2 text-[13px]">
+                  <span className="tabular-nums font-bold text-slate-900">
                     {formatDateTimeLabel(appt.start_at, appt.end_at)}
                   </span>
-                  <span className="tabular-nums text-[11px] text-slate-400">
+                  <span className="tabular-nums text-xs text-slate-400">
                     #{appt.id}
                   </span>
                 </div>
 
                 {appt.visit_reason && (
-                  <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">
+                  <p className="mt-1 line-clamp-1 text-xs text-slate-500">
                     {appt.visit_reason}
                   </p>
                 )}

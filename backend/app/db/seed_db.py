@@ -19,7 +19,7 @@ from app.db.models import (
 )
 from app.db.session import SessionLocal, engine, reset_checkpoints_db
 
-DEFAULT_REFERENCE_DATE = "2026-05-12"
+DEFAULT_REFERENCE_DATE = "2026-12-30"
 
 SPECIALTIES = [
     ("Cardiology", "Internal Medicine", 2500),
@@ -31,6 +31,19 @@ SPECIALTIES = [
 ]
 
 BRANCHES = ["Main Campus", "North Clinic", "Westside Center"]
+
+PAKISTANI_FIRST_NAMES = [
+    "Ali", "Ahmed", "Usman", "Bilal", "Hamza", "Zain", "Omar", "Hassan", "Hussain", "Saad",
+    "Taha", "Fahad", "Kamran", "Faisal", "Salman", "Imran", "Tariq", "Waqas", "Adnan", "Danish",
+    "Ayesha", "Fatima", "Zainab", "Hira", "Sana", "Amna", "Maryam", "Maham", "Anam", "Areeba",
+    "Iqra", "Nimra", "Rabia", "Sadia", "Komal", "Nadia", "Bushra", "Hafsa", "Mahnoor", "Laiba",
+]
+
+PAKISTANI_LAST_NAMES = [
+    "Khan", "Ahmed", "Ali", "Malik", "Raza", "Sheikh", "Siddiqui", "Qureshi", "Butt", "Chaudhry",
+    "Hussain", "Iqbal", "Javed", "Mahmood", "Mirza", "Farooq", "Abbas", "Aslam", "Shah", "Baig",
+    "Nawaz", "Yousaf", "Tahir", "Riaz", "Akram", "Mughal", "Bhatti", "Ghafoor", "Zafar", "Saeed",
+]
 
 VISIT_REASONS = {
     "Cardiology": ["Routine cardiology follow-up", "Blood pressure check", "ECG review", "Palpitations consult"],
@@ -95,7 +108,7 @@ def seed_database(
             patients.append(
                 Patient(
                     id=f"pat_{i:03d}",
-                    name=fake.name(),
+                    name=f"{rng.choice(PAKISTANI_FIRST_NAMES)} {rng.choice(PAKISTANI_LAST_NAMES)}",
                     phone=f"+92-3{rng.randint(0, 4)}{rng.randint(0, 9)}-{rng.randint(1000000, 9999999)}",
                     language_pref=rng.choices(["en", "ur"], weights=[0.85, 0.15])[0],
                     preferred_branch=rng.choice(BRANCHES),
@@ -116,13 +129,18 @@ def seed_database(
             )
         ]
         doc_idx = 2
+        used_doctor_names: set[str] = {"Dr. Ayesha Khan"}
         for spec_idx, (specialty, department, base_fee) in enumerate(SPECIALTIES):
             count_for_spec = 2 if spec_idx == 0 else 3
             for j in range(count_for_spec):
+                doc_name = f"Dr. {rng.choice(PAKISTANI_FIRST_NAMES)} {rng.choice(PAKISTANI_LAST_NAMES)}"
+                while doc_name in used_doctor_names:
+                    doc_name = f"Dr. {rng.choice(PAKISTANI_FIRST_NAMES)} {rng.choice(PAKISTANI_LAST_NAMES)}"
+                used_doctor_names.add(doc_name)
                 doctors.append(
                     Doctor(
                         id=f"doc_{doc_idx:03d}",
-                        name=f"Dr. {fake.first_name()} {fake.last_name()}",
+                        name=doc_name,
                         specialty=specialty,
                         department=department,
                         branch=BRANCHES[(doc_idx + j) % len(BRANCHES)],

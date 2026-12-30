@@ -253,7 +253,7 @@ export default function AdminPanel({
             <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
               <div
                 style={{ width: `${shiftStats.activePct}%` }}
-                className="bg-teal-700 transition-all"
+                className="bg-[#2E7CF6] transition-all"
               />
               <div
                 style={{ width: `${shiftStats.delayedPct}%` }}
@@ -341,7 +341,6 @@ export default function AdminPanel({
             <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
               Database Baseline
             </span>
-            <StatusPill tone="neutral">SQLite + Checkpoints</StatusPill>
           </div>
 
           <div className="mt-3">
@@ -367,7 +366,7 @@ export default function AdminPanel({
                 type="date"
                 value={resetRefDate}
                 onChange={(e) => setResetRefDate(e.target.value)}
-                className="tabular-nums rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 shadow-2xs focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15"
+                className="tabular-nums rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 shadow-2xs focus:border-[#2E7CF6] focus:outline-none focus:ring-2 focus:ring-[#2E7CF6]/15"
               />
             </div>
 
@@ -410,7 +409,7 @@ export default function AdminPanel({
         </div>
       )}
       {shiftFeedback && (
-        <div className="flex items-center justify-between rounded-xl border border-blue-200/80 bg-teal-50 px-5 py-3 text-xs font-medium text-teal-700">
+        <div className="flex items-center justify-between rounded-xl border border-blue-200/80 bg-blue-50 px-5 py-3 text-xs font-medium text-[#2E7CF6]">
           <span>{shiftFeedback}</span>
           <button
             type="button"
@@ -460,7 +459,7 @@ export default function AdminPanel({
                   onClick={() => setShiftDate(d.value)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                     shiftDate === d.value
-                      ? "bg-teal-700 text-white"
+                      ? "bg-[#2E7CF6] text-white"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -473,7 +472,7 @@ export default function AdminPanel({
               aria-label="Filter shifts by specialty"
               value={specialtyFilter}
               onChange={(e) => setSpecialtyFilter(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-[#2E7CF6] focus:outline-none"
             >
               <option value="">All Specialties</option>
               {SPECIALTIES.map((spec) => (
@@ -488,14 +487,14 @@ export default function AdminPanel({
               aria-label="Select shift date"
               value={shiftDate}
               onChange={(e) => setShiftDate(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-[#2E7CF6] focus:outline-none"
             />
 
             <select
               aria-label="Default delay minutes"
               value={delayMinutes}
               onChange={(e) => setDelayMinutes(Number(e.target.value))}
-              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 focus:border-teal-600 focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 focus:border-[#2E7CF6] focus:outline-none"
             >
               {DELAY_MINUTES_OPTIONS.map((m) => (
                 <option key={m} value={m}>
@@ -558,7 +557,7 @@ export default function AdminPanel({
                   <div className="inline-flex items-center gap-1 rounded-full bg-slate-100 p-1">
                     {SHIFT_STATUS_OPTIONS.map((opt) => {
                       const active = row.status === opt.value;
-                      let activeClass = "bg-teal-700 text-white";
+                      let activeClass = "bg-[#2E7CF6] text-white";
                       if (active && opt.value === "active") {
                         activeClass = "bg-emerald-600 text-white shadow-2xs";
                       } else if (active && opt.value === "delayed") {
@@ -624,13 +623,13 @@ export default function AdminPanel({
               value={threadQuery}
               onChange={(e) => setThreadQuery(e.target.value)}
               placeholder="Search thread, patient, tool..."
-              className="w-48 rounded-full border border-slate-200/80 bg-slate-100 px-3.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
+              className="w-48 rounded-full border border-slate-200/80 bg-slate-100 px-3.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2E7CF6] focus:bg-white focus:outline-none"
             />
             <select
               aria-label="Filter audit logs by route"
               value={routeFilter}
               onChange={(e) => setRouteFilter(e.target.value)}
-              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-teal-600 focus:outline-none"
+              className="rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 focus:border-[#2E7CF6] focus:outline-none"
             >
               <option value="">All Routes</option>
               <option value="booking_agent">booking_agent</option>

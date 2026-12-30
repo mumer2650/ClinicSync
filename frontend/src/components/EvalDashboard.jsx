@@ -22,10 +22,10 @@ const MODE_META = {
   full: {
     label: "Version C",
     subtitle: "Full + Verifier",
-    barClass: "bg-[#0F766E]",
-    dotClass: "bg-[#0F766E]",
+    barClass: "bg-[#2E7CF6]",
+    dotClass: "bg-[#2E7CF6]",
     badgeTone: "teal",
-    borderTop: "border-t-2 border-t-[#0F766E]",
+    borderTop: "border-t-2 border-t-[#2E7CF6]",
   },
 };
 
@@ -61,10 +61,12 @@ export default function EvalDashboard() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [barsReady, setBarsReady] = useState(false);
 
   const loadResults = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setBarsReady(false);
     try {
       const res = await apiClient.getEvalResults();
       setData({
@@ -82,6 +84,14 @@ export default function EvalDashboard() {
   useEffect(() => {
     loadResults();
   }, [loadResults]);
+
+  useEffect(() => {
+    if (!loading && data.summary.length > 0) {
+      const raf = requestAnimationFrame(() => setBarsReady(true));
+      return () => cancelAnimationFrame(raf);
+    }
+    return undefined;
+  }, [loading, data.summary.length]);
 
   const orderedSummary = useMemo(() => {
     const order = ["single_agent", "multi_no_verify", "full"];
@@ -178,7 +188,7 @@ export default function EvalDashboard() {
             type="button"
             onClick={loadResults}
             disabled={loading}
-            className="rounded-full bg-[#0F292E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+            className="rounded-full bg-gradient-to-br from-[#3B82F6] to-[#1D63FF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
           >
             {loading ? "Loading..." : "Refresh Results"}
           </button>
@@ -231,7 +241,7 @@ export default function EvalDashboard() {
               return (
                 <BentoCard
                   key={row.architecture_mode}
-                  className={`flex flex-col justify-between ${meta.borderTop || ""}`}
+                  className={`animate-fade-up flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ${meta.borderTop || ""}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
@@ -255,7 +265,7 @@ export default function EvalDashboard() {
                       </p>
                       <p
                         className={`tabular-nums mt-0.5 text-xl font-bold ${
-                          isFull ? "text-[#0F766E]" : "text-slate-900"
+                          isFull ? "text-[#2E7CF6]" : "text-slate-900"
                         }`}
                       >
                         {pct(row.task_completion_rate)}
@@ -316,8 +326,8 @@ export default function EvalDashboard() {
             <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
               {PERCENT_METRICS.map((metric) => (
                 <div key={metric.key} className="flex flex-col items-center">
-                  <div className="flex h-40 w-full items-end justify-center gap-2 rounded-2xl bg-slate-50/70 px-3 pt-4 pb-2 border border-slate-100">
-                    {orderedSummary.map((row) => {
+                  <div className="flex h-40 w-full items-end justify-center gap-2 rounded-xl bg-slate-50/70 px-3 pt-4 pb-2 border border-slate-100">
+                    {orderedSummary.map((row, rIdx) => {
                       const val = Math.max(
                         0,
                         Math.min(1, Number(row[metric.key]) || 0)
@@ -326,15 +336,23 @@ export default function EvalDashboard() {
                       return (
                         <div
                           key={row.architecture_mode}
-                          className="flex h-full flex-col items-center justify-end gap-1"
+                          className="group flex h-full flex-col items-center justify-end gap-1"
                           title={`${meta.label}: ${pct(val)}`}
                         >
-                          <span className="tabular-nums text-[9px] font-semibold text-slate-500">
+                          <span
+                            className={`tabular-nums text-[9px] font-semibold text-slate-500 transition-opacity duration-500 ${
+                              barsReady ? "opacity-100" : "opacity-0"
+                            }`}
+                            style={{ transitionDelay: `${180 + rIdx * 90}ms` }}
+                          >
                             {Math.round(val * 100)}
                           </span>
                           <div
-                            style={{ height: `${Math.max(val * 100, 3)}%` }}
-                            className={`w-4 rounded-t-md transition-all ${meta.barClass}`}
+                            style={{
+                              height: barsReady ? `${Math.max(val * 100, 3)}%` : "0%",
+                              transitionDelay: `${rIdx * 90}ms`,
+                            }}
+                            className={`w-4 rounded-t-md transition-[height,opacity] duration-700 ease-out group-hover:opacity-80 ${meta.barClass}`}
                           />
                         </div>
                       );
@@ -390,8 +408,12 @@ export default function EvalDashboard() {
                       </div>
                       <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          style={{ width: `${Math.max(valPct, valPct === 0 ? 0 : 3)}%` }}
-                          className={`h-full rounded-full transition-all ${
+                          style={{
+                            width: barsReady
+                              ? `${Math.max(valPct, valPct === 0 ? 0 : 3)}%`
+                              : "0%",
+                          }}
+                          className={`h-full rounded-full transition-[width] duration-700 ease-out ${
                             valPct > 0 ? "bg-rose-500" : meta.barClass
                           }`}
                         />
@@ -446,14 +468,19 @@ export default function EvalDashboard() {
                       <div className="space-y-1">
                         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            style={{ width: `${(p50 / maxLatencyMs) * 100}%` }}
-                            className={`h-full rounded-full ${meta.barClass}`}
+                            style={{
+                              width: barsReady ? `${(p50 / maxLatencyMs) * 100}%` : "0%",
+                            }}
+                            className={`h-full rounded-full transition-[width] duration-700 ease-out ${meta.barClass}`}
                           />
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            style={{ width: `${(p95 / maxLatencyMs) * 100}%` }}
-                            className={`h-full rounded-full opacity-45 ${meta.barClass}`}
+                            style={{
+                              width: barsReady ? `${(p95 / maxLatencyMs) * 100}%` : "0%",
+                              transitionDelay: "120ms",
+                            }}
+                            className={`h-full rounded-full opacity-45 transition-[width] duration-700 ease-out ${meta.barClass}`}
                           />
                         </div>
                       </div>
@@ -507,8 +534,10 @@ export default function EvalDashboard() {
                           </div>
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70">
                             <div
-                              style={{ width: `${(item[dim.key] / 5) * 100}%` }}
-                              className={`h-full rounded-full ${meta.barClass}`}
+                              style={{
+                                width: barsReady ? `${(item[dim.key] / 5) * 100}%` : "0%",
+                              }}
+                              className={`h-full rounded-full transition-[width] duration-700 ease-out ${meta.barClass}`}
                             />
                           </div>
                         </div>
